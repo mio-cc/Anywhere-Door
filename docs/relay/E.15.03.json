@@ -3,9 +3,9 @@
   "branch": "slice/m1-base",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-26T06:06:17Z",
-  "docs_commit": "c9019a43fb5a11efceeac8896964a864265977d0",
+  "docs_commit": "e814bc1445b408570fa5d656e462e38dfc8d8d02",
   "docs": {
-    "E_内核_engine/E.01_内核总则.md": "sha256:33991c9dcec3b1dc71eb722ccc643831d35572e5495eb10847ae9b4e7015bbee",
+    "E_内核_engine/E.01_内核总则.md": "sha256:6555c402f6980614999160b6d837794832cf43c9799fca4ffc48d8e33b249f9a",
     "E_内核_engine/E.10_llm_模型适配/E.10.09_重试_超时与限流.md": "sha256:d04fb0300d421de5f5e24c54ddfc1706eecf7f4f8ca9dcf4e4a85a0568cf571e",
     "E_内核_engine/E.15_sched_调度/E.15.03_令牌桶限流.md": "sha256:3f857ac56f722e92ceb66a113a3204b243096836dcea817cafca1537e07f18d1",
     "E_内核_engine/E.15_sched_调度/E.15_sched_调度.md": "sha256:f7d3fc251e462e8cd8dd4dc637a8b53d25e7d3d2ae6575ed05e2a04b12d2076c",

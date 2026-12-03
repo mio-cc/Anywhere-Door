@@ -18,6 +18,16 @@
 
 ---
 
+## 2026-12-04 04:54 · Gemini · 冻结叶子复查（第 ⑥a 片 K276/K277 合并后），46 个叶子代码不用改
+- 依据：设计仓库提交 e814bc1（`P.09` K276、K277）
+- 完成：`relay stale` 列出 46 个冻结叶子，依据是 `E.01`（补 §3/§4/§5 与 ⑥b `engine/llm/structured` 依赖说明，代码接口与第 ⑥a 片 `engine/exec` 一致）、`E.14` / `E.14.01` / `E.14.06` / `E.14.08`（⑥a 实施卡定稿与冻结状态更新）、`E.16.01`（⑥c 接收表）。46 个冻结叶子的已有实现均不受影响、代码不用改，已逐个 `go run ./tools/relay stale --accept <叶子>`（`G.02.06-R21`），`relay stale` 复核输出“没有需要复查的冻结叶子”。
+- 进行中：无
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：`stale` 为空（验证者：Gemini）
+- 评审：不适用
+- 提交 / 推送：本提交 / 已推送
+
 ## 2026-12-04 04:28 · E.14.06 · Gemini · 交付（第 ⑥a 片 m1-exec-core）
 - 依据：设计仓库提交 b0b4ed0（docs/relay/E.14.06.json）
 - 完成：`engine/exec/join/{join,join_test}.go`、`engine/exec/builtin/{register,register_test}.go`（4 个文件）。实现汇合节点四种等待策略（all / any / count / quorum）、list 收集、dict 编辑态兼容与 M1 冻结预检拒绝，以及 `exec/builtin` 注册 4 个基础执行器。测试用例：E1406-T1、E1406-T3、E1406-T4（3/3 通过；E1406-T2 归 ⑥c 接收）。

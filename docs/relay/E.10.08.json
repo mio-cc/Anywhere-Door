@@ -3,11 +3,11 @@
   "branch": "slice/m0-llm",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-24T14:35:26Z",
-  "docs_commit": "c9019a43fb5a11efceeac8896964a864265977d0",
+  "docs_commit": "e814bc1445b408570fa5d656e462e38dfc8d8d02",
   "docs": {
     "B_后端服务/B.06_app_产品层/B.06.05_模板实例化.md": "sha256:adb8f9853470edcfe568563e511a2392a650b440f5b771721fc89938067757fc",
     "C_契约层/C.13_内置资产格式/C.13.04_模板包.md": "sha256:821a1f0e600070331a92e31e8941036da1520bffb67e75a34e3a787066dab70c",
-    "E_内核_engine/E.01_内核总则.md": "sha256:33991c9dcec3b1dc71eb722ccc643831d35572e5495eb10847ae9b4e7015bbee",
+    "E_内核_engine/E.01_内核总则.md": "sha256:6555c402f6980614999160b6d837794832cf43c9799fca4ffc48d8e33b249f9a",
     "E_内核_engine/E.10_llm_模型适配/E.10.01_统一接口与提供方配置.md": "sha256:e0c46ba384e8544e8da092b6292610367a2d37c16ac4e42838c769edf34402be",
     "E_内核_engine/E.10_llm_模型适配/E.10.08_fake_与录放_cassette.md": "sha256:8ef7292b126d22dc082908bd0780c67ff53481b3e8e50f800276db98806ebd2d",
     "E_内核_engine/E.10_llm_模型适配/E.10.09_重试_超时与限流.md": "sha256:d04fb0300d421de5f5e24c54ddfc1706eecf7f4f8ca9dcf4e4a85a0568cf571e",

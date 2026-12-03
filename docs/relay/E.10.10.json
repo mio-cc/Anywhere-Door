@@ -3,9 +3,9 @@
   "branch": "slice/m1-llm",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-26T08:35:40Z",
-  "docs_commit": "423e24cde174337a87b175b981380d27b33752bb",
+  "docs_commit": "e814bc1445b408570fa5d656e462e38dfc8d8d02",
   "docs": {
-    "E_内核_engine/E.01_内核总则.md": "sha256:33991c9dcec3b1dc71eb722ccc643831d35572e5495eb10847ae9b4e7015bbee",
+    "E_内核_engine/E.01_内核总则.md": "sha256:6555c402f6980614999160b6d837794832cf43c9799fca4ffc48d8e33b249f9a",
     "E_内核_engine/E.10_llm_模型适配/E.10.01_统一接口与提供方配置.md": "sha256:e0c46ba384e8544e8da092b6292610367a2d37c16ac4e42838c769edf34402be",
     "E_内核_engine/E.10_llm_模型适配/E.10.09_重试_超时与限流.md": "sha256:d04fb0300d421de5f5e24c54ddfc1706eecf7f4f8ca9dcf4e4a85a0568cf571e",
     "E_内核_engine/E.10_llm_模型适配/E.10.10_多密钥与故障转移.md": "sha256:fe9678af49223c0ee654f1ebd46b2326f9f73c0e300db4fbd9b01d265a3ff8fa",
@@ -15,6 +15,7 @@
     "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
     "G_工程规范/G.02_AI_实施者守则/G.02_AI_实施者守则.md": "sha256:11729c2775474c6e9e11ab7e788688d6a3a377dae165b3c9b7570ff6a2e90eec",
     "G_工程规范/G.05_Go_编码规范/G.05_Go_编码规范.md": "sha256:a116ce940a1380032606b3492b9197ad2a9f7543b18e5897bbe90573225139dc",
+    "G_工程规范/G.08_代码评审与合并门禁.md": "sha256:2af71f132b37c35180d8600ecbcd85bc59670b954328b69cb992bf33719d6ca4",
     "P_产品总纲/P.07_路线图与里程碑.md": "sha256:9abe57d128fd7495f8550ba5d2c38aa1ae81ff8ed0d1ed265d88ec2bf94b9382",
     "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20"
   },
