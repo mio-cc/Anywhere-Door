@@ -3,7 +3,7 @@
   "branch": "slice/m1-validate",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-25T08:41:21Z",
-  "docs_commit": "e814bc1445b408570fa5d656e462e38dfc8d8d02",
+  "docs_commit": "6658b08e7888b8eb79e1c020e1f3140f8b637dd7",
   "docs": {
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.02_图文档/C.02.03_Edge_连线.md": "sha256:01a47ff5fa817b51689dfd465a6f4f560e83cbb3a845360b0405d234c3a99747",
@@ -24,7 +24,7 @@
     "E_内核_engine/E.04_ext_扩展包加载.md": "sha256:ec7e876e0011e5569017520b3c74bb79cd68a1f3eff4e2f218faea0569aa264a",
     "E_内核_engine/E.14_exec_执行器/E.14.01_资源.md": "sha256:151b7efe725183163eb766ffb21feaaeaaf979e38770b2002dd1adabc5e119f1",
     "E_内核_engine/E.14_exec_执行器/E.14.13_子图引用.md": "sha256:86f09052f4252c32ae46982dbd3284a76d3663c7a2aeb40a57190643b2420c9d",
-    "E_内核_engine/E.14_exec_执行器/E.14_exec_执行器.md": "sha256:cc8c139ebd43adc1d7a75e4fca5be2f0ecbfab2f36c5d35332cb626e698e2b48",
+    "E_内核_engine/E.14_exec_执行器/E.14_exec_执行器.md": "sha256:65471c45b4c247a8764a52f0835aad712a28fbc5d33c66cdfff9e5f12760fb2d",
     "E_内核_engine/E.16_run_运行/E.16_run_运行.md": "sha256:26c4926a442d4bc9f200fef4a2aad910b69acbb211addb78aceec004f22d0472",
     "G_工程规范/G.02_AI_实施者守则/G.02.01_实施任务包格式.md": "sha256:0c703857f67d97d9a3710822a858942a20b63dd69baa9b2a6498617d198a0164",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",

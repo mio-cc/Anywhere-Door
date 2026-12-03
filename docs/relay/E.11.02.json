@@ -3,10 +3,10 @@
   "branch": "slice/m1-tools-ctx",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-26T11:51:58Z",
-  "docs_commit": "e814bc1445b408570fa5d656e462e38dfc8d8d02",
+  "docs_commit": "6658b08e7888b8eb79e1c020e1f3140f8b637dd7",
   "docs": {
     "C_契约层/C.03_节点定义_NodeDef/C.03.03_锁定字段.md": "sha256:0cfa0e95d44415e9e3bb133c3938a36fa3a87f8fefb5c9cb4968e6185dc8d2f7",
-    "E_内核_engine/E.01_内核总则.md": "sha256:6555c402f6980614999160b6d837794832cf43c9799fca4ffc48d8e33b249f9a",
+    "E_内核_engine/E.01_内核总则.md": "sha256:7764dcb253695a8c2f1039947f15e2444b7d248e3392c978db60f26d8d7e4458",
     "E_内核_engine/E.10_llm_模型适配/E.10.07_Token_计数.md": "sha256:c17254bb642d78aecfa6ddf33cf545c1433b95fb8e252b97b2e840441e763f9c",
     "E_内核_engine/E.11_tools_工具/E.11.01_Tool_接口与注册.md": "sha256:670ce76eafaff25c3e0e0ecc1bec5c6e19bf5b2a140af4a4d453a6d9f17ae727",
     "E_内核_engine/E.11_tools_工具/E.11.02_结果裁剪与原文指针.md": "sha256:ce38918ed255d0941fa18b8da488fbafcd06aee79c2109ac1089585f95a8e8d9",

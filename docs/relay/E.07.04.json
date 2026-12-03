@@ -3,10 +3,10 @@
   "branch": "slice/m0-store",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T16:48:11Z",
-  "docs_commit": "e814bc1445b408570fa5d656e462e38dfc8d8d02",
+  "docs_commit": "6658b08e7888b8eb79e1c020e1f3140f8b637dd7",
   "docs": {
     "C_契约层/C.06_事件/C.06.01_事件信封.md": "sha256:2feb20c08eafd18d3d66a4721fb12d53c58f39ea3189eb0a632109099b0aea4b",
-    "E_内核_engine/E.01_内核总则.md": "sha256:6555c402f6980614999160b6d837794832cf43c9799fca4ffc48d8e33b249f9a",
+    "E_内核_engine/E.01_内核总则.md": "sha256:7764dcb253695a8c2f1039947f15e2444b7d248e3392c978db60f26d8d7e4458",
     "E_内核_engine/E.05_op_Op_引擎/E.05_op_Op_引擎.md": "sha256:1fa38d7225bac8d1b04fc139158c65bf2fab2df6ad66ec8a5074bb192a30406e",
     "E_内核_engine/E.07_store_持久化/E.07.01_Store_接口.md": "sha256:f01f1e433160d45ea91dcc386d032cb5264db37e481f43b64dc6cde572ed10f9",
     "E_内核_engine/E.07_store_持久化/E.07.02_SQLite_表结构.md": "sha256:7b6257f3279b02880166c9573a0e3dcc7237b7744d211e0d4faf5eb629cb2266",

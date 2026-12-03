@@ -3,7 +3,7 @@
   "branch": "slice/m1-validate",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-25T08:49:22Z",
-  "docs_commit": "e814bc1445b408570fa5d656e462e38dfc8d8d02",
+  "docs_commit": "6658b08e7888b8eb79e1c020e1f3140f8b637dd7",
   "docs": {
     "C_契约层/C.03_节点定义_NodeDef/C.03.02_参数_schema_与控件映射.md": "sha256:fc75fee3cb4101167d0e83726cce4cf708ed4df836d8ebdc95b88096e8ff6f26",
     "C_契约层/C.03_节点定义_NodeDef/C.03.05_参数界面提示.md": "sha256:c77923a96081275e89b07f5e8e0f6d49627078793b9ece7ae3ddc92f44d29bf2",
@@ -12,7 +12,7 @@
     "C_契约层/C.04_端口类型系统/C.04.03_泛型_T_推断.md": "sha256:6f474e7d6d67fa3d4b3a3af23fa043f01eb70f86a314c1d9e4c0b4cc57961dce",
     "C_契约层/C.04_端口类型系统/C.04.04_多连与列表.md": "sha256:d295ee3b34e300f0582992c014e0744b5708bab7e724ddbcb5bea4bc099a4bfd",
     "C_契约层/C.04_端口类型系统/C.04_端口类型系统.md": "sha256:e560f1c9fd65ec29001b7337a61abbc344ff31cf4baf7d396d72e5785bc8f7fb",
-    "E_内核_engine/E.01_内核总则.md": "sha256:6555c402f6980614999160b6d837794832cf43c9799fca4ffc48d8e33b249f9a",
+    "E_内核_engine/E.01_内核总则.md": "sha256:7764dcb253695a8c2f1039947f15e2444b7d248e3392c978db60f26d8d7e4458",
     "E_内核_engine/E.03_schema_注册与校验/E.03.01_Registry.md": "sha256:5946eaa25d9abbf7c8a450647fc2e2fe26d535339528fd6c67bf283f3b5307ee",
     "E_内核_engine/E.03_schema_注册与校验/E.03.02_类型检查与_T_推断.md": "sha256:c09295ec53374e1c4ce83ac52f1c87abf5151ef20943940444d33a9955227dc1",
     "E_内核_engine/E.03_schema_注册与校验/E.03.03_图校验规则清单.md": "sha256:87d00f9dadf94b2e32c2a783cb15d6c9c0ddada89c19b3a35e269c9ab67f2052",

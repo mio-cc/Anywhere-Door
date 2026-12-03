@@ -3,7 +3,7 @@
   "branch": "slice/m1-op",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-25T15:45:43Z",
-  "docs_commit": "e814bc1445b408570fa5d656e462e38dfc8d8d02",
+  "docs_commit": "6658b08e7888b8eb79e1c020e1f3140f8b637dd7",
   "docs": {
     "B_后端服务/B.03_HTTP_API_总则/B.03_HTTP_API_总则.md": "sha256:799e060041f68c8b401837bae29a3a85000003e1e92d32c860d92feb53fd9c29",
     "B_后端服务/B.04_API_资源/B.04.02_ops_操作提交.md": "sha256:45d76ad3a047862ac20ee56e97acff30c0cd62579aa52c9c15c6d51bb1195d0e",
@@ -17,7 +17,7 @@
     "C_契约层/C.06_事件/C.06.03_图事件目录.md": "sha256:4e0a84fd5863be082cade5f6c0fff963ad309198a19937266d168e1b36c53982",
     "C_契约层/C.11_错误码表.md": "sha256:bffafd4a1cad6e745dfc19583eb553f81856f12fbe1e56abb3b17694b387cf26",
     "C_契约层/C.12_版本与迁移.md": "sha256:c5a6935e956f1e95ce6dca3ec915397c9957681f366894a4f0113943637b16bf",
-    "E_内核_engine/E.01_内核总则.md": "sha256:6555c402f6980614999160b6d837794832cf43c9799fca4ffc48d8e33b249f9a",
+    "E_内核_engine/E.01_内核总则.md": "sha256:7764dcb253695a8c2f1039947f15e2444b7d248e3392c978db60f26d8d7e4458",
     "E_内核_engine/E.02_graph_图模型/E.02_graph_图模型.md": "sha256:53ae43f51874d6066eb096d21366fc603720aad75761118e6f4609ecfe7266f9",
     "E_内核_engine/E.03_schema_注册与校验/E.03.03_图校验规则清单.md": "sha256:87d00f9dadf94b2e32c2a783cb15d6c9c0ddada89c19b3a35e269c9ab67f2052",
     "E_内核_engine/E.05_op_Op_引擎/E.05.01_应用_Apply.md": "sha256:236a2277bb6d6c4469cd7e22d7b37e53bceea7b508d215dd7b838ff8bd39616a",

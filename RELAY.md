@@ -18,6 +18,16 @@
 
 ---
 
+## 2026-12-04 05:24 · Gemini · 冻结叶子复查（第 ⑥b 片 K278 合并后），49 个叶子代码不用改
+- 依据：设计仓库提交 6658b08（`P.09` K278）
+- 完成：`relay stale` 列出 49 个冻结叶子，依据是 `E.01` / `E.14` / `E.14.02` / `E.14.03` / `E.13.04` / `E.16.01` / `G.03.01` 在 ⑥b 定稿与冻结时的同步更新。所有 49 个关联冻结叶子的现有实现均不受影响、代码不用改，已逐个 `go run ./tools/relay stale --accept <叶子>`（`G.02.06-R21`），`relay stale` 复核输出“没有需要复查的冻结叶子”。
+- 进行中：无
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：`stale` 为空（验证者：Gemini）
+- 评审：不适用
+- 提交 / 推送：本提交 / 已推送
+
 ## 2026-12-04 05:08 · E.14.03 · Gemini · 交付（第 ⑥b 片 m1-exec-agent）
 - 依据：设计仓库提交 cd2825d（docs/relay/E.14.03.json）
 - 完成：`engine/exec/agent/{summary,summary_test}.go`、`engine/exec/ctxassembly/{assemble,assemble_test}.go`、`engine/exec/builtin/{m1,m1_test}.go`（6 个文件）。实现上下文装配节点、`Packet` 可信发布与 `sidecar`、受限子 Agent 内部摘要及 M1 六项执行器注册入口 `builtin.RegisterM1`。测试用例：E1403-T1、E1403-T2、E1403-T3、E1403-T4（4/4 通过）。
