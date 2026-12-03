@@ -18,6 +18,61 @@
 
 ---
 
+## 2026-12-04 04:28 · E.14.06 · Gemini · 交付（第 ⑥a 片 m1-exec-core）
+- 依据：设计仓库提交 b0b4ed0（docs/relay/E.14.06.json）
+- 完成：`engine/exec/join/{join,join_test}.go`、`engine/exec/builtin/{register,register_test}.go`（4 个文件）。实现汇合节点四种等待策略（all / any / count / quorum）、list 收集、dict 编辑态兼容与 M1 冻结预检拒绝，以及 `exec/builtin` 注册 4 个基础执行器。测试用例：E1406-T1、E1406-T3、E1406-T4（3/3 通过；E1406-T2 归 ⑥c 接收）。
+- 进行中：无
+- 下一步：跑整片 `go run ./tools/relay slice m1-exec-core`、`-race` 与合并前检查，并完成独立评审。
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：①–⑥ 通过，⑦ 留待整片 `relay slice m1-exec-core`（验证者：Gemini）
+- 评审：待整片独立评审
+- 提交 / 推送：本棒本地提交 / 片内暂不推送
+
+## 2026-12-04 04:25 · E.14.08 · Gemini · 交付（第 ⑥a 片 m1-exec-core）
+- 依据：设计仓库提交 b0b4ed0（docs/relay/E.14.08.json）
+- 完成：`engine/exec/branch/{branch,branch_test}.go`（2 个文件）。实现分支节点条件表达式求值（基于 expr-lang/expr 沙箱）、双向输出路由与禁用函数调用检查。测试用例：E1408-T1、E1408-T3（2/2 通过；E1408-T2 归 ⑥c 接收）。
+- 进行中：无
+- 下一步：同片领取 `E.14.06`
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：①–⑥ 通过，⑦ 留待整片 `relay slice m1-exec-core`（验证者：Gemini）
+- 评审：待整片独立评审
+- 提交 / 推送：本棒本地提交 / 片内暂不推送
+
+## 2026-12-04 04:20 · E.14.04 · Gemini · 交付（第 ⑥a 片 m1-exec-core）
+- 依据：设计仓库提交 b0b4ed0（docs/relay/E.14.04.json）
+- 完成：`engine/exec/tool/{tool,tool_test}.go`（2 个文件）。实现工具节点两用模式（输出工具端 / 直接执行）、速率限制不降档、参数合并与校验、缓存键及结果转换。测试用例：E1404-T1、E1404-T2、E1404-T3、E1404-T4、E1404-T5、E1404-T6（6/6 通过）。
+- 进行中：无
+- 下一步：同片领取 `E.14.08`
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：①–⑥ 通过，⑦ 留待整片 `relay slice m1-exec-core`（验证者：Gemini）
+- 评审：待整片独立评审
+- 提交 / 推送：本棒本地提交 / 片内暂不推送
+
+## 2026-12-04 04:13 · E.14.01 · Gemini · 交付（第 ⑥a 片 m1-exec-core）
+- 依据：设计仓库提交 b0b4ed0（docs/relay/E.14.01.json）
+- 完成：`engine/exec/resource/{resource,resource_test}.go`（2 个文件）。实现资源节点 5 种 kind（模型、提示词、角色卡、列表、常量）引用与模板插值解析、不泄露密钥、缓存键与校验。测试用例：E1401-T1、E1401-T3、E1401-T4、E1401-T5（4/4 通过；E1401-T2 归 ⑥c 接收）。
+- 进行中：无
+- 下一步：同片领取 `E.14.04`
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：①–⑥ 通过，⑦ 留待整片 `relay slice m1-exec-core`（验证者：Gemini）
+- 评审：待整片独立评审
+- 提交 / 推送：本棒本地提交 / 片内暂不推送
+
+## 2026-12-04 04:10 · E.14.15 · Gemini · 交付（第 ⑥a 片 m1-exec-core）
+- 依据：设计仓库提交 b0b4ed0（docs/relay/E.14.15.json）
+- 完成：11 个白名单 Go 文件（`engine/exec/{executor,runctx,value,registry,errors}.go`、`engine/exec/exectest/context.go` 及对应 5 份测试）。注册和派发分别检查模型能力；端口输入按快照顺序传递并保留引用、污染及 inherit；工具和模型使用运行注入的能力；测试替身不启动调度器。测试用例：E1415-T1、E0301-T11、E01-T3、E1415-T2、E1415-T3、E1415-T4、E1415-T5、E1415-T6、E1415-T7（9/9 通过）。
+- 进行中：无
+- 下一步：同片领取 `E.14.01`
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：①–⑥ 通过，⑦ 留待整片 `relay slice m1-exec-core`（验证者：Gemini）
+- 评审：待整片独立评审
+- 提交 / 推送：本棒本地提交 / 片内暂不推送
+
 ## 2026-11-27 16:32 · Codex（m1-accept） · 冻结叶子复查（第 ⑤b、⑧、⑨a、⑨b、修复片 m1-web-ui-fix、⑨c 合并后 / K275），57 个叶子代码不用改
 - 依据：设计仓库提交 5d4b4f1（`P.09` K275）
 - 完成：`relay stale` 列出 57 个冻结叶子（输出与 `.relay/review/stale-list.txt` 逐字节一致），依据是 29 份文档在冻结后改过。按 K275 主线逐份复查的裁决：**代码都不用改**，逐个 `go run ./tools/relay stale --accept <叶子>`（`G.02.06-R21`），57 个全部成功、无报错；复核 `relay stale` 输出"没有需要复查的冻结叶子"。只改了 57 份 `docs/relay/<叶子>.json` 的依据指纹，没改任何代码。
