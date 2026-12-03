@@ -286,6 +286,15 @@ func cutTokens(s string, limit int, cnt Counter) string {
 // PointerText 是指针形式："【段名】一句摘要 [原文: ws://…]"。一句摘要取到第一个句号、问号、感叹号或换行，最多 80 字。
 func PointerText(name, text string, ref blob.Ref) string {
 	s := strings.TrimSpace(text)
+	// 结构化段可能以「- items:」等容器行开头；跳到第一条带值的行。
+	for line := range strings.SplitSeq(s, "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || line == "-" || strings.HasSuffix(line, ":") || line == "{" || line == "[" {
+			continue
+		}
+		s = line
+		break
+	}
 	var b strings.Builder
 	n := 0
 	for _, r := range s {

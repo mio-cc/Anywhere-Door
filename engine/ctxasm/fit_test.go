@@ -203,3 +203,14 @@ func TestFit(t *testing.T) {
 		}
 	})
 }
+
+func TestPointerStructured(t *testing.T) {
+	t.Run("K274 结构化指针", func(t *testing.T) {
+		got := ctxasm.PointerText("资料", `- items:
+    - title: 第一条资料
+    - title: 下一条`, "ws://ref")
+		if got != "【资料】- title: 第一条资料 [原文: ws://ref]" {
+			t.Fatal(got)
+		}
+	})
+}

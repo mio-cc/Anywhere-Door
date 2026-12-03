@@ -42,11 +42,11 @@
       "tokens": 70
     },
     {
-      "content": "【必要输入】- items: [原文: ws://sha256:fc4db50a604caf31a38562235d4351bddd727a6464904f66b7798980042d48f7]",
+      "content": "【必要输入】- vendor-a [原文: ws://sha256:fc4db50a604caf31a38562235d4351bddd727a6464904f66b7798980042d48f7]",
       "name": "必要输入",
       "source": "in.task.inputs",
-      "tokens": 97
+      "tokens": 99
     }
   ],
-  "tokens": 262
+  "tokens": 264
 }

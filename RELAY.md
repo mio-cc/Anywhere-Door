@@ -18,6 +18,61 @@
 
 ---
 
+## 2026-12-04 05:08 · E.14.03 · Gemini · 交付（第 ⑥b 片 m1-exec-agent）
+- 依据：设计仓库提交 cd2825d（docs/relay/E.14.03.json）
+- 完成：`engine/exec/agent/{summary,summary_test}.go`、`engine/exec/ctxassembly/{assemble,assemble_test}.go`、`engine/exec/builtin/{m1,m1_test}.go`（6 个文件）。实现上下文装配节点、`Packet` 可信发布与 `sidecar`、受限子 Agent 内部摘要及 M1 六项执行器注册入口 `builtin.RegisterM1`。测试用例：E1403-T1、E1403-T2、E1403-T3、E1403-T4（4/4 通过）。
+- 进行中：无
+- 下一步：跑整片 `go run ./tools/relay slice m1-exec-agent`、`-race` 与合并前检查，并完成独立评审。
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：①–⑥ 通过，⑦ 留待整片 `relay slice m1-exec-agent`（验证者：Gemini）
+- 评审：待整片独立评审
+- 提交 / 推送：本棒本地提交 / 片内暂不推送
+
+## 2026-12-04 05:06 · E.14.02.01 · Gemini · 交付（第 ⑥b 片 m1-exec-agent）
+- 依据：设计仓库提交 cd2825d（docs/relay/E.14.02.01.json）
+- 完成：`engine/exec/agent/{agent,loop,loop_test}.go`（3 个文件）。实现 Agent 模型与工具调用循环、最大轮数与最大工具调用次数限制、错误回传、并发工具按原序回传及可信上下文包注入 `ws_read`。测试用例：E140201-T1、E140201-T2、E140201-T5、E1402-T5（4/4 通过）。
+- 进行中：无
+- 下一步：同片领取 `E.14.03`
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：①–⑥ 通过，⑦ 留待整片 `relay slice m1-exec-agent`（验证者：Gemini）
+- 评审：待整片独立评审
+- 提交 / 推送：本棒本地提交 / 片内暂不推送
+
+## 2026-12-04 05:04 · E.14.02.03 · Gemini · 交付（第 ⑥b 片 m1-exec-agent）
+- 依据：设计仓库提交 cd2825d（docs/relay/E.14.02.03.json）
+- 完成：`engine/exec/agent/output.go`、`engine/exec/agent/output_test.go`（2 个文件）。实现 Agent 结构化输出解析（调用 `engine/llm/structured`）、错误反馈修正重试及大输出转工作区引用。测试用例：E140203-T1、E140203-T2、E140203-T3（3/3 通过）。
+- 进行中：无
+- 下一步：同片领取 `E.14.02.01`
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：①–⑥ 通过，⑦ 留待整片 `relay slice m1-exec-agent`（验证者：Gemini）
+- 评审：待整片独立评审
+- 提交 / 推送：本棒本地提交 / 片内暂不推送
+
+## 2026-12-04 05:03 · E.13.04 · Gemini · 交付（第 ⑥b 片 m1-exec-agent）
+- 依据：设计仓库提交 cd2825d（docs/relay/E.13.04.json）
+- 完成：`engine/ctxasm/fit.go`、`engine/ctxasm/fit_test.go`、`engine/ctxasm/testdata/exec_packet.golden`（3 个文件）。落实 K274 结构化指针摘要跳过容器行、裸 `-` 与独立括号，并更新黄金样例。测试用例：E1304-T1–T5、TestPointerStructured/K274、TestAssemble/E1302-T1（全部通过）。
+- 进行中：无
+- 下一步：同片领取 `E.14.02.03`
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：①–⑥ 通过，⑦ 留待整片 `relay slice m1-exec-agent`（验证者：Gemini）
+- 评审：待整片独立评审
+- 提交 / 推送：本棒本地提交 / 片内暂不推送
+
+## 2026-12-04 04:59 · G.03.01 · Gemini · 交付（第 ⑥b 片 m1-exec-agent）
+- 依据：设计仓库提交 cd2825d（docs/relay/G.03.01.json）
+- 完成：`tools/depcheck/rules.yaml`、`tools/depcheck/main_test.go`（2 个文件）。按 K276/K278 在 `engine/exec/**` 精确放行 `engine/llm/structured`，不放开其他 `llm` 子包。测试用例：G0301-T1、G0301-T2、G0301-T3、G0301-T4（4/4 通过）。
+- 进行中：无
+- 下一步：同片领取 `E.13.04`
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：①–⑥ 通过，⑦ 留待整片 `relay slice m1-exec-agent`（验证者：Gemini）
+- 评审：待整片独立评审
+- 提交 / 推送：本棒本地提交 / 片内暂不推送
+
 ## 2026-12-04 04:54 · Gemini · 冻结叶子复查（第 ⑥a 片 K276/K277 合并后），46 个叶子代码不用改
 - 依据：设计仓库提交 e814bc1（`P.09` K276、K277）
 - 完成：`relay stale` 列出 46 个冻结叶子，依据是 `E.01`（补 §3/§4/§5 与 ⑥b `engine/llm/structured` 依赖说明，代码接口与第 ⑥a 片 `engine/exec` 一致）、`E.14` / `E.14.01` / `E.14.06` / `E.14.08`（⑥a 实施卡定稿与冻结状态更新）、`E.16.01`（⑥c 接收表）。46 个冻结叶子的已有实现均不受影响、代码不用改，已逐个 `go run ./tools/relay stale --accept <叶子>`（`G.02.06-R21`），`relay stale` 复核输出“没有需要复查的冻结叶子”。

@@ -1,16 +1,17 @@
 {
   "leaf": "E.13.04",
-  "branch": "slice/m1-tools-ctx",
-  "claimed_by": "Quick（AWS Quick）",
-  "claimed_at": "2026-11-26T12:42:48Z",
-  "docs_commit": "e814bc1445b408570fa5d656e462e38dfc8d8d02",
+  "branch": "slice/m1-exec-agent",
+  "claimed_by": "Gemini",
+  "claimed_at": "2026-12-03T21:00:09Z",
+  "docs_commit": "cd2825ddfb2c99a6e4aff97e011988dace6162b8",
   "docs": {
     "C_契约层/C.13_内置资产格式/C.13.01_配方_recipe.md": "sha256:55a055294d97a6d6c82d59dbf8d47f88a48d91e73ce0a69906daf74a000d6b90",
-    "E_内核_engine/E.01_内核总则.md": "sha256:6555c402f6980614999160b6d837794832cf43c9799fca4ffc48d8e33b249f9a",
-    "E_内核_engine/E.13_ctxasm_上下文装配/E.13.04_溢出处理.md": "sha256:4782eec2ba257a433bcd991de912343993425b5762c64f020e6a616ffba4e861",
+    "E_内核_engine/E.01_内核总则.md": "sha256:7764dcb253695a8c2f1039947f15e2444b7d248e3392c978db60f26d8d7e4458",
+    "E_内核_engine/E.13_ctxasm_上下文装配/E.13.04_溢出处理.md": "sha256:bacd905f48f1d4c7b8992abbf3b7cf0217e21243a1816aecd8f8df30d065085f",
     "E_内核_engine/E.13_ctxasm_上下文装配/E.13_ctxasm_上下文装配.md": "sha256:be2b083453c91cb213e0eea912f83777893949679a70c59f1b808c439178a1da",
-    "E_内核_engine/E.14_exec_执行器/E.14.02_Agent/E.14.02_Agent.md": "sha256:c6a006bf96a66302e4b7cee2dfb2c017c053c3cb6a6dbbfe8f830fb9977ecfd8",
-    "E_内核_engine/E.14_exec_执行器/E.14.03_上下文装配节点.md": "sha256:fa0bde1f664720e6aeadca79d58b6adaf7d6fdfbfa690fc98f29999c8cfe3a78",
+    "E_内核_engine/E.14_exec_执行器/E.14.02_Agent/E.14.02.01_工具调用循环.md": "sha256:114b1f0a4cb83ba472a5f5ef2f0a620c603f5eea8ff68b646f98d0ed6803a097",
+    "E_内核_engine/E.14_exec_执行器/E.14.02_Agent/E.14.02_Agent.md": "sha256:819ec0db755096f280ecdac796e8f59b72e302b58d35ba47be981aa6730db8b6",
+    "E_内核_engine/E.14_exec_执行器/E.14.03_上下文装配节点.md": "sha256:32f4dac8bd412bc340ca7a987dda0a07716f7fbc33eadbc264dd2b9188e93a6c",
     "E_内核_engine/E_内核_engine.md": "sha256:c3274d4356e442de66173f3af36dd1a1c8e73fab35eac50c1e094fe5aaf3689a",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
     "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
@@ -23,7 +24,7 @@
   },
   "stubs": [],
   "state": "merged",
-  "slice": "m1-tools-ctx",
-  "base": "548a3c810220dba140bbf2653c77420d10759088",
-  "head": "21a499019ffa22f15b7e55a95002634386c33e12"
+  "slice": "m1-exec-agent",
+  "base": "aa8fbbd57082b9bd28e3bd884545c95f3af30ee1",
+  "head": "9c78495d2d58fe7829d63d37df6198e15f99c9b7"
 }

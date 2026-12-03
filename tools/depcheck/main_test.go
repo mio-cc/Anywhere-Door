@@ -219,7 +219,7 @@ func TestRepo(t *testing.T) {
 			{pkg: "engine/tools/**", hasAllow: true, allow: a("gen/**", "engine/blob/**", "engine/obs/**", "engine/authz/**", "engine/tools/**")},
 			{pkg: "engine/mcp/**", hasAllow: true, allow: a("gen/**", "engine/tools/**", "engine/mcp/**")},
 			{pkg: "engine/ctxasm/**", hasAllow: true, allow: a("gen/**", "engine/schema/**", "engine/blob/**", "engine/llm", "engine/ctxasm/**")},
-			{pkg: "engine/exec/**", hasAllow: true, allow: a("gen/**", "engine/graph/**", "engine/schema/**", "engine/ctxasm/**", "engine/llm", "engine/tools", "engine/obs/**", "engine/blob/**", "engine/exec/**")},
+			{pkg: "engine/exec/**", hasAllow: true, allow: a("gen/**", "engine/graph/**", "engine/schema/**", "engine/ctxasm/**", "engine/llm", "engine/llm/structured", "engine/tools", "engine/obs/**", "engine/blob/**", "engine/exec/**")},
 			{pkg: "engine/sched/**", hasAllow: true, allow: a("gen/**", "engine/graph/**", "engine/obs/**", "engine/exec", "engine/sched/**")},
 			{pkg: "engine/run/**", deny: a("engine/orch/**")},
 			{pkg: "engine/orch/**", hasAllow: true, allow: a("gen/**", "engine/graph/**", "engine/op/**", "engine/schema/**", "engine/authz/**", "engine/tools/**", "engine/exec", "engine/orch/**")},

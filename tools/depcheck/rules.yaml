@@ -51,7 +51,7 @@ rules:
     allow: [gen/**, engine/schema/**, engine/blob/**, engine/llm, engine/ctxasm/**]
     why: ctxasm 只依赖 gen、schema、blob 和 llm 的接口包（E.01 §1）
   - pkg: engine/exec/**
-    allow: [gen/**, engine/graph/**, engine/schema/**, engine/ctxasm/**, engine/llm, engine/tools, engine/obs/**, engine/blob/**, engine/exec/**]
+    allow: [gen/**, engine/graph/**, engine/schema/**, engine/ctxasm/**, engine/llm, engine/llm/structured, engine/tools, engine/obs/**, engine/blob/**, engine/exec/**]
     why: exec 只依赖 gen、graph、schema、ctxasm、obs、blob 和 llm、tools 的接口包（E.01 §1）
   - pkg: engine/sched/**
     allow: [gen/**, engine/graph/**, engine/obs/**, engine/exec, engine/sched/**]
