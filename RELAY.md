@@ -18,6 +18,17 @@
 
 ---
 
+## 2026-12-04 18:12 · E.14.03 · Quick · 交付（K283 T5 补测，人工授权例外）
+- 依据：设计仓库提交 db6f292（docs/relay/E.14.03.json）
+- 完成：E1403-T1–T5；T5 按 G.05.03-R8 拆至 packet_isolation_test.go
+- 进行中：无
+- 下一步：设计仓库冻结 E.14.03；随后前端 W.04.01（deps.ts 方案 2、client.test.ts 假值）
+- 桩：无
+- 上报单 / 阻塞：W10-T14 已由 W.10 修复解决；运行缓存/模型事件等⑥c 问题仍独立未解
+- relay check：①–⑦ 通过 5/5；race/vet/depcheck/govulncheck/gitleaks 均通过（验证者：Quick，人工授权例外同一方）
+- 评审：docs/relay/E.14.03.review.md 复审，批准合并（评审者：Quick，人工授权例外同一方）
+- 提交 / 推送：squash 合并 main 后推送
+
 ## 2026-12-04 18:05 · W.10 · Quick · 交付（W10-T14 测试归类修正，人工授权例外）
 - 依据：设计仓库提交 df75ce1（docs/relay/W.10.json）；裁决 37ca079，按 G.02.06-R21 重开。
 - 完成：`web/vitest.config.ts` 的 `NODE_DIRS` 加入 `src/lib/i18n/zh.test.ts`；阈值、断言、样例、编号不变。
@@ -39,6 +50,19 @@
 - relay check：未运行
 - 评审：未开始
 - 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-04 12:55 · E.14.03 · Antigravity · 领取（K283 仅测试修复）
+- 依据：设计仓库提交469fcbc（docs/relay/E.14.03.json），正式新任务包已核对B唯一assembly_test.go、D T1–T5、直接引用齐全。领取工具默认feat/未注明已据真实角色改为fix/E.14.03-packet-isolation/Antigravity，文档指纹与领取时间不改。
+- 完成：前置F2已由非实施者15项评审后合并推送6344bbed并在设计6065e7a冻结。路由后回查核对产品/test blob、19份证据指纹与合并树一致；本片web audit曾复用旧结果不合每片要求，12:42由新非实施者实际补跑退出0，明确是合并后补验。回查更正记录已随设计提交469fcbc推送；不追改旧评审时序。缺测基线明确缺少E1403-T5，其余任务包检查通过。
+- 进行中：T5已追加并提交 `5aea189`；本包测试、race、vet、lint均通过，非法ULID夹具已修正。按设计 `44cf93b` 裁决（G.05.03-R8 拆分），T5连续块及局部夹具原样迁移至 `packet_isolation_test.go`，`assembly_test.go` 恢复为 `6344bbe` 内容；`git diff 6344bbe` 无差异、T5块与 `5aea189` 逐行一致、本包 T1–T5/race/vet/lint（0 issues）通过，提交 `b167d44`。依据经 `relay start --resume --accept-docs` 更新到设计 `db6f292`（只改实施卡白名单与变更记录），`relay diff` 为空。
+- 例外说明：2026-12-04 项目负责人人工授权特殊情况，本棒由同一方接管裁决、验证与评审，不再等待其他模型；仍不删、不跳过、不放宽测试，不改检查工具，不调用真实模型 API。
+- W10-T14 定位：node 单跑 1465ms、jsdom 单跑 2253ms、jsdom 全量并行 4144ms（限额 5000ms）；根因判断为 ESLint 类 Node 测试被分在 jsdom 项目，冷加载叠加并行争用。处理方案待负责人确认后写入设计裁决。
+- 下一步：等待独立验证者处理正式门禁；当前 `relay check` 在⑦ `go run ./tools/build -check` 因既有 `web/src/lib/i18n/zh.test.ts` 的 `W10-T14` 5000ms超时失败，按首错即停。后续race/vet/depcheck/deps/gitleaks/govulncheck/web audit/coverage本轮未运行，不合并、不冻结、不绕过前端测试。
+- 桩：无
+- 上报单 / 阻塞：本叶T5逻辑与本包门禁通过；阻塞是白名单外既有前端测试超时，不得在本叶修改web或检查器。运行缓存键范围/合法cached状态、模型事件、C.14版本等仍独立未解，未领取运行层。12:44只读stale列16叶，未批量接受。
+- relay check：①–⑥通过；⑦失败：`W10-T14 中文字面量 lint 样例检查`超时，原始日志在父ART `scratch/packet-verify-relay-check.log`。
+- 评审：独立验证者已完成静态逐条评审：T5及范围符合；第11项完整门禁不符合、第12项有疑问，评审文件待暂存，当前不批准合并。
+- 提交 / 推送：领取db8aaa9、交接同步c1564ea、实现5aea189 / 尚未合并或推送；评审文件未提交，待前端无关门禁恢复后从当前提交继续验证。
 
 ## 2026-12-04 12:11 · E.14.04 · Antigravity · 续做（K282 独立验收收尾）
 - 依据：设计仓库提交02d9727（docs/relay/E.14.04.json）；正式任务包B两文件/D T1–T10，K282/R8明确原T5错误null样本收紧。relay默认feat领取后按R21改名fix/E.14.04-args-validation并同步领取记录，不改指纹。
