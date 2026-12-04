@@ -3,7 +3,7 @@
   "branch": "slice/m0-contract",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T05:48:25Z",
-  "docs_commit": "5d4b4f15258dbc69f85292cda182a52adf12f602",
+  "docs_commit": "6560667b981745980ef6c756d790bc2c98edf807",
   "docs": {
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.02_图文档/C.02.01_Graph_顶层结构.md": "sha256:67d0e745abe466110063e6886d45ea9fa3d95255dac0cdb0d7e0eba3bc8d247c",
@@ -12,7 +12,7 @@
     "C_契约层/C.03_节点定义_NodeDef/C.03.01_NodeDef_结构.md": "sha256:c5032b2c62026b675c667da77a37211cbfa400a642a9f3c5b98482f47b05f21c",
     "C_契约层/C.03_节点定义_NodeDef/C.03.05_参数界面提示.md": "sha256:c77923a96081275e89b07f5e8e0f6d49627078793b9ece7ae3ddc92f44d29bf2",
     "C_契约层/C.04_端口类型系统/C.04.02_兼容规则.md": "sha256:2e0b6695ef4e117fa82e1fa98e0fa2a0d893ba081e33962c5e57c72cef751036",
-    "C_契约层/C.11_错误码表.md": "sha256:bffafd4a1cad6e745dfc19583eb553f81856f12fbe1e56abb3b17694b387cf26",
+    "C_契约层/C.11_错误码表.md": "sha256:e1e96258d63ba8907eaa12302e3f8b5de1629b8853754263b5b5631645e955bb",
     "C_契约层/C_契约层.md": "sha256:a9ff352d8a4eb3ded437b9fe5b69d7e6a0d1fcf13ff3db9756c8999a809849e4",
     "E_内核_engine/E.03_schema_注册与校验/E.03.02_类型检查与_T_推断.md": "sha256:c09295ec53374e1c4ce83ac52f1c87abf5151ef20943940444d33a9955227dc1",
     "E_内核_engine/E.03_schema_注册与校验/E.03.03_图校验规则清单.md": "sha256:87d00f9dadf94b2e32c2a783cb15d6c9c0ddada89c19b3a35e269c9ab67f2052",

@@ -18,6 +18,12 @@
 
 ---
 
+## 2026-12-04 21:20 · B.03.05、B.04.15、C.01、C.02.03、C.05.01、C.06.01、C.07、C.08、E.02.01、E.03.01、E.03.03、E.03.04、E.05.01、E.05.05、E.09.01、E.10.01、E.11.08、E.13.02、E.13.04、E.14.01、E.14.03、E.14.06、E.14.08、E.15.01、E.15.02、W.04.01、W.10 · Quick · 依据复查（人工授权例外）
+- 依据：设计仓库 5d4b4f1 / 379d34d / 6658b08 / db6f292 / 19f2e65 / 8ca3628 / df75ce1 → 6560667（docs/relay/ 下 27 个叶子的 json）；relay stale 指出 C.11（12 叶）、C.06.02（C.01、C.06.01、C.07、C.08）、E.16.01（11 叶）、E.14.03（E.13.02、E.13.04、E.14.03、W.10）、E.16.06（E.14.06）在冻结后改过，改动提交 0009c14（K280、K284、K285）与 6560667（C.11、C.06.02 按 R21 重开为已审）。
+- 读了什么：git diff 379d34d..6560667 五份文档。C.11：新增 422 `run_unsupported`，errors.schema.json 次版本 1.0 → 1.1，修复范围写明 schema、文案、gen/ 由 C.11 自己的修复分支改，`statusOf` 由返回该码的接口叶子补。C.06.02：`llm.call.strategy` 加 `text`，`llm.fallback` 加 `kind: strategy|target`，run-event.schema.json 次版本 1.1 → 1.2，C0602-T3 版本断言与新增 T5 都在其自身修复范围内。E.16.01（草稿）：§7 加 `run_unsupported` 返回规则，实施卡加 control.go、adapter.go，E1403-T2 正向命中移到 M2。E.14.03：只登记跨叶验收按 K284 调整，写明本叶代码与用例不变、不重开。E.16.06（草稿）：只说明接缝归 E.16.01、白名单不扩。
+- 结论：代码不用改。改动都是 C.11、C.06.02 待做的契约修复，或 E.16.01、E.16.06 两份草稿的将来工作，已冻结叶子的接口、类型与不变量不变。`go generate` 后 gen/ 与 web/src/lib/protocol/generated 无漂移；Go 与 web/src 都没有按错误码数量或全部取值写死的断言，也没有 `Record<ApiErrorCode, …>` 或 never 穷举（zh.ts:158 的 key 是 string）；internal/api/errors.go 的 statusOf 是 map，表外错误码按 internal 处理（第 121 行），loadMessages 只要求表内码有文案，所以 B.03.05、B.04.15、W.04.01、W.10 不受新增错误码影响。run_event_test.go:244 仍断言 1.1，与当前 schema 一致，改为 1.2 归 C.06.02 修复。schemacheck、internal/api、engine/graph、engine/schema、engine/schema/migrate 测试全部 ok。只更新依据，state/base/head 不变。
+- 下一步：本条与 27 个 json 一起提交（G.02.06-R21），等用户确认；之后由设计方推进 C.11、C.06.02 的 R21 修复分支。
+
 ## 2026-12-04 19:01 · C.01、C.14、W.02.04、W.03.03、W.04.03、W.08.03、W.12 · Quick · 依据复查（人工授权例外）
 - 依据：设计仓库 5d4b4f1 / c72e7a4 / 3bae5c9 → 379d34d（docs/relay/ 下 7 个叶子的 json）；relay stale 指出 W.10_国际化与格式化.md（7 叶）与 W.03_状态层.md（W.03.03、W.04.03、W.12）在冻结后改过；C.01 的 C.06.02 依据已在 18:57 条复查。
 - 读了什么：三个基准互不为祖先，已核对各自到 HEAD 的增删行一致。W.03 仅 37ca079：§4.3 StreamClient.open 改为 open<S extends StreamSpec>，新增 StreamEventOf<S>，加变更记录。W.10 为 37ca079、df75ce1、301a397：实施卡白名单加 web/vitest.config.ts（zh.test.ts 归 node 项目，阈值断言不变），重开与冻结记录；代码 9f83cd1 已在 main。

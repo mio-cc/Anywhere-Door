@@ -3,10 +3,10 @@
   "branch": "slice/m0-contract",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T05:13:31Z",
-  "docs_commit": "379d34dc8a273ce4ceb9009f5ee4207478150434",
+  "docs_commit": "6560667b981745980ef6c756d790bc2c98edf807",
   "docs": {
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
-    "C_契约层/C.06_事件/C.06.02_运行事件目录.md": "sha256:721a2dd3aced51fb678494c6c6c5f87b6b818e2f7305941858a673fe444ba96f",
+    "C_契约层/C.06_事件/C.06.02_运行事件目录.md": "sha256:96976199c14df100dd2eb293e126372651d7e70ab348a697e1303fdb7bce3928",
     "C_契约层/C.06_事件/C.06.05_路径_ID_规则.md": "sha256:1bf55987d97349426e71bc117ea97bca90321ae6be49e4a7c5fd6fbb3c15a843",
     "C_契约层/C.07_运行状态机.md": "sha256:5b5115763696dacdecd5b6e4d2178920deba357a0ca63d04ce3a132ff3762610",
     "C_契约层/C.14_代码生成映射.md": "sha256:32fcf248df3bb92b3ecdf74da3a31a79dec5df76532a6a063423d1e93229d6b4",

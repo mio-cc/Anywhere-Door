@@ -3,7 +3,7 @@
   "branch": "slice/m1-exec-core",
   "claimed_by": "Gemini",
   "claimed_at": "2026-12-03T20:11:34Z",
-  "docs_commit": "379d34dc8a273ce4ceb9009f5ee4207478150434",
+  "docs_commit": "6560667b981745980ef6c756d790bc2c98edf807",
   "docs": {
     "C_契约层/C.03_节点定义_NodeDef/C.03.04_声明式节点格式.md": "sha256:1dbbb94ab1327ba48e3a8179cc733a95d0a286d1ba2ca21ca458790acd042cae",
     "C_契约层/C.03_节点定义_NodeDef/C.03.05_参数界面提示.md": "sha256:c77923a96081275e89b07f5e8e0f6d49627078793b9ece7ae3ddc92f44d29bf2",
@@ -12,7 +12,7 @@
     "E_内核_engine/E.14_exec_执行器/E.14.01_资源.md": "sha256:151b7efe725183163eb766ffb21feaaeaaf979e38770b2002dd1adabc5e119f1",
     "E_内核_engine/E.14_exec_执行器/E.14.15_执行器接口与_RunCtx.md": "sha256:3da69c0e5cb969cd97c293dcb7607714fac9497755c2c7e46497cdaa0613b2a0",
     "E_内核_engine/E.14_exec_执行器/E.14_exec_执行器.md": "sha256:65471c45b4c247a8764a52f0835aad712a28fbc5d33c66cdfff9e5f12760fb2d",
-    "E_内核_engine/E.16_run_运行/E.16.01_运行生命周期.md": "sha256:19eca08f720ab8a57082111862ecdf38cb692b80fc555f258de7abe797e19756",
+    "E_内核_engine/E.16_run_运行/E.16.01_运行生命周期.md": "sha256:2e9896d8a5b6fe61d59821f9bb8d1846b905eb0078249bf566331586806e60ab",
     "E_内核_engine/E_内核_engine.md": "sha256:c3274d4356e442de66173f3af36dd1a1c8e73fab35eac50c1e094fe5aaf3689a",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
     "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",

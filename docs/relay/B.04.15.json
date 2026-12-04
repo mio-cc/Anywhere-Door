@@ -3,7 +3,7 @@
   "branch": "slice/m1-api-schema",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-25T13:14:35Z",
-  "docs_commit": "5d4b4f15258dbc69f85292cda182a52adf12f602",
+  "docs_commit": "6560667b981745980ef6c756d790bc2c98edf807",
   "docs": {
     "B_后端服务/B.01_后端总则.md": "sha256:e4173daabfc30b14b150347e43a6d12ee731063ad50afa69f128f79bb566f2b2",
     "B_后端服务/B.03_HTTP_API_总则/B.03.02_请求响应格式与分页.md": "sha256:8aa0aef92ee19408df48e6ae4d3613d290c30adc7e33b7a2df489b75b3fffa69",
@@ -18,7 +18,7 @@
     "B_后端服务/B_后端服务.md": "sha256:1efbac8e9348e04866adad7dbafc278d513b74701c912253277bd4debf8d2126",
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.10_会话与消息.md": "sha256:a93da1a74ebf39f951a6817d4f6e88685d8d49c257a142e56d5c9d6057784ae4",
-    "C_契约层/C.11_错误码表.md": "sha256:bffafd4a1cad6e745dfc19583eb553f81856f12fbe1e56abb3b17694b387cf26",
+    "C_契约层/C.11_错误码表.md": "sha256:e1e96258d63ba8907eaa12302e3f8b5de1629b8853754263b5b5631645e955bb",
     "C_契约层/C.12_版本与迁移.md": "sha256:c5a6935e956f1e95ce6dca3ec915397c9957681f366894a4f0113943637b16bf",
     "C_契约层/C.14_代码生成映射.md": "sha256:32fcf248df3bb92b3ecdf74da3a31a79dec5df76532a6a063423d1e93229d6b4",
     "C_契约层/C.16_连接类型与连接.md": "sha256:53983f472c1f492b7ba04b589b22fa9ad7f9a57491b3d44fda4933627a2286a1",

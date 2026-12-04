@@ -3,7 +3,7 @@
   "branch": "slice/m1-web-proto",
   "claimed_by": "Gemini",
   "claimed_at": "2026-11-27T12:41:49Z",
-  "docs_commit": "8ca3628cab7f0e3dbf79856e1f927a79b743a464",
+  "docs_commit": "6560667b981745980ef6c756d790bc2c98edf807",
   "docs": {
     "B_后端服务/B.03_HTTP_API_总则/B.03.01_URL_与版本.md": "sha256:55eea5fa5e8a14e465d5e5eab43970a4cb126a42ac9a34a99085152064560204",
     "B_后端服务/B.03_HTTP_API_总则/B.03.02_请求响应格式与分页.md": "sha256:8aa0aef92ee19408df48e6ae4d3613d290c30adc7e33b7a2df489b75b3fffa69",
@@ -16,7 +16,7 @@
     "B_后端服务/B.04_API_资源/B.04.07_models_模型与提供方.md": "sha256:63185487e07182a66b83494d16ff96969479ee22bab7d859832f5196f78f2dce",
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.05_Op_操作/C.05.01_Op_信封.md": "sha256:e4cd95b4c9e4b6196fee1623f496dfcd9ecacf3e01f8ef741f2a64b4bb54b71e",
-    "C_契约层/C.11_错误码表.md": "sha256:bffafd4a1cad6e745dfc19583eb553f81856f12fbe1e56abb3b17694b387cf26",
+    "C_契约层/C.11_错误码表.md": "sha256:e1e96258d63ba8907eaa12302e3f8b5de1629b8853754263b5b5631645e955bb",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
     "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
     "G_工程规范/G.02_AI_实施者守则/G.02_AI_实施者守则.md": "sha256:11729c2775474c6e9e11ab7e788688d6a3a377dae165b3c9b7570ff6a2e90eec",
