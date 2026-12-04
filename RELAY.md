@@ -18,6 +18,29 @@
 
 ---
 
+## 2026-12-04 22:00 · C.06.02 · Quick（AWS Quick） · 交付（R21 修复，⑦ 被上报阻塞）
+- 依据：设计仓库提交 6560667（docs/relay/C.06.02.json）；relay 默认建的 feat 分支，按 R21 改名为 `fix/C.06.02-llm-events`。
+- 完成：K285 修复范围：strategy 加 text，fallback 加 kind 条件分支，x-version 升到 1.2，追加 5 条向量，T3 版本断言改为 1.2，新增 T5；生成物只经 tools/gen，没有漂移。
+- 进行中：无
+- 下一步：等 沟通.md §6 Q2 答复；如果答复是把 `web/src/lib/protocol/types.ts` 加进白名单，就只追加两个别名，再重跑 ⑦。
+- 桩：无
+- 上报单 / 阻塞：沟通.md §6 Q2（W0403-T9 缺 DataLlmFallbackFrom/To 别名，文件归 W.04.03）；①② 同 Q1。
+- relay check：③–⑥ 通过；⑦ 不通过（W0403-T9）；①② 只因生成物和 沟通.md（验证者：未安排）
+- 评审：未开始
+- 提交 / 推送：0467c8a、4b2aa34 / 未推送（等答复和验证）
+
+## 2026-12-04 21:42 · C.06.02 · Quick（AWS Quick） · 领取
+- 依据：设计仓库提交 6560667（docs/relay/C.06.02.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/C.06.02.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+
 ## 2026-12-04 21:45 · C.11 · Quick（AWS Quick） · 交付（R21 修复，待独立验证）
 - 依据：设计仓库提交 6560667（docs/relay/C.11.json）；relay 默认建的 feat 分支，按 R21 改名为 `fix/C.11-run-unsupported`，领取记录同步改了分支名。
 - 完成：R21 修复范围（K280）全部做完：新增 `run_unsupported`，x-version 升到 1.1，补文案，C11-T1 期望值同步；生成物由 `go run ./tools/gen` 重新生成，没有漂移。C11-T1–T4 通过。

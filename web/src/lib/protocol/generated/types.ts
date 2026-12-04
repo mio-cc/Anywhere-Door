@@ -290,15 +290,28 @@ export interface DataLlmCall {
   provider: unknown;
   req_ref: WsRef;
   resp_ref: WsRef;
-  strategy: "native_schema" | "tool_call" | "text_repair";
+  strategy: "native_schema" | "tool_call" | "text_repair" | "text";
   usage: unknown;
 }
 
-/** C.06.02 §5（P 级） */
+/** C.06.02 §5（P 级）；kind 缺省按 strategy 读（K285） */
 export interface DataLlmFallback {
-  from_strategy: unknown;
+  from?: DataLlmFallbackFrom;
+  from_strategy?: unknown;
+  kind?: "strategy" | "target";
   reason: unknown;
-  to_strategy: unknown;
+  to?: DataLlmFallbackTo;
+  to_strategy?: unknown;
+}
+
+export interface DataLlmFallbackFrom {
+  model: string;
+  provider: string;
+}
+
+export interface DataLlmFallbackTo {
+  model: string;
+  provider: string;
 }
 
 /** C.06.02 §4（P 级） */

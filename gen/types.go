@@ -286,11 +286,26 @@ type DataLlmCall struct {
 	Usage      json.RawMessage `json:"usage"`
 }
 
-// DataLlmFallback：C.06.02 §5（P 级）
+// DataLlmFallback：C.06.02 §5（P 级）；kind 缺省按 strategy 读（K285）
 type DataLlmFallback struct {
-	FromStrategy json.RawMessage `json:"from_strategy"`
-	Reason       json.RawMessage `json:"reason"`
-	ToStrategy   json.RawMessage `json:"to_strategy"`
+	From         *DataLlmFallbackFrom `json:"from,omitempty"`
+	FromStrategy json.RawMessage      `json:"from_strategy,omitempty"`
+	Kind         *string              `json:"kind,omitempty"`
+	Reason       json.RawMessage      `json:"reason"`
+	To           *DataLlmFallbackTo   `json:"to,omitempty"`
+	ToStrategy   json.RawMessage      `json:"to_strategy,omitempty"`
+}
+
+// DataLlmFallbackFrom 由 schema/run-event.schema.json 生成。
+type DataLlmFallbackFrom struct {
+	Model    string `json:"model"`
+	Provider string `json:"provider"`
+}
+
+// DataLlmFallbackTo 由 schema/run-event.schema.json 生成。
+type DataLlmFallbackTo struct {
+	Model    string `json:"model"`
+	Provider string `json:"provider"`
 }
 
 // DataLoopRound：C.06.02 §4（P 级）

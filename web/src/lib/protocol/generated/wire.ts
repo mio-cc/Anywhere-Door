@@ -59,6 +59,8 @@ export type WireTypeName =
   | "DataLedgerChanged"
   | "DataLlmCall"
   | "DataLlmFallback"
+  | "DataLlmFallbackFrom"
+  | "DataLlmFallbackTo"
   | "DataLoopRound"
   | "DataMandateChanged"
   | "DataMessageBlockAdded"
@@ -495,9 +497,24 @@ export const WIRE_TYPES: { readonly [K in WireTypeName]: WireType } = {
   },
   DataLlmFallback: {
     fields: {
+      "from": { t: "DataLlmFallbackFrom" },
       "from_strategy": "raw",
+      "kind": "raw",
       "reason": "raw",
+      "to": { t: "DataLlmFallbackTo" },
       "to_strategy": "raw",
+    },
+  },
+  DataLlmFallbackFrom: {
+    fields: {
+      "model": "raw",
+      "provider": "raw",
+    },
+  },
+  DataLlmFallbackTo: {
+    fields: {
+      "model": "raw",
+      "provider": "raw",
     },
   },
   DataLoopRound: {

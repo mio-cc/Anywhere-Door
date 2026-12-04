@@ -2195,5 +2195,38 @@
     },
     "valid": false,
     "error_at": "/data/result_ref"
+  },
+  {
+    "name": "K285 llm.call strategy text",
+    "event": {"seq": 118, "ts": "2026-11-23T12:01:03.120Z", "kind": "llm.call", "actor": {"kind": "runtime", "id": "sched"}, "run_id": "01JDRVN0000000000000000001",
+      "data": {"pool": "large", "provider": "fake", "model": "large-model", "usage": {"in": 1200, "out": 300, "cached": 0}, "cost_micros": 4500, "latency_ms": 820,
+        "req_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f", "resp_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1", "strategy": "text"}},
+    "valid": true
+  },
+  {
+    "name": "K285 llm.fallback kind=strategy",
+    "event": {"seq": 118, "ts": "2026-11-23T12:01:03.120Z", "kind": "llm.fallback", "actor": {"kind": "runtime", "id": "sched"}, "run_id": "01JDRVN0000000000000000001",
+      "data": {"kind": "strategy", "from_strategy": "native_schema", "to_strategy": "tool_call", "reason": "厂商不支持结构化输出"}},
+    "valid": true
+  },
+  {
+    "name": "K285 llm.fallback kind=target",
+    "event": {"seq": 118, "ts": "2026-11-23T12:01:03.120Z", "kind": "llm.fallback", "actor": {"kind": "runtime", "id": "sched"}, "run_id": "01JDRVN0000000000000000001",
+      "data": {"kind": "target", "from": {"provider": "fake", "model": "large-model"}, "to": {"provider": "fake2", "model": "large-model"}, "reason": "提供方 503"}},
+    "valid": true
+  },
+  {
+    "name": "K285 llm.fallback 未知 kind",
+    "event": {"seq": 118, "ts": "2026-11-23T12:01:03.120Z", "kind": "llm.fallback", "actor": {"kind": "runtime", "id": "sched"}, "run_id": "01JDRVN0000000000000000001",
+      "data": {"kind": "future", "from_strategy": "native_schema", "to_strategy": "tool_call", "reason": "x"}},
+    "valid": false,
+    "error_at": "/data/kind"
+  },
+  {
+    "name": "K285 llm.fallback target 混填 from_strategy",
+    "event": {"seq": 118, "ts": "2026-11-23T12:01:03.120Z", "kind": "llm.fallback", "actor": {"kind": "runtime", "id": "sched"}, "run_id": "01JDRVN0000000000000000001",
+      "data": {"kind": "target", "from": {"provider": "fake", "model": "m"}, "to": {"provider": "fake2", "model": "m"}, "from_strategy": "native_schema", "reason": "x"}},
+    "valid": false,
+    "error_at": "/data/from_strategy"
   }
 ]

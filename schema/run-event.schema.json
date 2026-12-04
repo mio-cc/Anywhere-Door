@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://anydoor.local/schema/run-event.schema.json",
-  "x-version": "1.1",
+  "x-version": "1.2",
   "title": "运行事件（C.06.02）",
   "required": [
     "kind",
@@ -1391,7 +1391,8 @@
           "enum": [
             "native_schema",
             "tool_call",
-            "text_repair"
+            "text_repair",
+            "text"
           ]
         }
       }
@@ -1399,17 +1400,109 @@
     "DataLlmFallback": {
       "type": "object",
       "required": [
-        "from_strategy",
-        "to_strategy",
         "reason"
       ],
       "additionalProperties": false,
-      "description": "C.06.02 §5（P 级）",
+      "description": "C.06.02 §5（P 级）；kind 缺省按 strategy 读（K285）",
       "properties": {
+        "kind": {
+          "enum": [
+            "strategy",
+            "target"
+          ]
+        },
         "from_strategy": {},
         "to_strategy": {},
+        "from": {
+          "type": "object",
+          "required": [
+            "provider",
+            "model"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            }
+          }
+        },
+        "to": {
+          "type": "object",
+          "required": [
+            "provider",
+            "model"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            }
+          }
+        },
         "reason": {}
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "not": {
+              "required": [
+                "kind"
+              ],
+              "properties": {
+                "kind": {
+                  "const": "target"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "from_strategy",
+              "to_strategy"
+            ],
+            "properties": {
+              "from": {
+                "not": {}
+              },
+              "to": {
+                "not": {}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "target"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from_strategy": {
+                "not": {}
+              },
+              "to_strategy": {
+                "not": {}
+              }
+            }
+          }
+        }
+      ]
     },
     "DataToolIntent": {
       "type": "object",

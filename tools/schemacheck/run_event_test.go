@@ -241,8 +241,8 @@ func TestRunEventFailureCause(t *testing.T) {
 	t.Run("C0602-T3 失败收束原因", func(t *testing.T) {
 		s := repoSet(t)
 		const file = "run-event.schema.json"
-		if got := s.Raw[file]["x-version"]; got != "1.1" {
-			t.Fatalf("运行事件 schema 次版本 = %v，期望 1.1", got)
+		if got := s.Raw[file]["x-version"]; got != "1.2" {
+			t.Fatalf("运行事件 schema 次版本 = %v，期望 1.2", got)
 		}
 		for _, cause := range []string{"user", "estop", "k_of_n_satisfied", "first_satisfied", "timeout", "budget", "upstream_failed"} {
 			t.Run(cause, func(t *testing.T) {
@@ -282,6 +282,63 @@ func runEventData(t *testing.T, v map[string]any) string {
 		t.Fatal(err)
 	}
 	return string(b)
+}
+
+func TestRunEventLlmStrategy(t *testing.T) {
+	t.Run("C0602-T5 策略与故障转移", func(t *testing.T) {
+		s := repoSet(t)
+		const file = "run-event.schema.json"
+		if got := s.Raw[file]["x-version"]; got != "1.2" {
+			t.Fatalf("运行事件 schema 次版本 = %v，期望 1.2", got)
+		}
+		call := func(strategy string) map[string]any {
+			return map[string]any{
+				"pool": "large", "provider": "fake", "model": "m",
+				"usage": map[string]any{"in": 1, "out": 1, "cached": 0}, "cost_micros": 0, "latency_ms": 1,
+				"req_ref":  "ws://sha256:" + strings.Repeat("a", 64),
+				"resp_ref": "ws://sha256:" + strings.Repeat("b", 64),
+				"strategy": strategy,
+			}
+		}
+		for _, st := range []string{"native_schema", "tool_call", "text_repair", "text"} {
+			t.Run(st, func(t *testing.T) {
+				mustValid(t, s, file+"#/$defs/DataLlmCall", runEventData(t, call(st)))
+			})
+		}
+		mustInvalid(t, s, file+"#/$defs/DataLlmCall", runEventData(t, call("future")), "/strategy")
+
+		const fb = file + "#/$defs/DataLlmFallback"
+		target := func() map[string]any {
+			return map[string]any{
+				"kind": "target", "reason": "503",
+				"from": map[string]any{"provider": "a", "model": "m"},
+				"to":   map[string]any{"provider": "b", "model": "m"},
+			}
+		}
+		strategy := func(kind any) map[string]any {
+			v := map[string]any{"from_strategy": "native_schema", "to_strategy": "tool_call", "reason": "x"}
+			if kind != nil {
+				v["kind"] = kind
+			}
+			return v
+		}
+		mustValid(t, s, fb, runEventData(t, strategy(nil)))
+		mustValid(t, s, fb, runEventData(t, strategy("strategy")))
+		mustValid(t, s, fb, runEventData(t, target()))
+
+		mustInvalid(t, s, fb, runEventData(t, strategy("future")), "/kind")
+		mixed := target()
+		mixed["from_strategy"] = "native_schema"
+		mustInvalid(t, s, fb, runEventData(t, mixed), "/from_strategy")
+		mixed2 := strategy("strategy")
+		mixed2["from"] = map[string]any{"provider": "a", "model": "m"}
+		mustInvalid(t, s, fb, runEventData(t, mixed2), "/from")
+		for _, field := range []string{"provider", "model"} {
+			bad := target()
+			delete(bad["from"].(map[string]any), field)
+			mustInvalid(t, s, fb, runEventData(t, bad), "/from")
+		}
+	})
 }
 
 func TestRunEventToolRecord(t *testing.T) {
