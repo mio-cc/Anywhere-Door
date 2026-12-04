@@ -3,9 +3,9 @@
   "branch": "slice/m0-store",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T16:43:47Z",
-  "docs_commit": "6658b08e7888b8eb79e1c020e1f3140f8b637dd7",
+  "docs_commit": "e02defb26273d83b496361d3d983fbfea2b1f0b8",
   "docs": {
-    "B_后端服务/B.04_API_资源/B.04.03_runs_运行.md": "sha256:207c2f084f4f5ea162a01dfcce6b90ba8fa2f96997694fb8555888b25e2eb08a",
+    "B_后端服务/B.04_API_资源/B.04.03_runs_运行.md": "sha256:909db40d53717fa8ae7c89c1cff24ab20fa09bef1b56e25d6cdd8a985c6a618d",
     "B_后端服务/B.04_API_资源/B.04_API_资源.md": "sha256:7d95ea062f3c53997c248c75ee6148a6e6425cfacc569fded93b341c47474d28",
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.05_Op_操作/C.05.04_并发与冲突.md": "sha256:0fccb51ccbaf4f7f0698ec54557a63606293b48a7194f4c0fa8432f3ccfb0968",

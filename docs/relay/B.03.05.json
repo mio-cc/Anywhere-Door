@@ -3,7 +3,7 @@
   "branch": "slice/m0-server",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-24T06:52:02Z",
-  "docs_commit": "6560667b981745980ef6c756d790bc2c98edf807",
+  "docs_commit": "e02defb26273d83b496361d3d983fbfea2b1f0b8",
   "docs": {
     "B_后端服务/B.01_后端总则.md": "sha256:e4173daabfc30b14b150347e43a6d12ee731063ad50afa69f128f79bb566f2b2",
     "B_后端服务/B.02_anydoor_启动与组装.md": "sha256:45048bf6ea456c7935b0db781895410f86e57e58e07f827cb68f99ab1024de54",
@@ -18,7 +18,7 @@
     "B_后端服务/B.05_SSE_事件流/B.05_SSE_事件流.md": "sha256:a1e1a628021e285115edb089f21018c553e0994085c1a4fa99f324b60639b70a",
     "B_后端服务/B.07_platform_平台层/B.07.01_本地鉴权.md": "sha256:dc9f8306fdd1690f7633f29a114d689b71d217a8f94fd4569c207e4ee8e9bf1c",
     "B_后端服务/B_后端服务.md": "sha256:1efbac8e9348e04866adad7dbafc278d513b74701c912253277bd4debf8d2126",
-    "C_契约层/C.11_错误码表.md": "sha256:e1e96258d63ba8907eaa12302e3f8b5de1629b8853754263b5b5631645e955bb",
+    "C_契约层/C.11_错误码表.md": "sha256:56c8b79d7f7aa8c3b215c6cf60810f15c4df3a56bd4d9116316685ee002c258a",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
     "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
     "G_工程规范/G.02_AI_实施者守则/G.02_AI_实施者守则.md": "sha256:11729c2775474c6e9e11ab7e788688d6a3a377dae165b3c9b7570ff6a2e90eec",
