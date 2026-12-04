@@ -29,3 +29,8 @@ export {
 export type { WireTypeName } from './generated/wire';
 export type Page<T> = { items: readonly T[]; nextCursor?: string };
 export { fromWire, toWire, toWireQuery, camelKey, snakeKey, type FromWire, type WireQuery } from './mapping';
+export { createProtocol, type Protocol } from './assemble';
+export { ApiError, NetError, apiPath, createRestClient, errorReport, isApiError, isNetError } from './client';
+export { isUlid, newUlid } from './ulid';
+export { createStreamClient } from './events';
+export { bindNet, createConnectivity, type Connectivity } from './offline';

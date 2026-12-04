@@ -18,6 +18,30 @@
 
 ---
 
+## 2026-12-04 10:40 · W.04.05 · Quick · 依据复查（人工授权例外）
+- 依据：设计仓库 5d09b52 → 8ca3628（docs/relay/W.04.05.json）；relay slice 第 ⑥ 项指出 W.03_状态层.md 在领取后改过。
+- 读了什么：relay diff W.04.05 只列出 W.03 §4.3（StreamClient 改为 open<S extends StreamSpec> + StreamEventOf<S>，方案 2，裁决 37ca079）和变更记录。
+- 结论：代码不用改。offline.ts、offline.test.ts 不引用 StreamClient、StreamSpec、StreamEventOf；Connectivity 形状没变。只更新依据，state/base/head 不变（delivered，2c2d846..2ca16fe）。
+- 下一步：重跑 relay slice m1-web-proto，然后整片评审。
+
+## 2026-12-04 10:35 · W.04.02 · Quick · 片内领取（人工授权例外）
+- 依据：设计仓库提交 8ca3628（docs/relay/W.04.02.json）
+- 完成：sse.ts createSseParser（e6c229a，T1）；events.ts createStreamClient（1c6ce43，T2–T16）；assemble.ts createProtocol 与 index.ts 完整导出（eb9bec4，T17）
+- 自主决定：404/403 错误码优先取响应体 error.code，缺省回退 ErrCode.NotFound/Forbidden；console 日志用英文（hx/no-cjk-literal 只针对界面文案）；T9 固定 Math.random=0/1 两个场景验证 ±20% 上下界
+- 进行中：无
+- 下一步：relay slice m1-web-proto；整片评审 docs/relay/m1-web-proto.review.md（换评审者）；squash 合并、标 merged、推送、冻结三叶；合并后在 main 上复扫 gitleaks
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：①–⑦ 通过 17/17；pnpm -C web lint 0 error（25 warning 为 main 原有）；pnpm -C web test 66 files/218 + 8 files/17 全部通过（验证者：Quick，人工授权例外同一方）
+- 评审：待整片
+- 提交 / 推送：e6c229a、1c6ce43、eb9bec4 / 未推送（待整片合并）
+
+## 2026-12-04 18:21 · W.04.02 · 未注明 · 领取
+- 依据：设计仓库提交 8ca3628（docs/relay/W.04.02.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/W.04.02.md，从实施卡第 1 条开始
+
 ## 2026-12-04 18:12 · E.14.03 · Quick · 交付（K283 T5 补测，人工授权例外）
 - 依据：设计仓库提交 db6f292（docs/relay/E.14.03.json）
 - 完成：E1403-T1–T5；T5 按 G.05.03-R8 拆至 packet_isolation_test.go
@@ -45,6 +69,61 @@
 - 完成：无
 - 进行中：刚领取
 - 下一步：读任务包 .relay/tasks/W.10.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-04 18:22 · W.04.01 · Quick · 续做（人工授权例外）
+- 依据：设计仓库提交 8ca3628（docs/relay/W.04.01.json）；relay diff 显示 W.03 §4.3 改为方案 2（裁决 37ca079），代码随之修改。
+- 完成：deps.ts 改为 open<S extends StreamSpec> + StreamEventOf<S>；W0401-T15 测试假值 sk-live-abc123 → sk-xxxxxxxxxxxx（断言不变，消除 gitleaks generic-api-key 误报）；client.ts/client.test.ts/ulid.test.ts 按 Prettier 修正格式（去空白比对：仅新增尾逗号 9 处、client.ts 一对括号，均为 Prettier 标准改写，不改语义；协议层 42 测试与 relay check ①–⑦ 通过）。
+- 进行中：无
+- 下一步：领取 W.04.02，完成后整片 relay slice m1-web-proto、评审、squash 合并推送、冻结三叶。
+- 桩：无
+- 上报单 / 阻塞：W.03 StreamClient 上报单已裁决关闭；无。
+- relay check：①–⑦ 通过 15/15；tsc 通过；lint 0 error（验证者：Quick，人工授权例外同一方）
+- 评审：待整片 docs/relay/m1-web-proto.review.md
+- 提交 / 推送：本提交 / 未推送（待整片合并）；旧提交 6de4a84 中的假值随 squash 不进入 main，合并后在 main 上复扫
+
+## 2026-12-04 17:13 · W.04.01 · Quick · 续做（实施卡全部完成，lint 门禁被 W.03 §4.3 上报单阻塞）
+- 依据：设计仓库提交 5d09b52（docs/relay/W.04.01.json）
+- 完成：实施卡全部（新建 `web/src/lib/protocol/client.ts`、`client.test.ts`；`ulid.ts`、`ulid.test.ts` 修 tsc 与 lint 错误）；测试用例 `W0401-T1`–`T15`（含 T3b、T4b、T9b 与 `errorReport` 子用例，client 共 18 个测试，ulid 5 个）全部通过；M1 路径 → `WireTypeName` 映射表按 `B.04.15` §4.1 核对，未登记的 M2–M4 路径按键转换并保留 `params`/`ui`/`meta`/`kv`/`to` 原样
+- 进行中：无
+- 下一步：等设计方裁决 `反馈/2026-12-04_W.03_StreamClient泛型签名违反lint门禁.md` 并改 `deps.ts`；之后实施 `W.04.02`（SSE 订阅、续传与协议层总装 `createProtocol`），整片完成后交另一方验证与评审
+- 桩：无
+- 上报单 / 阻塞：`web/src/state/deps.ts:46` `StreamClient.open<E>` 违反 `no-unnecessary-type-parameters`，整仓 `pnpm -C web lint` 因此只剩这 1 个 error；上报单已在设计仓库（本棒没有改 `deps.ts`，也没有加 eslint-disable，G.02.05-R30、R33、R34）
+- relay check：`tsc --noEmit` 通过；`pnpm -C web test` 63 文件 200 用例 + 另一时区 8 文件 17 用例通过；`pnpm -C web lint` 仅剩上述 `deps.ts:46`；`relay check` 本棒未运行（验证者：待另一方整片验证）
+- 评审：待整片完成后交另一方评审（`docs/relay/m1-web-proto.review.md`）
+- 提交 / 推送：本条随交付提交 / 未推送（待整片完成与评审后推送）
+
+## 2026-11-27 20:41 · W.04.01 · Gemini · 领取
+- 依据：设计仓库提交 5d09b52（docs/relay/W.04.01.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/W.04.01.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-11-27 20:41 · W.04.05 · Gemini · 续做（片内完成 W.04.05，进入 W.04.01）
+- 依据：设计仓库提交 5d09b52（docs/relay/W.04.05.json）
+- 完成：实施卡全部（新建 `web/src/lib/protocol/offline.ts` 与 `web/src/lib/protocol/offline.test.ts`）；测试用例 `W0405-T1`–`W0405-T7`（含非 200/超时、down 恢复、订阅抛错与 dispose 子用例，共 10 个测试）全部通过
+- 进行中：无（`W.04.05` 片内完成；整片 `m1-web-proto` 继续推进 `W.04.01` → `W.04.02`）
+- 下一步：领取并实施 `W.04.01`（REST 客户端与 ULID），再实施 `W.04.02`（SSE 订阅、续传与协议层总装导出），整片完成后交另一方验证与评审
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：前端 `pnpm -C web lint`、`pnpm -C web test:ids`、双时区 `pnpm -C web test`（61 文件 177 用例 + 8 文件 17 用例）全部通过；领 `W.04.01` 时由 `relay start --slice` 自动执行 `W.04.05` ①–⑥ 检查（验证者：待另一方整片验证）
+- 评审：待整片完成后交另一方评审（`docs/relay/m1-web-proto.review.md`）
+- 提交 / 推送：片内提交中 / 未推送（待整片完成与评审后推送）
+
+## 2026-11-27 15:58 · W.04.05 · Gemini · 领取
+- 依据：设计仓库提交 5d09b52（docs/relay/W.04.05.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/W.04.05.md，从实施卡第 1 条开始
 - 桩：无
 - 上报单 / 阻塞：无
 - relay check：未运行
