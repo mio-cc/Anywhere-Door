@@ -69,7 +69,13 @@ func round(rc exec.RunCtx) int64 {
 	return 0
 }
 func (e Executor) CacheKey(rc exec.RunCtx, in exec.Inputs) (string, bool) {
-	return exec.Key(e.Kind(), rc.Params(), in, []any{round(rc), rc.Meta()})
+	p, r, m := rc.Params(), round(rc), rc.Meta()
+	// 图哈希按 JS 数值规范化；附加原始 JSON 摘要，避免透传值或约束丢失整数精度。
+	b, err := json.Marshal([]any{p, in, r, m})
+	if err != nil {
+		return "", false
+	}
+	return exec.Key(e.Kind(), p, in, []any{r, m, graph.HashBytes(b)})
 }
 func (Executor) Run(rc exec.RunCtx, in exec.Inputs) (exec.Outputs, error) {
 	xs := in.Port("value")
