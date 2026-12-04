@@ -18,6 +18,7 @@ import (
 	"github.com/mio-cc/anywhere-door/engine/schema"
 	"github.com/mio-cc/anywhere-door/engine/tools"
 	"github.com/mio-cc/anywhere-door/gen"
+	js "github.com/santhosh-tekuri/jsonschema/v6"
 )
 
 // Executor is stateless; the zero value is ready to register.
@@ -198,13 +199,47 @@ func prepare(rc exec.RunCtx, in exec.Inputs) (c invocation, err error) {
 		return c, bad("工具 %q 未注册", c.id)
 	}
 	c.def = c.handle.Def()
+	c.def.Input = slices.Clone(c.def.Input)
 	if c.def.ID != c.id || c.def.Risk < c.opts.MinRisk || c.def.Risk > tools.RiskL3 {
 		return c, exec.Fail(gen.FailureClassAuthDenied, fmt.Errorf("工具 %q 的句柄不符合所请求的身份或风险下限：%w", c.id, exec.ErrCapDenied))
 	}
 	if c.result {
 		c.final, c.metadata, err = arguments(c, rc.View(), in)
+		if err == nil {
+			err = validateArguments(c.def.Input, c.final)
+		}
 	}
 	return c, err
+}
+
+// validateArguments 校验最终 JSON，不加载外部资源，不将定义或参数原文放进错误。
+func validateArguments(input, final json.RawMessage) error {
+	if !json.Valid(input) {
+		return bad("工具入参定义不是完整 JSON")
+	}
+	doc, err := js.UnmarshalJSON(bytes.NewReader(input))
+	if err != nil {
+		return bad("工具入参定义无效")
+	}
+	const uri = "urn:anydoor:tool-input"
+	c := js.NewCompiler()
+	c.DefaultDraft(js.Draft2020)
+	c.UseLoader(js.SchemeURLLoader{})
+	if err := c.AddResource(uri, doc); err != nil {
+		return bad("工具入参定义无效")
+	}
+	s, err := c.Compile(uri)
+	if err != nil {
+		return bad("工具入参定义无效或依赖未提供资源")
+	}
+	v, err := decode(final)
+	if err != nil {
+		return bad("工具最终参数不是完整 JSON")
+	}
+	if err := s.Validate(v); err != nil {
+		return bad("工具最终参数不符合入参定义")
+	}
+	return nil
 }
 
 // Use exactly the reserved static names in 工具.yaml, as schema.Ports does.

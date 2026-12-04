@@ -4,6 +4,9 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"net/url"
+	"os"
+	"path/filepath"
 	"reflect"
 	"slices"
 	"strings"
@@ -209,19 +212,27 @@ func checkOnlyParticipatingInputs(t *testing.T) {
 	r := setup(h)
 	r.Params["args"] = map[string]any{"request": "{{inputs.request.missing}}"}
 	in := exec.Inputs{{Port: "request", Value: exec.Value{Taint: true, TaintSrc: []string{"unused"}}}, {Port: "request_2", Value: exec.Value{Data: nil}}}
+	// K282/R8：原 boolean/null 成功预期违反 C.03.02-R8；保留同一反例并收紧。
 	out, err := executor.Run(r.ctx(), in)
-	if err != nil || h.taint || string(h.args) != `{"request":null}` || out["result"].Taint || len(out["result"].TaintSrc) != 0 {
-		t.Fatalf("args=%s out=%v err=%v", h.args, out, err)
+	checkErr(t, err, gen.FailureClassUserInput)
+	if out != nil || h.calls != 0 {
+		t.Fatalf("non-nullable input reached tool: out=%v calls=%d", out, h.calls)
+	}
+	// 合法 false 继续承担原全部覆盖/污染断言，不能改宽共享 inputSchema。
+	in[1].Value.Data = false
+	out, err = executor.Run(r.ctx(), in)
+	if err != nil || h.calls != 1 || h.taint || string(h.args) != `{"request":false}` || out["result"].Taint || len(out["result"].TaintSrc) != 0 {
+		t.Fatalf("args=%s out=%v err=%v calls=%d", h.args, out, err, h.calls)
 	}
 	in[1].Value.Taint = true
 	out, err = executor.Run(r.ctx(), in)
-	if err != nil || !h.taint || !out["result"].Taint {
+	if err != nil || h.calls != 2 || !h.taint || !out["result"].Taint {
 		t.Fatalf("input taint lost: %v %v", out, err)
 	}
 	in[1].Value.Taint = false
 	h.reply.Taint = true
 	out, err = executor.Run(r.ctx(), in)
-	if err != nil || h.taint || !out["result"].Taint {
+	if err != nil || h.calls != 3 || h.taint || !out["result"].Taint {
 		t.Fatalf("tool taint lost: %v %v", out, err)
 	}
 }
@@ -509,4 +520,214 @@ func TestLeaf(t *testing.T) {
 	t.Run("E1404-T3 CacheKey", checkCacheKey)
 	t.Run("E1404-T4 Denied", checkDenied)
 	t.Run("E1404-T6 DefaultToolMissing", checkDefaultToolMissing)
+}
+
+// K282 的输入验证发生在实际调用和复用授权之前。
+func assertToolArgs(t *testing.T, raw string, args map[string]any, in exec.Inputs, valid bool) *handle {
+	t.Helper()
+	h := newHandle(reader, tools.RiskL0)
+	h.def.Input = json.RawMessage(raw)
+	r := setup(h)
+	if args != nil {
+		r.Params["args"] = args
+	}
+	before, marshalErr := json.Marshal([]any{args, in})
+	if marshalErr != nil {
+		t.Fatal(marshalErr)
+	}
+	out, err := executor.Run(r.ctx(), in)
+	after, marshalErr := json.Marshal([]any{args, in})
+	if marshalErr != nil || string(before) != string(after) {
+		t.Fatal("校验改变了原始输入", marshalErr)
+	}
+	if valid {
+		if err != nil || h.calls != 1 || len(out) != 1 {
+			t.Fatalf("合法输入被拒：out=%v err=%v calls=%d", out, err, h.calls)
+		}
+	} else {
+		checkErr(t, err, gen.FailureClassUserInput)
+		if out != nil || h.calls != 0 {
+			t.Fatalf("非法输入触达工具：out=%v calls=%d", out, h.calls)
+		}
+	}
+	return h
+}
+
+func TestToolFinalSchema(t *testing.T) {
+	t.Run("E1404-T7 最终参数原始schema校验", func(t *testing.T) {
+		for _, tc := range []struct {
+			name, property string
+			good, bad      any
+		}{
+			{"integer-string", `{"type":"integer","minimum":1}`, 2, "2"},
+			{"integer-null", `{"type":"integer","minimum":1}`, 2, nil},
+			{"integer-minimum", `{"type":"integer","minimum":1}`, 2, -1},
+			{"integer-fraction", `{"type":"integer","minimum":1}`, 2, 1.5},
+			{"maximum", `{"type":"number","maximum":3}`, 2, 4},
+			{"multipleOf", `{"type":"number","multipleOf":0.5}`, 1.5, 1.1},
+			{"enum", `{"enum":["good","other"]}`, "good", "bad"},
+			{"nested", `{"type":"object","required":["n"],"properties":{"n":{"type":"integer"}},"additionalProperties":false}`, map[string]any{"n": 1}, map[string]any{"n": "1"}},
+			{"items", `{"type":"array","items":{"type":"integer"}}`, []any{1, 2}, []any{1, "2"}},
+			{"oneOf", `{"oneOf":[{"type":"integer"},{"type":"string","enum":["one"]}]}`, "one", true},
+			{"anyOf", `{"anyOf":[{"type":"integer"},{"type":"boolean"}]}`, false, "false"},
+			{"allOf", `{"allOf":[{"type":"integer"},{"minimum":2}]}`, 3, 1},
+			{"large-minimum", `{"type":"integer","minimum":9007199254740993}`, json.Number("9007199254740993"), json.Number("9007199254740992")},
+		} {
+			t.Run(tc.name, func(t *testing.T) {
+				raw := `{"type":"object","required":["value"],"properties":{"value":` + tc.property + `},"additionalProperties":false}`
+				for _, source := range []string{"inline", "wired", "request"} {
+					for _, valid := range []bool{false, true} {
+						v := tc.bad
+						if valid {
+							v = tc.good
+						}
+						args := map[string]any{"value": v}
+						var in exec.Inputs
+						switch source {
+						case "wired":
+							args["value"] = "{{inputs.request.missing}}"
+							in = exec.Inputs{{Port: "value", Value: exec.Value{Data: v}}}
+						case "request":
+							args["value"] = "{{inputs.request.payload}}"
+							in = exec.Inputs{{Port: "request", Value: exec.Value{Data: map[string]any{"payload": v}}}}
+						}
+						h := assertToolArgs(t, raw, args, in, valid)
+						if valid {
+							want, err := json.Marshal(map[string]any{"value": v})
+							if err != nil || string(want) != string(h.args) {
+								t.Fatalf("%s 校验和发送参数不同：%s vs %s", source, want, h.args)
+							}
+						}
+					}
+				}
+			})
+		}
+		required := `{"type":"object","required":["value"],"properties":{"value":{"type":"integer"}},"additionalProperties":false}`
+		assertToolArgs(t, required, map[string]any{}, nil, false)
+		assertToolArgs(t, required, map[string]any{"value": 1, "other": 2}, nil, false)
+		assertToolArgs(t, `{"type":"object","properties":{"value":{"type":"integer"}}}`, map[string]any{"value": 1, "other": 2}, nil, true)
+		local := `{"type":"object","$defs":{"n":{"type":"integer","minimum":1}},"properties":{"value":{"$ref":"#/$defs/n"}}}`
+		assertToolArgs(t, local, map[string]any{"value": 2}, nil, true)
+		assertToolArgs(t, local, map[string]any{"value": "2"}, nil, false)
+		draft7 := `{"$schema":"http://json-schema.org/draft-07/schema#","type":"object","properties":{"value":{"type":"integer"}}}`
+		assertToolArgs(t, draft7, map[string]any{"value": 2}, nil, true)
+		assertToolArgs(t, draft7, map[string]any{"value": "2"}, nil, false)
+	})
+}
+
+func TestToolNullAndModes(t *testing.T) {
+	t.Run("E1404-T8 空值与模式边界", func(t *testing.T) {
+		for _, prop := range []string{`{"type":["boolean","null"]}`, `{"anyOf":[{"type":"boolean"},{"type":"null"}]}`, `{"oneOf":[{"type":"boolean"},{"type":"null"}]}`} {
+			raw := `{"type":"object","required":["request"],"properties":{"request":` + prop + `}}`
+			h := assertToolArgs(t, raw, nil, exec.Inputs{{Port: "request_2", Value: exec.Value{Data: nil}}}, true)
+			if string(h.args) != `{"request":null}` {
+				t.Fatalf("合法null丢失：%s", h.args)
+			}
+			assertToolArgs(t, raw, nil, nil, false)
+		}
+		h := newHandle(reader, tools.RiskL0)
+		r := setup(h)
+		r.Params["args"] = map[string]any{"rowCount": "bad"}
+		in := exec.Inputs{{Port: "row_count", Value: exec.Value{Data: 3}}}
+		out, err := executor.Run(r.ctx(), in)
+		if err != nil || h.calls != 1 || string(h.args) != `{"rowCount":3}` {
+			t.Fatalf("合法覆盖失败：%v %v", out, err)
+		}
+		out, err = executor.Run(r.ctx(), nil)
+		checkErr(t, err, gen.FailureClassUserInput)
+		if out != nil || h.calls != 1 {
+			t.Fatal("断线后非法内联仍调用")
+		}
+		r.Wired["endpoint"] = true
+		out, err = executor.Run(r.ctx(), nil)
+		checkErr(t, err, gen.FailureClassUserInput)
+		if out != nil || h.calls != 1 {
+			t.Fatal("双出口非法参数交付了半个结果")
+		}
+		r.Wired = map[string]bool{"endpoint": true}
+		r.Params["args"] = map[string]any{"rowCount": "{{inputs.request.missing}}"}
+		out, err = executor.Run(r.ctx(), nil)
+		if err != nil || len(out) != 1 || h.calls != 1 {
+			t.Fatal("端点模式执行了参数或工具", out, err)
+		}
+		r.Wired = nil
+		r.lookups = nil
+		out, err = executor.Run(r.ctx(), nil)
+		if err != nil || len(out) != 0 || len(r.lookups) != 0 || h.calls != 1 {
+			t.Fatal("无出口不应查找或调用")
+		}
+		assertToolArgs(t, `true`, map[string]any{"arbitrary": nil}, nil, true)
+		assertToolArgs(t, `false`, nil, nil, false)
+		// 无properties时UI无法展开，但最终整个对象仍要受schema约束。
+		assertToolArgs(t, `{"type":"object","maxProperties":0}`, map[string]any{"x": 1}, nil, false)
+		assertToolArgs(t, `{"type":"object","maxProperties":0}`, map[string]any{}, nil, true)
+		assertToolArgs(t, `{"type":"object","required":["n"],"properties":{"n":{"type":"integer","default":2}}}`, map[string]any{}, nil, false)
+	})
+}
+
+func TestToolCacheSchema(t *testing.T) {
+	t.Run("E1404-T9 缓存前校验", func(t *testing.T) {
+		h := &permit{handle: newHandle(reader, tools.RiskL0), allow: true, stamp: "visible"}
+		r := setup(h)
+		for _, v := range []any{"bad", nil, 1.5} {
+			r.Params["args"] = map[string]any{"rowCount": v}
+			if k, ok := executor.CacheKey(r.ctx(), nil); ok || k != "" {
+				t.Fatal("非法参数获得缓存键")
+			}
+			if h.checks != 0 || h.calls != 0 {
+				t.Fatal("校验前查询授权或调用")
+			}
+		}
+		r.Params["args"] = map[string]any{"rowCount": 2}
+		if k, ok := executor.CacheKey(r.ctx(), nil); !ok || k == "" || h.checks != 1 || h.calls != 0 {
+			t.Fatal("合法缓存查验失败")
+		}
+		h.def.Input = json.RawMessage(`{"$ref":"file:///not-provided.json"}`)
+		if k, ok := executor.CacheKey(r.ctx(), nil); ok || k != "" || h.checks != 1 || h.calls != 0 {
+			t.Fatal("坏定义未在复用授权前拒绝")
+		}
+	})
+}
+
+func TestToolSchemaOffline(t *testing.T) {
+	t.Run("E1404-T10 无效schema与离线边界", func(t *testing.T) {
+		local := filepath.Join(t.TempDir(), "external.json")
+		if err := os.WriteFile(local, []byte(`{"type":"object"}`), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		fileURL := (&url.URL{Scheme: "file", Path: "/" + filepath.ToSlash(local)}).String()
+		fileRef, err := json.Marshal(map[string]string{"$ref": fileURL})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, raw := range []string{"", `{`, `{} {}`, `{"type":7}`, `{"$ref":"#/$defs/missing"}`, `{"$ref":"https://fixture.invalid/private-schema.json"}`, string(fileRef), `{"$id":"file:///not-provided.json","$ref":"another.json"}`, `{"$schema":"https://fixture.invalid/meta"}`} {
+			h := &permit{handle: newHandle(reader, tools.RiskL0), allow: true, stamp: "visible"}
+			h.def.Input = json.RawMessage(raw)
+			r := setup(h)
+			out, err := executor.Run(r.ctx(), nil)
+			checkErr(t, err, gen.FailureClassUserInput)
+			if out != nil || h.calls != 0 {
+				t.Fatal("坏定义触达工具")
+			}
+			if k, ok := executor.CacheKey(r.ctx(), nil); ok || k != "" || h.checks != 0 || h.calls != 0 {
+				t.Fatal("坏定义允许复用")
+			}
+		}
+		const secret = "PRIVATE_SENTINEL_VALUE"
+		for _, raw := range []string{
+			`{"type":"object","properties":{"value":{"type":"integer","description":"` + secret + `"}}}`,
+			`{"$ref":"https://user:` + secret + `@fixture.invalid/schema"}`,
+			`{"type":7,"description":"` + secret + `"}`,
+		} {
+			h := newHandle(reader, tools.RiskL0)
+			h.def.Input = json.RawMessage(raw)
+			r := setup(h)
+			r.Params["args"] = map[string]any{"value": secret}
+			out, err := executor.Run(r.ctx(), nil)
+			checkErr(t, err, gen.FailureClassUserInput)
+			if out != nil || h.calls != 0 || strings.Contains(err.Error(), secret) || strings.Contains(err.Error(), "fixture.invalid") {
+				t.Fatal("错误回显敏感内容或调用了工具")
+			}
+		}
+	})
 }
