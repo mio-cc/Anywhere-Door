@@ -3,7 +3,7 @@
   "branch": "slice/m0-contract",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T04:58:30Z",
-  "docs_commit": "5d4b4f15258dbc69f85292cda182a52adf12f602",
+  "docs_commit": "379d34dc8a273ce4ceb9009f5ee4207478150434",
   "docs": {
     "B_后端服务/B.04_API_资源/B.04_API_资源.md": "sha256:7d95ea062f3c53997c248c75ee6148a6e6425cfacc569fded93b341c47474d28",
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
@@ -13,7 +13,7 @@
     "C_契约层/C.03_节点定义_NodeDef/C.03_节点定义_NodeDef.md": "sha256:068dfe3dd9574f52274f9b667935c3450d8f226533c89aa482aecca235f65521",
     "C_契约层/C.04_端口类型系统/C.04_端口类型系统.md": "sha256:e560f1c9fd65ec29001b7337a61abbc344ff31cf4baf7d396d72e5785bc8f7fb",
     "C_契约层/C.05_Op_操作/C.05_Op_操作.md": "sha256:bf74e22a2c700e9ed568c591f0b9c5cfd89cf09cd2f7c2e168746454b5426dea",
-    "C_契约层/C.06_事件/C.06.02_运行事件目录.md": "sha256:e886c059fa22c8c0fbaa5a75e33b011238a92ac37ad961f6e2ff9ca4ae615ce1",
+    "C_契约层/C.06_事件/C.06.02_运行事件目录.md": "sha256:721a2dd3aced51fb678494c6c6c5f87b6b818e2f7305941858a673fe444ba96f",
     "C_契约层/C.06_事件/C.06.03_图事件目录.md": "sha256:4e0a84fd5863be082cade5f6c0fff963ad309198a19937266d168e1b36c53982",
     "C_契约层/C.06_事件/C.06.04_会话事件目录.md": "sha256:cbae016129c1e85b0e344c63579bbfd80db623e09b237bfb21aafac042bf58e2",
     "C_契约层/C.06_事件/C.06.05_路径_ID_规则.md": "sha256:1bf55987d97349426e71bc117ea97bca90321ae6be49e4a7c5fd6fbb3c15a843",
@@ -43,7 +43,7 @@
     "P_产品总纲/P.06_术语表.md": "sha256:4c39192775dbaf4320ff7b457f7de686800cd6101eb4e9bcca1a315037c39209",
     "P_产品总纲/P.08_决策记录_ADR/P.08_决策记录_ADR.md": "sha256:8943b78ec7786f3dea88b0d13b94785d3aff1d6b5e2175f187b7cbfca32321b8",
     "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20",
-    "W_前端实现_web/W.10_国际化与格式化.md": "sha256:5da74cdb140fed6ba812ad26306dddfc8dd1e428d878e373621bc3056b8c668c"
+    "W_前端实现_web/W.10_国际化与格式化.md": "sha256:8c71983dc492be5b919c5493d188ce8337f1eeba107095fd10b4173114562f54"
   },
   "stubs": [],
   "state": "merged",

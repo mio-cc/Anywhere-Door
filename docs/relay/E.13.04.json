@@ -3,7 +3,7 @@
   "branch": "slice/m1-exec-agent",
   "claimed_by": "Gemini",
   "claimed_at": "2026-12-03T21:00:09Z",
-  "docs_commit": "cd2825ddfb2c99a6e4aff97e011988dace6162b8",
+  "docs_commit": "379d34dc8a273ce4ceb9009f5ee4207478150434",
   "docs": {
     "C_契约层/C.13_内置资产格式/C.13.01_配方_recipe.md": "sha256:55a055294d97a6d6c82d59dbf8d47f88a48d91e73ce0a69906daf74a000d6b90",
     "E_内核_engine/E.01_内核总则.md": "sha256:7764dcb253695a8c2f1039947f15e2444b7d248e3392c978db60f26d8d7e4458",
@@ -11,7 +11,7 @@
     "E_内核_engine/E.13_ctxasm_上下文装配/E.13_ctxasm_上下文装配.md": "sha256:be2b083453c91cb213e0eea912f83777893949679a70c59f1b808c439178a1da",
     "E_内核_engine/E.14_exec_执行器/E.14.02_Agent/E.14.02.01_工具调用循环.md": "sha256:114b1f0a4cb83ba472a5f5ef2f0a620c603f5eea8ff68b646f98d0ed6803a097",
     "E_内核_engine/E.14_exec_执行器/E.14.02_Agent/E.14.02_Agent.md": "sha256:819ec0db755096f280ecdac796e8f59b72e302b58d35ba47be981aa6730db8b6",
-    "E_内核_engine/E.14_exec_执行器/E.14.03_上下文装配节点.md": "sha256:32f4dac8bd412bc340ca7a987dda0a07716f7fbc33eadbc264dd2b9188e93a6c",
+    "E_内核_engine/E.14_exec_执行器/E.14.03_上下文装配节点.md": "sha256:4704ce044bf82617f9a2bfac28e0c9c832d052a21c5bfebd99141bb667fac6f3",
     "E_内核_engine/E_内核_engine.md": "sha256:c3274d4356e442de66173f3af36dd1a1c8e73fab35eac50c1e094fe5aaf3689a",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
     "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",

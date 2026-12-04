@@ -3,7 +3,7 @@
   "branch": "slice/m1-graph",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-25T05:56:37Z",
-  "docs_commit": "6658b08e7888b8eb79e1c020e1f3140f8b637dd7",
+  "docs_commit": "379d34dc8a273ce4ceb9009f5ee4207478150434",
   "docs": {
     "C_契约层/C.02_图文档/C.02.04_子图与嵌套.md": "sha256:775b49f095ad69484318a441c46897e4d9bca5fd2656922052f009f0fca68b5a",
     "C_契约层/C.02_图文档/C.02_图文档.md": "sha256:c8a5309cd7526168c3640b96a4f79364a4226cf7485a38d2776566153cad8076",
@@ -12,7 +12,7 @@
     "E_内核_engine/E.02_graph_图模型/E.02_graph_图模型.md": "sha256:53ae43f51874d6066eb096d21366fc603720aad75761118e6f4609ecfe7266f9",
     "E_内核_engine/E.03_schema_注册与校验/E.03.02_类型检查与_T_推断.md": "sha256:c09295ec53374e1c4ce83ac52f1c87abf5151ef20943940444d33a9955227dc1",
     "E_内核_engine/E.03_schema_注册与校验/E.03.03_图校验规则清单.md": "sha256:87d00f9dadf94b2e32c2a783cb15d6c9c0ddada89c19b3a35e269c9ab67f2052",
-    "E_内核_engine/E.16_run_运行/E.16.01_运行生命周期.md": "sha256:187c3deb7a9c3a6b5f30bfef022703175768ffb1419f2cbdd380c4befa6cd260",
+    "E_内核_engine/E.16_run_运行/E.16.01_运行生命周期.md": "sha256:19eca08f720ab8a57082111862ecdf38cb692b80fc555f258de7abe797e19756",
     "E_内核_engine/E_内核_engine.md": "sha256:c3274d4356e442de66173f3af36dd1a1c8e73fab35eac50c1e094fe5aaf3689a",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
     "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",

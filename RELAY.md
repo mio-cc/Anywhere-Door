@@ -18,6 +18,30 @@
 
 ---
 
+## 2026-12-04 19:01 · C.01、C.14、W.02.04、W.03.03、W.04.03、W.08.03、W.12 · Quick · 依据复查（人工授权例外）
+- 依据：设计仓库 5d4b4f1 / c72e7a4 / 3bae5c9 → 379d34d（docs/relay/ 下 7 个叶子的 json）；relay stale 指出 W.10_国际化与格式化.md（7 叶）与 W.03_状态层.md（W.03.03、W.04.03、W.12）在冻结后改过；C.01 的 C.06.02 依据已在 18:57 条复查。
+- 读了什么：三个基准互不为祖先，已核对各自到 HEAD 的增删行一致。W.03 仅 37ca079：§4.3 StreamClient.open 改为 open<S extends StreamSpec>，新增 StreamEventOf<S>，加变更记录。W.10 为 37ca079、df75ce1、301a397：实施卡白名单加 web/vitest.config.ts（zh.test.ts 归 node 项目，阈值断言不变），重开与冻结记录；代码 9f83cd1 已在 main。
+- 结论：代码不用改。git grep 显示 StreamClient/open 只在协议层 events.ts、assemble.ts 及其测试中使用（W.04.0x，已按新签名冻结），调用都不写泛型参数、由 spec 推断；W.03.03、W.04.03、W.12 不调用 open。W.10 改动不涉及接口、文案表或格式化函数，C.01、C.14、W.02.04、W.08.03 不受影响。只更新依据，state/base/head 不变。
+- 下一步：22 个 stale 叶子已全部复查；chore/stale-accept-c06-g1 待定评审与合并方式。
+
+## 2026-12-04 19:00 · E.13.02、E.13.04、C.03.02 · Quick · 依据复查（人工授权例外）
+- 依据：设计仓库 6658b08 / cd2825d / e814bc1 → 379d34d（docs/relay/E.13.02.json、E.13.04.json、C.03.02.json）；relay stale 指出 E.14.03_上下文装配节点.md（E.13.02、E.13.04）与 E.14.08_分支.md（C.03.02）在冻结后改过。
+- 读了什么：E.14.03 领取后的改动为 e22c390、44cf93b、8ca3628（K283）：新增 §5.1 R1–R6 与 E1403-T5，白名单仅测试文件，写明不改产品实现、缓存键或运行层，生产接口与 PublishPacket/LoadPacket 签名不变；cd2825d 的 ⑥b 改写早于 E.13.04 领取，已随 ⑥b 合并。E.14.08 的改动为 2c5db17、02d9727（K281）：仅分支自身 CacheKey 增加无损 JSON 摘要并新增 E1408-T4，不改表达式、返回值、graph.Canonical、exec.Key 及节点定义。
+- 结论：代码不用改。E.13.02 的 Packet、E.13.04 的接口只被新测试使用，没有被修改；C.03.02 的参数 schema 与控件映射和分支缓存键无关。只更新依据，state/base/head 不变。
+- 下一步：复查 W.03 组（W.03.03、W.04.03、W.12）与 W.10 组（C.01、C.14、W.02.04、W.03.03、W.04.03、W.08.03、W.12）。
+
+## 2026-12-04 18:59 · E.02.01、E.03.01、E.03.03、E.09.01、E.11.08、E.14.01、E.14.06、E.15.01、E.15.02 · Quick · 依据复查（人工授权例外）
+- 依据：设计仓库 6658b08 → 379d34d（docs/relay/ 下 9 个叶子的 json）；relay stale 指出 E.16.01_运行生命周期.md（E.14.06 另含 E.16.06_取消与急停联动.md）在冻结后改过，唯一改动提交 dbcfcf1（K279）。
+- 读了什么：git diff 6658b08..HEAD 两份文档：E.16.01 §5 新增「K279 契约接收」、实施卡新增 E1601-T9、新增变更记录；E.16.06 §5 新增取消后收尾说明、E1606-T1 描述补联测要求、新增变更记录。两叶状态仍为草稿，明确不据此领取。
+- 结论：代码不用改。改动只是 E.16.01/E.16.06 给自身追加的验收项（工具状态映射、脱敏错误引用、取消后恰一次记录），接口、类型、不变量均未变；E.11.01 内部 CallRecord 不变，映射由运行层适配器承担，E.11.08 不受影响；E.14.06 依赖的取消传播结构未变。只更新依据，state/base/head 不变。
+- 下一步：继续复查 E.14.03/E.14.08 组、W.03 组、W.10 组（含 C.01、C.03.02、C.14）。
+
+## 2026-12-04 18:57 · C.06.01、C.07、C.08 · Quick · 依据复查（人工授权例外）
+- 依据：设计仓库 5d4b4f1 → 379d34d（docs/relay/C.06.01.json、C.07.json、C.08.json）；relay stale 指出 C.06.02_运行事件目录.md 在冻结后改过（dbcfcf1 重开、19f2e65 再冻结）。
+- 读了什么：git diff 5d4b4f1..HEAD 的 C.06.02：§3 cancelled.cause 兼容新增 upstream_failed（原六项不变，run.cancel_requested.reason 仍四项），run-event.schema.json 次版本 1.0 → 1.1；§5.1 工具调用记录运行适配由 E.16.01/E.16.06 落实，本契约只验格式；实施卡与变更记录只涉及 C.06.02 自身修复（代码 f959c77 已在 main）。
+- 结论：代码不用改。git grep 显示 cancelled 原因列表只写死在 schema/run-event.schema.json 与 C.06.02 自己的 run_event_test.go，两处都已含 upstream_failed；engine/、web/ 及 C.07 代码没有写死原因列表；信封字段、级别、seq 规则（C.06.01）与 GraphPatch（C.08）未受影响；schemacheck 的 x-version 只校验"主.次"格式，不写死值。只更新依据，state/base/head 不变。
+- 下一步：C.01 另有 W.10 依据，留到 W.10 组一起复查；继续复查其余 stale 叶子。
+
 ## 2026-12-04 10:40 · W.04.05 · Quick · 依据复查（人工授权例外）
 - 依据：设计仓库 5d09b52 → 8ca3628（docs/relay/W.04.05.json）；relay slice 第 ⑥ 项指出 W.03_状态层.md 在领取后改过。
 - 读了什么：relay diff W.04.05 只列出 W.03 §4.3（StreamClient 改为 open<S extends StreamSpec> + StreamEventOf<S>，方案 2，裁决 37ca079）和变更记录。
