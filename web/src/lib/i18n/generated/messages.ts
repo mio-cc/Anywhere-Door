@@ -21,6 +21,7 @@ export const ERRORS: Readonly<Record<string, string>> = {
   "provider_unavailable": "还没有可用的模型。在「连接 › 模型」里添加一个。",
   "rate_limited": "请求太频繁，请 {retry_after_ms} 毫秒后再试。",
   "run_state": "运行现在是「{status}」，不能进行这个操作。",
+  "run_unsupported": "「{node}」在当前版本还不能运行（{reason}）。图本身没有问题，M2 起可以运行。",
   "too_large": "内容太大，超过了上限 {limit}。",
   "unauthorized": "本机访问令牌无效。请重新打开 Anywhere Door 的页面。",
 };

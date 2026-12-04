@@ -24,7 +24,7 @@ export const ActorKind = {
 } as const;
 
 /** API 错误码（C.11 §3） */
-export type ApiErrorCode = "bad_request" | "unauthorized" | "forbidden" | "node_locked" | "origin_rejected" | "not_found" | "graph_conflict" | "idempotency_mismatch" | "proposal_stale" | "approval_closed" | "run_state" | "too_large" | "invalid_graph" | "extension_invalid" | "estopped" | "rate_limited" | "internal" | "provider_error" | "provider_unavailable";
+export type ApiErrorCode = "bad_request" | "unauthorized" | "forbidden" | "node_locked" | "origin_rejected" | "not_found" | "graph_conflict" | "idempotency_mismatch" | "proposal_stale" | "approval_closed" | "run_state" | "too_large" | "invalid_graph" | "extension_invalid" | "run_unsupported" | "estopped" | "rate_limited" | "internal" | "provider_error" | "provider_unavailable";
 
 /** 两个端口能不能连的结果（C.04.02 §3） */
 export interface Assign {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://anydoor.local/schema/errors.schema.json",
-  "x-version": "1.0",
+  "x-version": "1.1",
   "title": "错误响应、错误码与诊断（C.11）",
   "$defs": {
     "ApiErrorCode": {
@@ -20,6 +20,7 @@
         "too_large",
         "invalid_graph",
         "extension_invalid",
+        "run_unsupported",
         "estopped",
         "rate_limited",
         "internal",

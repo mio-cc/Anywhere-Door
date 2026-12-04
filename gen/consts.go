@@ -73,6 +73,7 @@ const (
 	ErrCodeTooLarge            ApiErrorCode = "too_large"
 	ErrCodeInvalidGraph        ApiErrorCode = "invalid_graph"
 	ErrCodeExtensionInvalid    ApiErrorCode = "extension_invalid"
+	ErrCodeRunUnsupported      ApiErrorCode = "run_unsupported"
 	ErrCodeEstopped            ApiErrorCode = "estopped"
 	ErrCodeRateLimited         ApiErrorCode = "rate_limited"
 	ErrCodeInternal            ApiErrorCode = "internal"

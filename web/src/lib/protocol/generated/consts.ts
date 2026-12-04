@@ -63,6 +63,7 @@ export const ErrCode = {
   TooLarge: "too_large",
   InvalidGraph: "invalid_graph",
   ExtensionInvalid: "extension_invalid",
+  RunUnsupported: "run_unsupported",
   Estopped: "estopped",
   RateLimited: "rate_limited",
   Internal: "internal",

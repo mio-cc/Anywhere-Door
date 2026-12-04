@@ -9,7 +9,7 @@ import (
 var (
 	wantAPICodes = []string{"bad_request", "unauthorized", "forbidden", "node_locked", "origin_rejected", "not_found",
 		"graph_conflict", "idempotency_mismatch", "proposal_stale", "approval_closed", "run_state", "too_large",
-		"invalid_graph", "extension_invalid", "estopped", "rate_limited", "internal", "provider_error", "provider_unavailable"}
+		"invalid_graph", "extension_invalid", "run_unsupported", "estopped", "rate_limited", "internal", "provider_error", "provider_unavailable"}
 	wantFailureClasses = []string{"transient", "rate_limited", "format_invalid", "budget_exceeded", "auth_denied",
 		"user_input", "structural", "timeout", "cancelled", "internal"}
 	// 诊断码 → 允许的级别（C.11 §5 表）
