@@ -20,8 +20,8 @@
 | 8 | E.14.03 §5.1 R5；篡改、跨运行、错误激活与零实际调用 | 符合 | `packetCheckRejected` 对 Data、Ref、Taint、TaintSrc、Partial、Inherit、跨 RunID、错误消费者 Loc、无激活、错误 Edge ID/port/run/producer round/attempt 等独立副本逐项拒绝，并断言没有模型请求、prompt 记录或工具实际调用。拒绝后再次消费验证存储记录未被污染。 |
 | 9 | E.14.03 §5.1 R5；发布副本与读取副本隔离 | 符合 | 发布夹具复制 Value/Packet/Event 的 map、slice、嵌套污染来源和继承结构；契约场景在发布后修改调用方容器，`packetCheckCopies` 再修改读取返回副本，随后重复消费仍核对原记录，覆盖发布端与读取端两个方向的隔离。 |
 | 10 | E.14.03 §5.1 R6；T1–T4 保留、仅追加 T5 | 符合 | `git diff --unified=0` 显示旧文件仅新增 T5 所需 imports，并从原 `failClosed` 结束处追加一个连续块；旧 `TestE1403`、`template`、`packetHandoff`、`inlineBoundaryAndRefInput`、`overflowAndInternalAgent`、`cache`、`failClosed` 函数仍存在，T1–T4 原主体未被替换。T5 起点为 [assembly_test.go:448](file:///C:/Users/Administrator/Desktop/harness/engine/exec/ctxassembly/assembly_test.go#L448)。 |
-| 11 | G.02.06-R14；O.02 §4.2；完整独立门禁 | 不符合 | 本次使用明确 argv、`shell=False`、一次串行 runner 执行 `go run ./tools/relay check E.14.03`，未使用 `--no-build`。①–⑥通过：生成 13 改 0、lint/depcheck/quirkscheck/typenamecheck 通过、全量 Go 测试阶段列出 `engine/exec/ctxassembly` 通过、测试编号覆盖 5/5、依据未变；⑦ `go run ./tools/build -check` 失败：前端 `src/lib/i18n/zh.test.ts` 的 `W10-T14 中文字面量 lint 样例检查` 超过 5000ms，前端 59/60 文件、166/167 测试通过，最终 `exit status 1`。原始日志见 [packet-verify-relay-check.log](file:///C:/Users/Administrator/.gemini/antigravity/brain/1a839c93-3842-40db-aa95-5762a4c5506f/scratch/packet-verify-relay-check.log)，SHA-256 `b5b42b163b0fa1a7fe6ba4831bd82c719c38f9c157ec70f10226be8a1972af9b`。 |
-| 12 | O.02 安全扫描、覆盖率与交付边界 | 有疑问 | 因第 11 项首个真实非零立即停止，本次没有运行本片要求的 race、Linux/Darwin vet、depcheck/deps、固定 gitleaks、govulncheck、`pnpm -C web audit --audit-level high --prod` 或 coverage/summary；不存在本轮这些项目的通过证据。不能复用旧片结果，也不能把 T5 已进入 build-check 的 Go 测试阶段当作全套门禁通过。 |
+| 11 | G.02.06-R14；O.02 §4.2；完整独立门禁 | 不符合 | 本次使用明确 argv、`shell=False`、一次串行 runner 执行 `go run ./tools/relay check E.14.03`，未使用 `--no-build`。①–⑥通过：生成 13 改 0、lint/depcheck/quirkscheck/typenamecheck 通过、全量 Go 测试阶段列出 `engine/exec/ctxassembly` 通过、测试编号覆盖 5/5、依据未变；⑦ `go run ./tools/build -check` 失败：前端 `src/lib/i18n/zh.test.ts` 的 `W10-T14 中文字面量 lint 样例检查` 超过 5000ms，前端 59/60 文件、166/167 测试通过，最终 `exit status 1`。原始日志见 [packet-verify-relay-check.log](file:///C:/Users/Administrator/.gemini/antigravity/brain/1a839c93-3842-40db-aa95-5762a4c5506f/scratch/packet-verify-relay-check.log)，SHA-256 `b5b42b163b0fa1a7fe6ba4831bd82c719c38f9c157ec70f10226be8a1972af9b`。 已处理（复核：Quick，人工授权例外同一方，2026-12-04；见文末复审第 11、12 项）。 |
+| 12 | O.02 安全扫描、覆盖率与交付边界 | 有疑问 | 因第 11 项首个真实非零立即停止，本次没有运行本片要求的 race、Linux/Darwin vet、depcheck/deps、固定 gitleaks、govulncheck、`pnpm -C web audit --audit-level high --prod` 或 coverage/summary；不存在本轮这些项目的通过证据。不能复用旧片结果，也不能把 T5 已进入 build-check 的 Go 测试阶段当作全套门禁通过。 已处理（复核：Quick，人工授权例外同一方，2026-12-04；见文末复审第 11、12 项）。 |
 | 13 | E.14.03 §8；⑥c/⑦边界 | 符合 | 测试注释和断言明确使用局部 publication/active-edge fixture，不调用 `engine/run`，不声称生产调度、生产持久事件、缓存命中/`cached` 状态、生产 Seen 或总组装已验收；设计中列出的⑥c接收项仍保持范围外。 |
 
 ## 实际验证命令与停止规则
@@ -44,6 +44,8 @@ go run ./tools/relay check E.14.03
 - 第 11 项为当前交付阻塞：完整 `relay check` 不通过。失败日志显示是既有前端 `W10-T14` 超时，不是 T5 测试包的产品/测试语义错误；但在该门禁恢复并由验证者重新执行要求的独立命令前，不能将本叶标记为通过。
 - 第 12 项不应标记为通过；后续若获明确授权，应从失败修复后按任务要求重新执行未运行的剩余独立门禁，不重写本次失败日志。
 - 本评审者没有修改实现、测试、检查工具、原有评审历史或领取记录；未提交、合并、推送或冻结。
+
+- 2026-12-04 处理（人工授权例外）：第 11 项阻塞 W10-T14 由 W.10 修复 `9f83cd1` 解决，`relay check E.14.03` ①–⑦ 已通过；第 12 项 race、交叉 vet、depcheck、govulncheck、gitleaks、coverage 已实际补跑，结果见文末复审。
 
 ## 范围外
 
