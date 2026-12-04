@@ -1587,5 +1587,613 @@
     },
     "valid": false,
     "error_at": "/data/status"
+  },
+  {
+    "name": "K279 cancelled user",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "node.state",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "loc": {
+        "node_id": "01JD8X3Q5V7W9Y2Z4A6B8C0D1E",
+        "path": "根图/闭环迭代#r2/执行者#3",
+        "iter": {
+          "round": 2,
+          "fan": 3
+        }
+      },
+      "data": {
+        "from": "running",
+        "to": "cancelled",
+        "attempt": 1,
+        "cause": "user"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "K279 cancelled estop",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "node.state",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "loc": {
+        "node_id": "01JD8X3Q5V7W9Y2Z4A6B8C0D1E",
+        "path": "根图/闭环迭代#r2/执行者#3",
+        "iter": {
+          "round": 2,
+          "fan": 3
+        }
+      },
+      "data": {
+        "from": "running",
+        "to": "cancelled",
+        "attempt": 1,
+        "cause": "estop"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "K279 cancelled k_of_n_satisfied",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "node.state",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "loc": {
+        "node_id": "01JD8X3Q5V7W9Y2Z4A6B8C0D1E",
+        "path": "根图/闭环迭代#r2/执行者#3",
+        "iter": {
+          "round": 2,
+          "fan": 3
+        }
+      },
+      "data": {
+        "from": "running",
+        "to": "cancelled",
+        "attempt": 1,
+        "cause": "k_of_n_satisfied"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "K279 cancelled first_satisfied",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "node.state",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "loc": {
+        "node_id": "01JD8X3Q5V7W9Y2Z4A6B8C0D1E",
+        "path": "根图/闭环迭代#r2/执行者#3",
+        "iter": {
+          "round": 2,
+          "fan": 3
+        }
+      },
+      "data": {
+        "from": "running",
+        "to": "cancelled",
+        "attempt": 1,
+        "cause": "first_satisfied"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "K279 cancelled timeout",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "node.state",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "loc": {
+        "node_id": "01JD8X3Q5V7W9Y2Z4A6B8C0D1E",
+        "path": "根图/闭环迭代#r2/执行者#3",
+        "iter": {
+          "round": 2,
+          "fan": 3
+        }
+      },
+      "data": {
+        "from": "running",
+        "to": "cancelled",
+        "attempt": 1,
+        "cause": "timeout"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "K279 cancelled budget",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "node.state",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "loc": {
+        "node_id": "01JD8X3Q5V7W9Y2Z4A6B8C0D1E",
+        "path": "根图/闭环迭代#r2/执行者#3",
+        "iter": {
+          "round": 2,
+          "fan": 3
+        }
+      },
+      "data": {
+        "from": "running",
+        "to": "cancelled",
+        "attempt": 1,
+        "cause": "budget"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "K279 cancelled upstream_failed",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "node.state",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "loc": {
+        "node_id": "01JD8X3Q5V7W9Y2Z4A6B8C0D1E",
+        "path": "根图/闭环迭代#r2/执行者#3",
+        "iter": {
+          "round": 2,
+          "fan": 3
+        }
+      },
+      "data": {
+        "from": "running",
+        "to": "cancelled",
+        "attempt": 1,
+        "cause": "upstream_failed"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "K279 cancelled unknown",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "node.state",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "loc": {
+        "node_id": "01JD8X3Q5V7W9Y2Z4A6B8C0D1E",
+        "path": "根图/闭环迭代#r2/执行者#3",
+        "iter": {
+          "round": 2,
+          "fan": 3
+        }
+      },
+      "data": {
+        "from": "running",
+        "to": "cancelled",
+        "attempt": 1,
+        "cause": "future_reason"
+      }
+    },
+    "valid": false,
+    "error_at": "/data/cause"
+  },
+  {
+    "name": "K279 queued cannot use upstream_failed",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "node.state",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "loc": {
+        "node_id": "01JD8X3Q5V7W9Y2Z4A6B8C0D1E",
+        "path": "根图/闭环迭代#r2/执行者#3",
+        "iter": {
+          "round": 2,
+          "fan": 3
+        }
+      },
+      "data": {
+        "from": "idle",
+        "to": "queued",
+        "attempt": 1,
+        "cause": "upstream_failed"
+      }
+    },
+    "valid": false,
+    "error_at": "/data/cause"
+  },
+  {
+    "name": "K279 skipped cannot use upstream_failed",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "node.state",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "loc": {
+        "node_id": "01JD8X3Q5V7W9Y2Z4A6B8C0D1E",
+        "path": "根图/闭环迭代#r2/执行者#3",
+        "iter": {
+          "round": 2,
+          "fan": 3
+        }
+      },
+      "data": {
+        "from": "idle",
+        "to": "skipped",
+        "attempt": 1,
+        "cause": "upstream_failed"
+      }
+    },
+    "valid": false,
+    "error_at": "/data/cause"
+  },
+  {
+    "name": "K279 cancel request cannot use upstream_failed",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "run.cancel_requested",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "by": "local",
+        "reason": "upstream_failed"
+      }
+    },
+    "valid": false,
+    "error_at": "/data/reason"
+  },
+  {
+    "name": "K279 tool.call ok",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "req_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "result_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "taint": true,
+        "status": "ok"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "K279 tool.call error",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "req_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "result_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "taint": true,
+        "status": "error"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "K279 tool.call denied",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "req_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "result_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "taint": true,
+        "status": "denied"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "K279 tool.call deduplicated",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "req_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "result_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "taint": true,
+        "status": "deduplicated"
+      }
+    },
+    "valid": true
+  },
+  {
+    "name": "K279 tool.call rejects internal succeeded",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "req_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "result_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "taint": true,
+        "status": "succeeded"
+      }
+    },
+    "valid": false,
+    "error_at": "/data/status"
+  },
+  {
+    "name": "K279 tool.call rejects internal failed",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "req_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "result_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "taint": true,
+        "status": "failed"
+      }
+    },
+    "valid": false,
+    "error_at": "/data/status"
+  },
+  {
+    "name": "K279 tool.call req_ref missing",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "result_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "taint": true,
+        "status": "error"
+      }
+    },
+    "valid": false,
+    "error_at": "/data"
+  },
+  {
+    "name": "K279 tool.call req_ref empty",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "req_ref": "",
+        "result_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "taint": true,
+        "status": "error"
+      }
+    },
+    "valid": false,
+    "error_at": "/data/req_ref"
+  },
+  {
+    "name": "K279 tool.call req_ref invalid",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "req_ref": "ws://sha256:invalid",
+        "result_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "taint": true,
+        "status": "error"
+      }
+    },
+    "valid": false,
+    "error_at": "/data/req_ref"
+  },
+  {
+    "name": "K279 tool.call result_ref missing",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "req_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "taint": true,
+        "status": "error"
+      }
+    },
+    "valid": false,
+    "error_at": "/data"
+  },
+  {
+    "name": "K279 tool.call result_ref empty",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "req_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "result_ref": "",
+        "taint": true,
+        "status": "error"
+      }
+    },
+    "valid": false,
+    "error_at": "/data/result_ref"
+  },
+  {
+    "name": "K279 tool.call result_ref invalid",
+    "event": {
+      "seq": 118,
+      "ts": "2026-11-23T12:01:03.120Z",
+      "kind": "tool.call",
+      "actor": {
+        "kind": "runtime",
+        "id": "sched"
+      },
+      "run_id": "01JDRVN0000000000000000001",
+      "data": {
+        "tool": "web_search",
+        "risk": 0,
+        "idem_key": "run1/n2/1",
+        "queued_ms": 0,
+        "latency_ms": 340,
+        "req_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+        "result_ref": "ws://sha256:invalid",
+        "taint": true,
+        "status": "error"
+      }
+    },
+    "valid": false,
+    "error_at": "/data/result_ref"
   }
 ]

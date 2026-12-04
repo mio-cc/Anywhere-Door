@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://anydoor.local/schema/run-event.schema.json",
-  "x-version": "1.0",
+  "x-version": "1.1",
   "title": "运行事件（C.06.02）",
   "required": [
     "kind",
@@ -1163,7 +1163,8 @@
                   "k_of_n_satisfied",
                   "first_satisfied",
                   "timeout",
-                  "budget"
+                  "budget",
+                  "upstream_failed"
                 ]
               }
             }

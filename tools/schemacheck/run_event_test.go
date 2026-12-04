@@ -237,6 +237,88 @@ func checkEventVectors(t *testing.T, s *Set, file, vectors string, want []eventS
 	}
 }
 
+func TestRunEventFailureCause(t *testing.T) {
+	t.Run("C0602-T3 失败收束原因", func(t *testing.T) {
+		s := repoSet(t)
+		const file = "run-event.schema.json"
+		if got := s.Raw[file]["x-version"]; got != "1.1" {
+			t.Fatalf("运行事件 schema 次版本 = %v，期望 1.1", got)
+		}
+		for _, cause := range []string{"user", "estop", "k_of_n_satisfied", "first_satisfied", "timeout", "budget", "upstream_failed"} {
+			t.Run(cause, func(t *testing.T) {
+				mustValid(t, s, file+"#/$defs/DataNodeState", runEventData(t, map[string]any{
+					"from": "running", "to": "cancelled", "attempt": 1, "cause": cause,
+				}))
+			})
+		}
+		for _, tc := range []struct{ to, cause string }{
+			{"cancelled", "future_reason"},
+			{"queued", "upstream_failed"},
+			{"skipped", "upstream_failed"},
+		} {
+			mustInvalid(t, s, file+"#/$defs/DataNodeState", runEventData(t, map[string]any{
+				"from": "idle", "to": tc.to, "attempt": 1, "cause": tc.cause,
+			}), "/cause")
+		}
+		for _, reason := range []string{"user", "estop", "budget", "timeout"} {
+			mustValid(t, s, file+"#/$defs/DataRunCancelRequested", runEventData(t, map[string]any{
+				"by": "local", "reason": reason,
+			}))
+		}
+		for _, reason := range []string{"upstream_failed", "future_reason"} {
+			mustInvalid(t, s, file+"#/$defs/DataRunCancelRequested", runEventData(t, map[string]any{
+				"by": "local", "reason": reason,
+			}), "/reason")
+		}
+		checkEventNames(t, s, file, runEvents, seqByLevel)
+	})
+}
+
+// runEventData 只编码本叶子的固定校验输入，不重写或放宽已有公共测试辅助函数。
+func runEventData(t *testing.T, v map[string]any) string {
+	t.Helper()
+	b, err := json.Marshal(v)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(b)
+}
+
+func TestRunEventToolRecord(t *testing.T) {
+	t.Run("C0602-T4 工具记录完整性", func(t *testing.T) {
+		s := repoSet(t)
+		const ref = "run-event.schema.json#/$defs/DataToolCall"
+		data := func(status string) map[string]any {
+			return map[string]any{
+				"tool": "test:fixture", "risk": 0, "idem_key": "fixture/1",
+				"queued_ms": 0, "latency_ms": 1, "taint": false, "status": status,
+				"req_ref":    "ws://sha256:" + strings.Repeat("a", 64),
+				"result_ref": "ws://sha256:" + strings.Repeat("b", 64),
+			}
+		}
+		for _, status := range []string{"ok", "error", "denied", "deduplicated"} {
+			t.Run(status, func(t *testing.T) {
+				mustValid(t, s, ref, runEventData(t, data(status)))
+				for _, field := range []string{"req_ref", "result_ref"} {
+					t.Run(field, func(t *testing.T) {
+						missing := data(status)
+						delete(missing, field)
+						mustInvalid(t, s, ref, runEventData(t, missing), "")
+						for _, value := range []any{nil, "", "file:///not-a-workspace-ref", "ws://sha256:invalid", "ws://sha256:" + strings.Repeat("A", 64), 1} {
+							bad := data(status)
+							bad[field] = value
+							mustInvalid(t, s, ref, runEventData(t, bad), "/"+field)
+						}
+					})
+				}
+			})
+		}
+		for _, status := range []string{"succeeded", "failed", "future_status", ""} {
+			mustInvalid(t, s, ref, runEventData(t, data(status)), "/status")
+		}
+	})
+}
+
 func TestRunEvent(t *testing.T) {
 	t.Run("C0602-T1 事件名单", func(t *testing.T) {
 		s := repoSet(t)
