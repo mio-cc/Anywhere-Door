@@ -20,6 +20,7 @@ const NODE_DIRS = [
   'src/lib/protocol/**/*.test.{ts,tsx}',
   'src/canvas/core/geom/**/*.test.{ts,tsx}',
   'src/canvas/core/layout/**/*.test.{ts,tsx}',
+  'src/lib/i18n/zh.test.ts',
   'tests/kit/lint.test.{ts,tsx}',
   'tests/kit/time.tz.test.{ts,tsx}',
 ];

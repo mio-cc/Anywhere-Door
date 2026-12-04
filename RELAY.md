@@ -18,6 +18,28 @@
 
 ---
 
+## 2026-12-04 18:05 · W.10 · Quick · 交付（W10-T14 测试归类修正，人工授权例外）
+- 依据：设计仓库提交 df75ce1（docs/relay/W.10.json）；裁决 37ca079，按 G.02.06-R21 重开。
+- 完成：`web/vitest.config.ts` 的 `NODE_DIRS` 加入 `src/lib/i18n/zh.test.ts`；阈值、断言、样例、编号不变。
+- 进行中：无
+- 下一步：合并推送后设计仓库重新冻结 W.10；随后完成 E.14.03 完整门禁与合并。
+- 桩：无
+- 上报单 / 阻塞：W.10 T14 上报单已裁决关闭；无。
+- relay check：①–⑦ 全部通过（15/15）；audit 无漏洞（验证者：Quick，人工授权例外同一方）
+- 评审：docs/relay/W.10.review.md，7 项符合，批准合并（评审者：Quick，人工授权例外同一方）
+- 提交 / 推送：60b0c21 及本记录 / squash 合并 main 后推送
+
+## 2026-12-04 17:54 · W.10 · 未注明 · 领取
+- 依据：设计仓库提交 df75ce1（docs/relay/W.10.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/W.10.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-04 12:11 · E.14.04 · Antigravity · 续做（K282 独立验收收尾）
 - 依据：设计仓库提交02d9727（docs/relay/E.14.04.json）；正式任务包B两文件/D T1–T10，K282/R8明确原T5错误null样本收紧。relay默认feat领取后按R21改名fix/E.14.04-args-validation并同步领取记录，不改指纹。
 - 完成：实现bf17f2e已提交；仅在最终JSON之后、Call/AuthorizeReuse之前按原始Input schema离线校验，Input复制/Def一次，保留原权限路径。旧T7/T9预期失败及原始输出保留；原T5 null按R8严格拒绝、false承接全部原污染/覆盖正例，其余旧测试未删改。
