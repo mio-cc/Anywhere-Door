@@ -37,6 +37,7 @@ func Run(t *testing.T, newStore Factory) {
 			{"检查点", checkpointCases()},
 			{"工具调用", toolCallCases()},
 			{"设置", settingsCases()},
+			{"会话", sessionCases()},
 		}
 		for _, g := range groups {
 			t.Run(g.name, func(t *testing.T) {
@@ -52,6 +53,18 @@ func Run(t *testing.T, newStore Factory) {
 		}
 	})
 	t.Run("E0701-T3 seq 连续", func(t *testing.T) { seqContinuous(t, newStore(t)) })
+}
+
+// RunSessionCase 用一个新的 Store 跑名字为 name 的会话用例（E.07.06），让各实现的 _test.go 按实施卡的编号起子测试名。
+func RunSessionCase(t *testing.T, newStore Factory, name string) {
+	t.Helper()
+	for _, c := range sessionCases() {
+		if c.name == name {
+			c.fn(t, newStore(t))
+			return
+		}
+	}
+	t.Fatalf("没有名为 %q 的会话用例", name)
 }
 
 var ctx = context.Background()

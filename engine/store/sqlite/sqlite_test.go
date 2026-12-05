@@ -29,6 +29,7 @@ var wantSchema = map[string]string{
 	"hx_run_views":          "run_id TEXT NN PK1, seq INTEGER NN PK2, view_ref TEXT NN",
 	"hx_runs":               "id TEXT NN PK1, graph_id TEXT NN, session_id TEXT, kind TEXT NN, status TEXT NN, no INTEGER NN, created_at TEXT NN, last_seq INTEGER NN =0, lease_owner TEXT, lease_until TEXT, doc TEXT NN | hx_runs_created(created_at DESC, id DESC); hx_runs_graph(graph_id, created_at DESC); hx_runs_session(session_id, kind); hx_runs_status(status); unique(graph_id, no)",
 	"hx_session_events":     "session_id TEXT NN PK1, seq INTEGER NN PK2, kind TEXT NN, doc TEXT NN",
+	"hx_sessions":           "id TEXT NN PK1, pinned INTEGER NN =0, updated_at TEXT NN, deleted_at TEXT, title TEXT NN, doc TEXT NN | hx_sessions_list(pinned DESC, updated_at DESC, id DESC)",
 	"hx_settings":           "key TEXT NN PK1, value TEXT NN, updated_at TEXT NN",
 	"hx_tool_calls":         "idem_key TEXT NN PK1, run_id TEXT NN, exec_key TEXT NN, tool TEXT NN, risk INTEGER NN, status TEXT NN, args_ref TEXT NN ='', result_ref TEXT NN ='', started_at TEXT NN, ended_at TEXT | hx_tool_calls_run(run_id)",
 	"hx_undo_stack":         "graph_id TEXT NN PK1, branch TEXT NN PK2, actor_id TEXT NN PK3, seq INTEGER NN PK4, group_id TEXT NN, undone INTEGER NN =0",
@@ -157,7 +158,14 @@ func TestSQLite(t *testing.T) {
 		if _, err := st.Events().AppendRun(ctx, rid, []gen.RunEvent{{Kind: "node.progress", RunID: gen.Ulid(rid), Data: []byte(`{}`), Ts: gen.Timestamp{Time: at}}}); err != nil {
 			t.Fatal(err)
 		}
+		if _, err := st.Sessions().Create(ctx, gen.Session{ID: gen.Ulid("01JD8X3Q5V7W9Y2Z4A00000005"), Title: "t"}, at); err != nil {
+			t.Fatal(err)
+		}
 		checks := []struct{ what, col, docExpr string }{
+			{"hx_sessions.pinned", `SELECT CAST(pinned AS TEXT) FROM hx_sessions`, `SELECT CAST(coalesce(json_extract(doc, '$.pinned'), 0) AS TEXT) FROM hx_sessions`},
+			{"hx_sessions.updated_at", `SELECT updated_at FROM hx_sessions`, `SELECT json_extract(doc, '$.updated_at') FROM hx_sessions`},
+			{"hx_sessions.deleted_at", `SELECT coalesce(deleted_at, '') FROM hx_sessions`, `SELECT coalesce(json_extract(doc, '$.deleted_at'), '') FROM hx_sessions`},
+			{"hx_sessions.title", `SELECT title FROM hx_sessions`, `SELECT json_extract(doc, '$.title') FROM hx_sessions`},
 			{"hx_runs.status", `SELECT status FROM hx_runs`, `SELECT json_extract(doc, '$.status') FROM hx_runs`},
 			{"hx_runs.last_seq", `SELECT CAST(last_seq AS TEXT) FROM hx_runs`, `SELECT CAST(json_extract(doc, '$.last_seq') AS TEXT) FROM hx_runs`},
 			{"hx_ops.undone", `SELECT CAST(undone AS TEXT) FROM hx_ops`, `SELECT CAST(json_extract(doc, '$.undone') AS TEXT) FROM hx_ops`},
@@ -180,6 +188,12 @@ func TestSQLite(t *testing.T) {
 	t.Run("E0702-T3 契约测试", func(t *testing.T) {
 		storetest.Run(t, func(t *testing.T) store.Store { return openTemp(t, filepath.Join(t.TempDir(), "c.db")) })
 	})
+	newSessStore := func(t *testing.T) store.Store { return openTemp(t, filepath.Join(t.TempDir(), "s.db")) }
+	t.Run("E0706-T1 增改查", func(t *testing.T) { storetest.RunSessionCase(t, newSessStore, "E0706-T1 增改查") })
+	t.Run("E0706-T2 列表", func(t *testing.T) { storetest.RunSessionCase(t, newSessStore, "E0706-T2 列表") })
+	t.Run("E0706-T3 软删除", func(t *testing.T) { storetest.RunSessionCase(t, newSessStore, "E0706-T3 软删除") })
+	t.Run("E0706-T4 不存在与重复", func(t *testing.T) { storetest.RunSessionCase(t, newSessStore, "E0706-T4 不存在与重复") })
+	t.Run("E0706-T5 事务与游标", func(t *testing.T) { storetest.RunSessionCase(t, newSessStore, "E0706-T5 事务与游标") })
 	t.Run("E0702-T4 重新打开", func(t *testing.T) {
 		dir := t.TempDir()
 		path := filepath.Join(dir, "anydoor.db")
@@ -201,8 +215,8 @@ func TestSQLite(t *testing.T) {
 		if baks, _ := filepath.Glob(path + ".bak-*"); len(baks) != 0 {
 			t.Errorf("版本没变时不应当备份：%v", baks)
 		}
-		if v, err := SchemaVersion(ctx, s.(*sqlStore).rdb); err != nil || v != 1 {
-			t.Errorf("SchemaVersion 是 %d %v，应当 1", v, err)
+		if v, err := SchemaVersion(ctx, s.(*sqlStore).rdb); err != nil || v != 2 {
+			t.Errorf("SchemaVersion 是 %d %v，应当 2", v, err)
 		}
 	})
 }

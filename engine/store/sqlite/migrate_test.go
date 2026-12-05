@@ -4,12 +4,16 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
 	"testing"
 	"testing/fstest"
+	"time"
+
+	"github.com/mio-cc/anywhere-door/gen"
 
 	_ "modernc.org/sqlite"
 )
@@ -95,21 +99,21 @@ func TestMigrate(t *testing.T) {
 	t.Run("E0703-T1 空库", func(t *testing.T) {
 		db := openRaw(t, filepath.Join(t.TempDir(), "a.db"))
 		from, to, err := Migrate(ctx, db, nil)
-		if err != nil || from != 0 || to != 1 {
-			t.Fatalf("Migrate 得到 %d→%d %v，应当 0→1", from, to, err)
+		if err != nil || from != 0 || to != 2 {
+			t.Fatalf("Migrate 得到 %d→%d %v，应当 0→2", from, to, err)
 		}
-		if v, err := SchemaVersion(ctx, db); err != nil || v != 1 {
-			t.Errorf("SchemaVersion 是 %d %v，应当 1", v, err)
+		if v, err := SchemaVersion(ctx, db); err != nil || v != 2 {
+			t.Errorf("SchemaVersion 是 %d %v，应当 2", v, err)
 		}
 		want := []string{"hx_branches", "hx_checkpoint_history", "hx_checkpoints", "hx_graph_versions", "hx_graphs", "hx_migrations", "hx_ops",
-			"hx_run_events", "hx_run_node_state", "hx_run_views", "hx_runs", "hx_session_events", "hx_settings", "hx_tool_calls", "hx_undo_stack"}
+			"hx_run_events", "hx_run_node_state", "hx_run_views", "hx_runs", "hx_session_events", "hx_sessions", "hx_settings", "hx_tool_calls", "hx_undo_stack"}
 		sort.Strings(want)
 		if got := tableNames(t, db); strings.Join(got, ",") != strings.Join(want, ",") {
 			t.Errorf("表是 %v，应当 %v", got, want)
 		}
 		from, to, err = Migrate(ctx, db, nil)
-		if err != nil || from != 1 || to != 1 {
-			t.Errorf("再执行一次得到 %d→%d %v，应当 1→1", from, to, err)
+		if err != nil || from != 2 || to != 2 {
+			t.Errorf("再执行一次得到 %d→%d %v，应当 2→2", from, to, err)
 		}
 	})
 	t.Run("E0703-T2 迁移链", func(t *testing.T) {
@@ -210,6 +214,63 @@ func TestMigrate(t *testing.T) {
 		var x int
 		if err := bak.QueryRow(`SELECT x FROM a`).Scan(&x); err != nil || x != 42 {
 			t.Errorf("备份里的数据应当在：%d %v", x, err)
+		}
+	})
+	t.Run("E0706-T6 迁移", func(t *testing.T) {
+		db := openRaw(t, filepath.Join(t.TempDir(), "e.db"))
+		if _, _, err := Migrate(ctx, db, nil); err != nil {
+			t.Fatal(err)
+		}
+		if v, err := SchemaVersion(ctx, db); err != nil || v != 2 {
+			t.Errorf("SchemaVersion 是 %d %v，应当 2", v, err)
+		}
+		var n int
+		if err := db.QueryRow(`SELECT count(*) FROM sqlite_master WHERE (type = 'table' AND name = 'hx_sessions') OR (type = 'index' AND name = 'hx_sessions_list')`).Scan(&n); err != nil || n != 2 {
+			t.Errorf("hx_sessions 和 hx_sessions_list 应当都在，找到 %d 个 %v", n, err)
+		}
+
+		path := filepath.Join(t.TempDir(), "old.db")
+		b, err := migrationFS.ReadFile("migrations/0001_init.sql")
+		if err != nil {
+			t.Fatal(err)
+		}
+		wdb, err := sql.Open("sqlite", dsnFor(path))
+		if err != nil {
+			t.Fatal(err)
+		}
+		wdb.SetMaxOpenConns(1)
+		if from, to, err := Migrate(ctx, wdb, fstest.MapFS{"0001_init.sql": {Data: b}}); err != nil || from != 0 || to != 1 {
+			t.Fatalf("只用 0001 迁移得到 %d→%d %v，应当 0→1", from, to, err)
+		}
+		rdb, err := sql.Open("sqlite", dsnFor(path))
+		if err != nil {
+			t.Fatal(err)
+		}
+		log := slog.Default()
+		old := &sqlStore{wdb: wdb, rdb: rdb, w: newWriter(wdb, log), log: log}
+		gid, rid := "01JD8X3Q5V7W9Y2Z4A00000011", "01JD8X3Q5V7W9Y2Z4A00000012"
+		at := time.Date(2026, 11, 24, 8, 0, 0, 0, time.UTC)
+		doc := &gen.Graph{ID: gen.Ulid(gid), SchemaVersion: "1.0", Branch: "main", Root: gen.Subgraph{Nodes: []gen.Node{}, Edges: []gen.Edge{}}}
+		if err := old.Graphs().Create(ctx, gen.GraphMeta{ID: gen.Ulid(gid), CreatedAt: gen.Timestamp{Time: at}, UpdatedAt: gen.Timestamp{Time: at}}, doc, gen.Actor{Kind: "user", ID: "local"}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := old.Runs().Create(ctx, gen.RunMeta{ID: gen.Ulid(rid), Kind: "run", GraphID: gen.Ulid(gid), Branch: "main", Status: "pending", StartedBy: gen.Actor{Kind: "user", ID: "local"}, CreatedAt: gen.Timestamp{Time: at}}); err != nil {
+			t.Fatal(err)
+		}
+		if err := old.Close(); err != nil {
+			t.Fatal(err)
+		}
+
+		s := openTemp(t, path).(*sqlStore)
+		if v, err := SchemaVersion(ctx, s.rdb); err != nil || v != 2 {
+			t.Errorf("加上 0002 后 SchemaVersion 是 %d %v，应当 2", v, err)
+		}
+		r, err := s.Runs().Get(ctx, rid)
+		if err != nil || string(r.GraphID) != gid {
+			t.Errorf("迁移后读运行得到 %+v %v", r, err)
+		}
+		if got := strs(t, s.rdb, `SELECT json_extract(doc, '$.id') FROM hx_graphs`); strings.Join(got, ",") != gid {
+			t.Errorf("迁移后的图是 %v，应当 [%s]", got, gid)
 		}
 	})
 }

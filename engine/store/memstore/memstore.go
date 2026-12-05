@@ -36,6 +36,7 @@ type data struct {
 	cpHist     map[string][]byte // 运行/exec_key/seq → Checkpoint
 	tools      map[string][]byte
 	settings   map[string][]byte
+	sessions   map[string][]byte // 会话 id → Session（E.07.06）
 }
 
 type versionRow struct {
@@ -55,6 +56,7 @@ func newData() *data {
 		runs: map[string][]byte{}, leases: map[string]lease{}, runEvents: map[string][][]byte{},
 		sessEvents: map[string][][]byte{}, nodeStates: map[string][]byte{}, views: map[string]string{},
 		cps: map[string][]byte{}, cpHist: map[string][]byte{}, tools: map[string][]byte{}, settings: map[string][]byte{},
+		sessions: map[string][]byte{},
 	}
 }
 
@@ -73,6 +75,7 @@ func (d *data) clone() *data {
 		runs: maps.Clone(d.runs), leases: maps.Clone(d.leases), runEvents: clipAll(d.runEvents),
 		sessEvents: clipAll(d.sessEvents), nodeStates: maps.Clone(d.nodeStates), views: maps.Clone(d.views),
 		cps: maps.Clone(d.cps), cpHist: maps.Clone(d.cpHist), tools: maps.Clone(d.tools), settings: maps.Clone(d.settings),
+		sessions: maps.Clone(d.sessions),
 	}
 }
 

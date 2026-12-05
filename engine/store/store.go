@@ -25,6 +25,7 @@ type Store interface {
 	Checkpoints() CheckpointRepo
 	ToolCalls() ToolCallRepo
 	Settings() SettingsRepo
+	Sessions() SessionRepo // E.07.06
 	// Tx：fn 返回错误即回滚并原样返回；fn panic 时回滚并返回错误；嵌套调用复用外层事务。
 	Tx(ctx context.Context, fn func(Store) error) error
 	Close() error
@@ -172,6 +173,22 @@ type SettingsRepo interface {
 	Get(ctx context.Context, key string) (json.RawMessage, bool, error)
 	Put(ctx context.Context, key string, value json.RawMessage, at time.Time) error
 	All(ctx context.Context) (map[string]json.RawMessage, error)
+}
+
+// SessionRepo 管会话（C.10 §2，E.07.06）。ID 和时间都由调用方传入（E.07-R5）。
+type SessionRepo interface {
+	Create(ctx context.Context, s gen.Session, at time.Time) (gen.Session, error)
+	Get(ctx context.Context, id string) (gen.Session, error)
+	List(ctx context.Context, q SessionQuery) (Page[gen.Session], error)
+	Put(ctx context.Context, s gen.Session, at time.Time) error
+	SoftDelete(ctx context.Context, id string, at time.Time) error
+}
+
+// SessionQuery：置顶在前，其余 updated_at 倒序、同时间按 id 倒序；不含已删除；Q 按字面、不分大小写匹配标题。
+type SessionQuery struct {
+	Q      string
+	Limit  int
+	Cursor string
 }
 
 // Page 是一页结果；NextCursor 为空表示没有下一页，游标对调用方不透明。
