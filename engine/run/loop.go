@@ -57,6 +57,7 @@ type loopDeps struct {
 	onEvent   func(gen.RunEvent) error      // 投影 / 视图接缝，可为 nil
 	packets   *runPackets                   // 本运行的可信包登记（E1403-T1），可为 nil
 	clock     sched.Clock                   // 汇合截止唤醒（E.14.06 第 4 条）；nil = sched.RealClock
+	events    *eventPipe                    // 执行期间的事件交回循环写（K409 ①）；nil：没有
 }
 
 // loop 是单写者调度循环（§5 第 3 条，E.15-R1）。
@@ -138,6 +139,7 @@ func newLoop(d loopDeps, p *prepared, ctl *control) (*loop, error) {
 
 // run 跑到运行终态。取消是正常终态，返回 nil；节点失败返回该失败。
 func (l *loop) run(ctx context.Context) error {
+	defer l.events.close()
 	if err := l.runState(ctx, gen.RunStatusRunning, "ready"); err != nil {
 		return err
 	}
@@ -210,6 +212,8 @@ func (l *loop) run(ctx context.Context) error {
 				case n := <-l.wakes:
 					n.expired = true
 				case <-l.retry():
+				case e := <-l.events.recv():
+					l.writeExec(ctx, e)
 				case <-l.ctl.context().Done():
 				case <-ctx.Done():
 					return ctx.Err()
@@ -228,6 +232,8 @@ func (l *loop) run(ctx context.Context) error {
 			if failed != nil {
 				return l.finishFailed(ctx, failed)
 			}
+		case e := <-l.events.recv():
+			l.writeExec(ctx, e)
 		case <-l.ctl.context().Done():
 		case <-ctx.Done():
 			return ctx.Err()
@@ -330,7 +336,13 @@ func (l *loop) settle(ctx context.Context, r execResult) (failed error, err erro
 
 func (l *loop) drain() {
 	for len(l.inflight) > 0 {
-		r := <-l.results
+		var r execResult
+		select {
+		case r = <-l.results:
+		case e := <-l.events.recv():
+			rejectExec(e)
+			continue
+		}
 		delete(l.inflight, r.n.key())
 		l.packets.take(r.n.key())
 		if r.release != nil {

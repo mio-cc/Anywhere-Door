@@ -18,22 +18,99 @@
 
 ---
 
-## 2026-12-05 23:41 · m1-fix-schema-blob · 设计方代表（ZCode） · 整片合并
-- 依据：设计仓库提交 cf95530（docs/relay/E.03.01.json、docs/relay/E.08.json）；裁决 P.09 K410、K412、K416、K417。
-- 完成：修复片 `m1-fix-schema-blob` squash 合并：E.03.01 增加 `TypeSchemaJSON`、导出内置 NodeDef JSON 测试向量；E.08 修复 Windows 并发写的 `.meta.json` 去重并补 `E08-T6`。两叶领取记录在本次合并中标为 `merged`。
+## 2026-12-06 02:20 · E.16.07 · 设计方代表（ZCode） · 整片合并
+- 依据：设计仓库提交 b20ab08（docs/relay/E.16.07.json）；裁决 K409、K410、K418。
+- 完成：第 ⑥e 片 `m1-run-wire` squash 合并进代码仓库 `main`：E.16.07 运行层生产接线，包含模型/工具服务、真实执行器、TypeSchemaJSON 输出契约、循环单写者事件接缝、默认重试故障转移、OnWait 与策略降级事件；T1–T7 全部完成。领取记录在本次合并中标为 `merged`。
 - 进行中：无
-- 下一步：后端线把 E.16.07 接到修复片后的 `main`，完成 T1、T2、T7；前端线在新 `main` 上完成 W.05 的独立验证与合并。
+- 下一步：前端 W.05 基于当前 main 完成重放、范围校正和合并前验证。
+- 桩：无
+- 上报单 / 阻塞：无。Q36 已按 K418 解决；评审 15 项符合、0 不符合、0 有疑问。
+- relay check：`relay slice m1-run-wire` 通过；合并前 gates 01、02、03、04、05、06、07、11、12、13 全部 exit=0；`engine/run` 覆盖率 83.9%（验证者：设计方代表，输出在 `.relay/gates/m1-run-wire/`）。
+- 评审：`docs/relay/E.16.07.review.md`：15 项符合、0 项不符合、0 项有疑问；评审者 anydoor-frontend，非实施者。
+- 提交 / 推送：本次 squash 提交 / 待代码仓库推送
+
+## 2026-12-06 01:45 · E.16.07 · anydoor-backend · 交付（评审闭环后复跑）
+- 依据：设计仓库提交 b20ab08（docs/relay/E.16.07.json，d131489 接受，K418）；片首 base 578e4b4
+- 完成：实施卡全部条目；测试用例 E1607-T1–T7。评审第 9 行缺项（OnWait 写 node.throttled、策略降级写 llm.fallback(kind: strategy)）已在 c909e50 补上，并补了两个辅助用例
+- 进行中：无
+- 下一步：等独立验证，然后由设计方合并
 - 桩：无
 - 上报单 / 阻塞：无
-- relay check：`relay slice m1-fix-schema-blob` 通过；整片门禁 01–07、11–13 全部 exit=0（验证者：设计方代表，输出在 `.relay/gates/m1-fix-schema-blob/`）。
-- 评审：`docs/relay/m1-fix-schema-blob.review.md`：7 项符合、0 项不符合、1 项有疑问，已处理；评审者为 anydoor-frontend，非实施者。
-- 提交 / 推送：本次 squash 提交 / 待设计仓库冻结记录后推送
+- relay check：在 e3a6b75 上重跑。`go run ./tools/relay check E.16.07` 退出码 0，①–⑦ 全部通过，⑤ 覆盖 7/7；`go test -count=1 -race ./engine/run/...` 退出码 0，没有 DATA RACE；`golangci-lint run ./engine/run/...` 退出码 0，0 issues；`go test -cover ./engine/run/` 覆盖率 83.9%（门槛 80%）（验证者：实施者自查，待另一方独立验证）
+- 评审：docs/relay/E.16.07.review.md 的结论是符合 15、不符合 0、有疑问 0；第 9 行已复核（评审者：anydoor-frontend）
+- 提交 / 推送：e3a6b75（代码和评审）加本记录的提交 / 未推送（按规定不推送）
 
-## 2026-12-05 19:17 · E.03.01 · anydoor-backend · 领取
-- 依据：设计仓库提交 60e019a（docs/relay/E.03.01.json）
+## 2026-12-06 01:05 · E.16.07 · anydoor-backend · 交付
+- 依据：设计仓库提交 b20ab08（docs/relay/E.16.07.json，d131489 接受，K418）；片首 base 为 main 合并提交 578e4b4（ce0ee01）；无关提交 8950c06 已由设计方从片分支历史剔除，下面的哈希都是剔除后的
+- 完成：实施卡全部条目；测试用例 E1607-T1–T7。T1：`OutputSchema` 改用冻结视图的 `TypeSchemaJSON`，去掉 `errOutputSchemaPending`，`Executors()` 交出真实执行器（5b612b4），T1 测试（ec71115、b8c70d1）；T2：按 K418 断言主提供方 `llm.DefaultRetry.Max` 条加备用 1 条 `llm.call`，一条 `kind: target` 的 `llm.fallback`，运行 done，没有改 engine/llm 和 ModelOptions（4c80efa）；T3–T6 见之前的提交；T7：执行期间的事件经 loop 接缝交回循环写，三个 Agent 并行，序号连续且各不相同，终态 cost.tokens 等于三次之和（bdc3c92 接缝，b4c64cb 补回并发验收）；clockcheck 修复：模型服务的缺省时间和等待改用 sched.RealClock（47fdb33）
+- 进行中：无
+- 下一步：等交叉评审（docs/relay/E.16.07.review.md）
+- 桩：无
+- 上报单 / 阻塞：无。Q36 已按 K418 解决；Q37 没有写，根因 8950c06 已由设计方剔除
+- relay check：`go run ./tools/relay check E.16.07` 退出码 0，①–⑦ 全部通过，⑤ 覆盖 7/7；`go test ./... -count=1` 退出码 0；`go test -race ./engine/run -run E1607 -count=1` 退出码 0；`golangci-lint run ./...` 退出码 0，0 issues；工作区干净（验证者：实施者自查加设计方复跑，待另一方独立验证）
+- 评审：未开始，等交叉评审
+- 提交 / 推送：b4c64cb（代码）加本记录的提交 / 未推送（按规定不推送）
+
+## 2026-12-06 00:22 · E.16.07 · anydoor-backend · 续做（T2 阻塞）
+- 依据：设计仓库提交 ff77f25（docs/relay/E.16.07.json，b8d54fd 接受）；片首 base 校正为 main 合并提交 578e4b4（383a2e2）
+- 完成：T1 代码，`OutputSchema` 改用冻结视图的 `TypeSchemaJSON`，去掉 `errOutputSchemaPending`，`Executors()` 交出真实执行器（c80b61c）；E1607-T1 测试（37f837f，提交时断言有误，4dec49e 修好并修了一处 staticcheck QF1008）；T7 测试已在分支上，核对后通过，没有重写；T3–T6 见之前的提交
+- 进行中：停在 E1607-T2
+- 下一步：等 沟通.md Q36 答复，按答复写 T2；然后跑 `go run ./tools/relay check E.16.07`，交给另一方验证和评审
+- 桩：无（Executors 的占位已去掉）
+- 上报单 / 阻塞：阻塞：沟通.md Q36（transient 错误在主提供方会按缺省 Retry.Max=3 重试，T2 要求的“主、备各一条 llm.call”在白名单内做不到）
+- relay check：未跑。`go test ./engine/run -count=1` 退出码 0；`go test -race ./engine/run -run 'E1607_T[127]' -count=1` 退出码 0；`golangci-lint run ./engine/run/...` 退出码 0，0 issues（验证者：实施者自查，待另一方验证）
+- 评审：未开始
+- 提交 / 推送：4dec49e / 未推送（按规定不推送）
+
+## 2026-12-05 19:15 · C.02.01、C.03.01、C.03.02、C.04.01、C.04.02、C.06.03、C.10、C.13.03、E.02.03、E.03.02、E.05.02、E.05.04、E.14.03、E.14.15、W.03.01、W.03.05、W.04.01、W.04.02、W.04.05、W.08.02、W.10、W.12 · 设计方代表（ZCode） · 依据复查
+- 依据：设计仓库 60e019a（含 `d28c08d`、`b6f8b41` 等）；relay stale 列出 24 个叶子、3 份文档。
+- 读了什么：① `E.03.01_Registry.md` 按 R21 改回"已审"（K410 ①）：`View` 加 `TypeSchemaJSON`，导出内置节点定义的 JSON，加 `E0301-T13`、`E0301-T14`——这些要改的是 E.03.01 自己的代码，其他叶子只用它导出的接口。② `B.06_app_产品层.md`（K411）：下级加 `B.06.00 产品层入口`，B.06-R3 写明 M1 口径，新增 B.06-R4（内置资产由产品层以 `fs.FS` 交给内核）。③ `W.05_前端_Op_层.md`：实施卡写明 `W05-T15` 的内置节点定义读导出的 JSON（K410 ②）、500 节点计时只在 `ANYDOOR_PERF=1` 时判定（K413）、`W05-T24` 改由 `W0301-T13` 覆盖。
+- 结论：代码不用改。① 改的是还没实施的修复片的接口文字和测试说明，已冻结叶子对 `View` 的依赖只是已有的方法集；②③ 是还没实施的叶子的状态和实施卡文字，没有改契约、事件、错误码，也没有改已冻结叶子的接口和不变量。只更新依据，state/base/head 不变。
+- 下一步：后端线实施修复片 `m1-fix-schema-blob`（`E.03.01` + `E.08`）。
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：不适用（只改领取记录）
+- 评审：不适用
+- 提交 / 推送：本提交 / 已推送
+
+## 2026-12-05 17:05 · E.16.07 · anydoor-backend · 续做（等修复片合并）
+- 依据：设计仓库提交 61dbd82（docs/relay/E.16.07.json）；Q29、Q28 答复见 `4826fb3`（K410），Q31 答复见 `d28c08d`（K412），这两次新依据还没接受，等修复片合并后一起接受
+- 完成：模型服务、工具服务、钩子、`ManagerConfig` 的 Models/Tools 接线（`4363099`、`3fcb56e`、`c7bc0ae`）；T3、T6 后一半（`5546783`）；T4 按 Q29 的口径改了断言（`a9b2ed0`）；修了流结束时写记录失败没人取的漏洞（`fb357b6`）；T5（`d5fcc7c`）；T6 前一半（`a4f6ced`）
+- 进行中：停在 T7、T1、T2。T7 用例已写在 `engine/run/services_test.go` 的工作区里、没提交（E.08 的 fsblob 并发改名缺陷会让它时过时不过）。`Executors()` 还是 `errOutputSchemaPending` 占位
+- 下一步：修复片（E.03.01 加 `TypeSchemaJSON` + E.08 fsblob 去重）合并后：`go run ./tools/relay start E.16.07 --resume --accept-docs`，合入新 `main`，提交 T7，把 `OutputSchema` 钩子换成 `rc.View().TypeSchemaJSON(...)`、去掉占位，做 T1、T2，再跑交付前检查
+- 桩：`Executors()` 的 `errOutputSchemaPending` → E.03.01 修复片
+- 上报单 / 阻塞：阻塞：等修复片合并（沟通.md Q28、Q31 已答复）
+- relay check：未跑
+- 评审：未开始
+- 提交 / 推送：a4f6ced / 未推送（按规定不推送）
+
+## 2026-12-05 15:26 · E.16.07 · anydoor-backend · 续做（部分阻塞）
+- 依据：设计仓库提交 61dbd82（docs/relay/E.16.07.json，K409 已接受，`dbd61ca`）
+- 完成：`loop.go` 按 K409 ① 加了四处接缝，执行期间的事件交回循环写（`6b651dc`）；已有测试全部通过。第 ③ 处关闭的是退出信号 `quit`，没有关发送通道，避免执行 goroutine 往已关闭的通道发送时 panic
+- 进行中：停在 `services.go` 的模型服务、工具服务和钩子（`Runtime` 打算经根 context 的值带给钩子，不建进程级的表）
+- 下一步：先做不依赖 `OutputSchema` 的部分和 T3–T7；T1、T2 等 Q28 答复
+- 桩：无
+- 上报单 / 阻塞：部分阻塞：沟通.md Q28（`OutputSchema` 要原始 JSON Schema，但 `schema.View` 只给编译后的对象，`engine/schema` 不在白名单）。另外，实施卡说明里有一处占位符没替换："（%s ①）"，原意应是 K409 ①
+- relay check：未跑
+- 评审：未开始
+- 提交 / 推送：本提交 / 未推送（按规定不推送）
+
+## 2026-12-05 15:05 · E.16.07 · anydoor-backend · 领取（阻塞）
+- 依据：设计仓库提交 40fdcdb（docs/relay/E.16.07.json）
+- 完成：领取（`08b347f`，片 `m1-run-wire`）；任务包和接线点代码都已读完
+- 进行中：停在实施卡第 1 条之前，没有写代码
+- 下一步：等设计方答复 沟通.md Q27，然后实施 `services.go`、`manager.go`、`services_test.go`
+- 桩：无
+- 上报单 / 阻塞：阻塞：沟通.md Q27（① `llm.call` 要经 `record` 写入，但 `recordBatch` 只能由调度循环调用，执行 goroutine 并发调它会出问题，需要在 `loop.go` 加接缝，而 `loop.go` 不在白名单；② `Models` 接口和 `llm.Source` 不一致）
+- relay check：未跑（没有代码改动）
+- 评审：不适用
+- 提交 / 推送：本提交 / 未推送（按规定不推送）
+
+## 2026-12-05 14:58 · E.16.07 · anydoor-backend · 领取
+- 依据：设计仓库提交 40fdcdb（docs/relay/E.16.07.json）
 - 完成：无
 - 进行中：刚领取
-- 下一步：读任务包 .relay/tasks/E.03.01.md，从实施卡第 1 条开始
+- 下一步：读任务包 .relay/tasks/E.16.07.md，从实施卡第 1 条开始
 - 桩：无
 - 上报单 / 阻塞：无
 - relay check：未运行

@@ -11,11 +11,15 @@ import (
 	"github.com/mio-cc/anywhere-door/engine/authz"
 	"github.com/mio-cc/anywhere-door/engine/blob"
 	"github.com/mio-cc/anywhere-door/engine/exec"
+	"github.com/mio-cc/anywhere-door/engine/exec/agent"
+	"github.com/mio-cc/anywhere-door/engine/exec/ctxassembly"
 	"github.com/mio-cc/anywhere-door/engine/graph"
+	"github.com/mio-cc/anywhere-door/engine/llm"
 	"github.com/mio-cc/anywhere-door/engine/obs"
 	"github.com/mio-cc/anywhere-door/engine/sched"
 	"github.com/mio-cc/anywhere-door/engine/schema"
 	"github.com/mio-cc/anywhere-door/engine/store"
+	"github.com/mio-cc/anywhere-door/engine/tools"
 	"github.com/mio-cc/anywhere-door/gen"
 )
 
@@ -47,6 +51,8 @@ type ManagerConfig struct {
 	Seed      func() int64
 	Logger    *slog.Logger
 	Context   context.Context // 管理器生命周期；nil = Background
+	Models    Models          // 模型服务；nil 时运行里取不到模型（auth_denied）
+	Tools     Tools           // 工具服务；nil 时运行里取不到工具（auth_denied）
 }
 
 // Manager 是活动运行表（§4）。
@@ -100,15 +106,18 @@ func (m *Manager) Start(ctx context.Context, req StartRequest) (*gen.RunMeta, er
 	}
 	clock := m.cfg.Clock
 	views := newViewWriter(p.meta.ID, m.cfg.Store.Runs(), m.cfg.Blobs, clock.Now())
-	ctl := newControl(m.cfg.Context)
+	rt := m.newRuntime(p, req)
+	ctl := newControl(context.WithValue(m.cfg.Context, runtimeKey{}, rt))
+	rt.ctl = ctl
 	root, _ := p.snap.Graph.Scope(graph.RootScope)
-	rd := &runDeps{RunID: id, View: p.snap.View, Meta: map[string]any{}, Blobs: newRunBlobs(m.cfg.Blobs), Logger: m.cfg.Logger}
+	rd := &runDeps{RunID: id, View: p.snap.View, Meta: map[string]any{}, Blobs: rt.blobs, Logger: m.cfg.Logger,
+		Providers: rt.providers, ToolLimits: rt.limits}
 	var pools *sched.PoolSet
 	if m.cfg.Pools != nil {
 		pools = m.cfg.Pools.Snapshot()
 	}
 	d := loopDeps{store: m.cfg.Store, hub: m.cfg.Hub, executors: m.cfg.Executors, now: clock.Now, owner: m.cfg.Owner, lease: m.cfg.Lease,
-		pools: pools, clock: clock,
+		pools: pools, clock: clock, events: rt.events, packets: rt.packets.run(id),
 		retry: func() <-chan time.Time { return clock.After(retryEvery) },
 		newCtx: func(n *loopNode) exec.RunCtx {
 			wired := map[string]bool{}
@@ -118,7 +127,17 @@ func (m *Manager) Start(ctx context.Context, req StartRequest) (*gen.RunMeta, er
 					wired[port] = len(root.Out(string(n.n.ID), port)) > 0
 				}
 			}
-			return newRunCtx(ctl, n.key(), rd, nodeSite{Loc: n.loc, Node: n.n, Params: nodeParams(n.n), Wired: wired}, n.e)
+			nd := *rd // 每次执行一份，LLM、Tool 带上本执行的位置
+			loc, node := n.loc, n.n.ID
+			if m.cfg.Models != nil {
+				nd.LLM = func(_ context.Context, pr, mo string) (llm.Client, error) { return rt.llm(loc, pr, mo) }
+			}
+			if m.cfg.Tools != nil {
+				nd.Tool = func(_ context.Context, tid string, opt exec.ToolOpts) (tools.Handle, error) {
+					return rt.tool(loc, node, tid, opt)
+				}
+			}
+			return newRunCtx(ctl, n.key(), &nd, nodeSite{Loc: n.loc, Node: n.n, Params: nodeParams(n.n), Wired: wired}, n.e)
 		},
 		onEvent: func(ev gen.RunEvent) error {
 			if err := proj.Apply(ev); err != nil {
@@ -142,6 +161,37 @@ func (m *Manager) Start(ctx context.Context, req StartRequest) (*gen.RunMeta, er
 	}()
 	meta := p.meta
 	return &meta, nil
+}
+
+// newRuntime 为一次运行建接线（E.16.07 §5 第 1 条）。
+func (m *Manager) newRuntime(p *prepared, req StartRequest) *Runtime {
+	rt := &Runtime{runID: string(p.meta.ID), graphID: p.snap.GraphID, actor: req.By, store: m.cfg.Store, authz: m.cfg.Authz,
+		blobs: newRunBlobs(m.cfg.Blobs), limits: map[string]int{}, tools: m.cfg.Tools, packets: &packetStore{},
+		events: newEventPipe(), providers: map[string]bool{}, newID: m.cfg.NewID, view: p.snap.View}
+	if m.cfg.Models != nil {
+		ms, ok := m.cfg.Models.(*ModelService)
+		if !ok {
+			ms = NewModelService(m.cfg.Models, ModelOptions{})
+		}
+		rt.models = ms
+		if pl, ok := ms.Models.(interface{ Providers() []llm.ProviderConfig }); ok {
+			for _, c := range pl.Providers() {
+				rt.providers[c.Name] = true
+			}
+		}
+	}
+	return rt
+}
+
+// Executors 返回配置好的 Agent 和上下文装配执行器，交给 exec/builtin.NewM1 收录。
+// 钩子是进程级的，经 rc 找到本运行的 Runtime；OutputSchema 直接用 rc.View() 的 TypeSchemaJSON（K410 ①）。
+func (m *Manager) Executors() (*agent.Executor, *ctxassembly.Executor, error) {
+	a := &agent.Executor{LoadPacket: hookLoadPacket, OutputSchema: hookOutputSchema, RecordPrompt: hookRecordPrompt, Seen: hookSeen}
+	if ms, ok := m.cfg.Models.(*ModelService); ok && ms.o.Counter != nil {
+		a.Counter = ms.o.Counter
+	}
+	c := &ctxassembly.Executor{ResolveModel: hookResolveModel, PublishPacket: hookPublishPacket}
+	return a, c, nil
 }
 
 func (m *Manager) Get(id string) (*Run, bool) {
