@@ -25,6 +25,7 @@ async function lintFixture(relPath: string, code: string): Promise<Linter.LintMe
 }
 
 describe('W.12 lint 规则、test:ids 与构建干净', () => {
+  // 单条超时 60 秒：要启动十几次 ESLint，不是计时断言（P.09 K404）
   test('W12-T13 文件夹样例 lint 检查', async () => {
     const cases: Array<{ dir: string; okFile: string; badFile: string; wantRules: string[] }> = [
       {
@@ -98,7 +99,7 @@ describe('W.12 lint 规则、test:ids 与构建干净', () => {
       'src/panels/bare.ts',
       'declare function useGraphStore(): unknown;\nexport function useDemo(): unknown { return useGraphStore(); }\n',
     );
-    expect(bareStoreMsgs).toEqual([]);
+    expect(bareStoreMsgs.map((m) => m.ruleId)).toEqual(['hx/no-bare-store']);
 
     // Stylelint：验证复合属性值中的裸色也被拒绝，合法令牌通过（G.06.03、K302）
     const cssOk = await stylelint.lint({
@@ -117,7 +118,7 @@ describe('W.12 lint 规则、test:ids 与构建干净', () => {
       const res = await stylelint.lint({ code: css, config: stylelintConfig });
       expect(res.errored, `Stylelint 应拒绝：${css}`).toBe(true);
     }
-  });
+  }, 60_000);
 
   test('W12-T17 test:ids 编号分组与去重检查', () => {
     const dir = mkdtempSync(join(tmpdir(), 'hx-ids-'));

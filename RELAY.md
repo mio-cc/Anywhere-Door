@@ -18,6 +18,17 @@
 
 ---
 
+## 2026-12-05 14:00 · W.03.01、W.03.04、W.03.05 · 设计方代表（ZCode） · 合并登记
+- 依据：设计仓库提交 31e5357（docs/relay/W.03.01.json、W.03.04.json、W.03.05.json）；裁决 K292、K295、K296、K298、K400、K404。
+- 完成：第 ⑩b 片 `m1-web-state` squash 合并进 `main`：W.03.01 graph store、W.03.04 run store、W.03.05 session store（含交叉评审后的返工：测试编号拆成子名、ESLint 两个覆盖块补导入限制、事件名和运行状态改用生成常量、`W12-T13` 写明单条超时 60 秒）。三叶领取记录标为 `merged`。
+- 进行中：无
+- 下一步：设计仓库冻结 W.03.01、W.03.04、W.03.05（变更记录写合并提交号），修订 W.05 的实施卡后开放第 ⑩c 片 `m1-web-ops`。
+- 桩：`W.03.05` 的 `web/tests/kit/lint.test.ts`（K296，只改了一条断言和单条超时）随本片合并，不再是桩。
+- 上报单 / 阻塞：无
+- relay check：合并前门禁（`O.02` §4.2）在 rebase 后的头 `0c0c5cd` 上各项退出码都是 0：`relay slice m1-web-state`、`tools/ci/deps`、govulncheck、`pnpm audit`、gitleaks、`pnpm -C web build`、`go run ./tools/build -preview`、`go run ./tools/release -smoke bin/anydoor.exe`、全仓覆盖率。本片没有改 Go 文件，跨平台 `go vet` 不适用。之后只改了三份领取记录的 `base`、`head`（rebase 后的提交，`50d4380`、`34d5dfd`），在 `34d5dfd` 上重跑 `relay slice m1-web-state` ①–⑦ 通过（三叶 ⑤ 分别是 12/12、13/13、16/16）（验证者：设计方代表，输出在 `.relay/gates/m1-web-state/`）
+- 评审：docs/relay/m1-web-state.review.md 22 行：16 行符合，3 行不符合（第 5、10、14 行，返工后改为符合），3 行有疑问（第 4、15、18 行，均已裁决或补证据并复核）；没有未处理的行（评审者：anydoor-backend，非实施者；返工的实施者是 anydoor-frontend）
+- 提交 / 推送：本提交 / 已推送
+
 ## 2026-12-05 12:00 · B.02、B.07.01、B.07.05、C.02.01、C.02.04、C.02.05、C.04.02、C.06.01、C.06.02、C.13.02、E.02.01、E.03.01、E.03.03、E.05.01、E.05.02、E.05.04、E.07.01–E.07.05、E.09.01、E.11.08、E.14.01、E.14.03、E.14.06、E.14.08、E.15.01、E.15.02、E.16.01、E.16.06、W.02.04、W.04.01、W.08.03、W.08.04、W.10 · 设计方代表（ZCode） · 依据复查
 - 依据：设计仓库 e0ca89f → eaf558d（本次提交）；另有 12-05 01:23–02:05 的四笔提交（K287 `89cc52b`、K288 `1885093`、W.03.02 改已审 `ff18d82`、K293 `f2ca955`）在上次依据复查（`a28f851`）之后，这次一并复查。relay stale 列出 36 个叶子、13 份文档。
 - 读了什么：① `eaf558d`：E.16.01、E.16.06 改为冻结并写合并提交号 `35897d6`，E.16.06 的白名单按实际交付改写；新建 `E.07.06` 会话仓库，E.07 总则、E.07.01（`Store` 加 `Sessions()`）、E.07.02（`hx_sessions` 表）、E.07.03（迁移序号的写法）随之修改。② K287：`W.03.01` 选择器根层的 `label` 返回空串，接口签名不变。③ K288：`B.04.01`–`B.04.09` 里六张实施卡按 M1 接口清单整理（用例分里程碑、白名单收窄）。④ `W.03.02` 改为已审；K293：`W.06.01`、`W.06.06` 改为已审并修正实施卡。
@@ -78,11 +89,88 @@
 - 完成：无
 - 进行中：刚领取
 - 下一步：读任务包 .relay/tasks/E.16.06.md，从实施卡第 1 条开始
+
+## 2026-12-05 02:07 · W.03.04 · anydoor-frontend · 领取
+
+## 2026-12-05 12:20 · W.03.01、W.03.05 · anydoor-frontend · 续做（第 ⑩b 片 m1-web-state 评审返工）
+- 依据：设计仓库提交 ecb170a（docs/relay/W.03.01.json、W.03.05.json）；裁决 P.09 K404 ①②③、沟通.md Q23、Q24
+- 完成：评审 #4、#5、#10、#14、#15、#18 已处理，提交依次是 1dcd5ee、5ab4c82、fe207f5、a73e70c、cfabf7f、01dced9；处理说明写在 docs/relay/m1-web-state.review.md 的"实施者处理说明"一节。W.03.04 的文件没有改，所以没有续领
+- Q26：loadInbox（sessionStore.ts:482）和 activityPoller.ts:47 的 GET /runs 状态参数改用 RS.*（dbd42da）；审批、消息状态没有生成常量，未改；四条检查都是 0
+- 进行中：无
+- 下一步：后端线复核六行，复核后在结论格写"已处理"；#14 把 budget.*、escalation.* 的前缀判断改成逐个列出 7 个常量，请评审确认
+- 桩：web/tests/kit/lint.test.ts → 已登记在 W.03.05.json 的 stubs 里（K296、K400）
+- 上报单 / 阻塞：无
+- relay check：test:ids 0；pnpm -C web test 两个时区都是 0（262/262、17/17，W12-T13 最长 5041ms，没有超时）；lint 0（0 错误、27 条警告）；build 0；relay slice m1-web-state 0（①–⑦ 都通过，json 没有被改写）（验证者：实施者自查，待后端线复核）
+- 评审：等后端线复核（评审者：anydoor-backend）
+- 提交 / 推送：本条记录的提交 / 未推送（等复核）
+
+## 2026-12-05 10:55 · W.03.05 · 设计方代表 · 更正（裁决编号）
+- 依据：设计仓库提交 3499360（`P.09` 变更记录里的"编号更正"一行）
+- 完成：把下面 10:18 那条记录里的两处"K300"改成"K400"。K300–K399 是前端线的号段（`P.09` K269 ④），主线 12-05 把两条裁决误编为 K300、K301，已改为 K400（软取消后的派发保护、授权文件登记进领取记录的 `stubs`）和 K401（`engine/run` 补 9 个零覆盖函数的测试）。提交 `e153f56` 的提交信息里写的"K300"指 K400，提交信息不改写
+- 进行中：无
+- 下一步：后端线做第 ⑩b 片的独立验证和整片交叉评审（`docs/relay/m1-web-state.review.md`）
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：只改了本文件，不涉及代码，没有重跑（验证者：设计方代表）
+- 评审：未开始
+- 提交 / 推送：本条记录的提交 / 未推送
+
+## 2026-12-05 10:18 · W.03.01、W.03.04、W.03.05 · anydoor-frontend · 交付（第 ⑩b 片 m1-web-state 整片检查）
+- 依据：设计仓库提交 d34a98f（docs/relay/W.03.05.json）；W.03.05.json 按 K296、K400 登记了 lint.test.ts
+- 完成：W.03.05 实施卡全部完成，覆盖 16/16；整片三个叶子都完成
+- 进行中：无
+- 下一步：后端线做整片的独立验证和交叉评审；不领取 W.05 或别的叶子
+- 桩：web/tests/kit/lint.test.ts → 已登记进 W.03.05.json 的 stubs 字段（K296、K400）
+- 上报单 / 阻塞：无
+- relay check：`relay slice m1-web-state` 退出码 0，三个叶子 ①–⑥ 和整片 ⑦ 都通过；本片没有 Go 改动，不需要跨平台编译检查（验证者：实施者自查，待后端线独立验证）
+- 评审：未开始（由后端线做）
+- 提交 / 推送：94840bb 之后的本条记录提交 / 未推送（按规则不推送）
+
+## 2026-12-05 02:29 · W.03.05 · anydoor-frontend · 领取
+- 依据：设计仓库提交 d34a98f（docs/relay/W.03.05.json）
+- 完成：无
+- 进行中：实施卡第 1 条前半已完成（types.ts 的 ViewStoreLike、ModelStoreLike、CanvasStores，EffectiveRec 占位）；目录 store（catalogStore.ts，W0305-T16）已完成；session store（sessionStore.ts，W0305-T1–T6、T8）已完成，参数暂取 client/now/raf/ui/onRemove，待 StateDeps 补齐后收拢；activityPoller（activityPoller.ts，W0305-T7）已完成；hubStore（hubStore.ts，实施卡第 3 条五点，测试名 W0305-HUB，实施卡未给编号）已完成；eventRouter（eventRouter.ts，W0305-T14）已完成，路由目标暂用最小接口 RouteTarget/RouteOps，待 OpsHandle 补齐后收拢；deps.ts 已补 OpsHandle、OpsFactory、StateDeps（含可选 createView/createModel）；workspace（workspace.ts，W0305-T9–T13）已完成，createView 未注入时用内存 view store、createModel 未注入时 model 为 null。Q16 已裁决为方案 A（K296）
+- 下一步：（实施卡第 1 条已完成：types.ts 已补 AppStores，appStores.ts 的 createAppStores 已完成；WorkspaceProvider、hooks 已完成，测试名 W0305-PROVIDER，实施卡未给编号）eslint releaseEstop 限制；之后补 deps.ts 的 OpsHandle/OpsFactory/StateDeps 和 types.ts 的 AppStores；最后处理 no-bare-store 与 T15
 - 桩：无
 - 上报单 / 阻塞：无
 - relay check：未运行
 - 评审：未开始
 - 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-05 02:25 · W.03.04 · anydoor-frontend · 交付
+- 依据：设计仓库提交 f2ca955（docs/relay/W.03.04.json）
+- 完成：实施卡第 1 条（runLive.ts、run_loop3.events.json）、第 2 条（runStore.ts、runStore.test.ts）；测试用例 W0304-T1–T13（T14 归 W.11）
+- 进行中：无
+- 下一步：等独立验证和评审；不领取 W.03.05
+- 桩：timeline 的 Bar、nodeReplay 的 NodeReplay 按实施卡用最小记录占位（runStore.ts）→ M2/M5 契约落地后收紧
+- 上报单 / 阻塞：无
+- relay check：`relay check W.03.04` ①–⑦ 全部通过，覆盖 13/13；`pnpm -C web test` 244/244，TZ=America/New_York 17/17；`pnpm -C web build` 通过；lint 0 错误，25 条警告都在 W.03.04 以外的文件（首轮 Prettier 格式不通过，d1bd0a8 修复）（验证者：实施者自查，待非实施者独立验证）
+- 评审：未开始
+- 提交 / 推送：d1bd0a8 / 未推送（按规则不推送）
+
+## 2026-12-05 01:58 · W.03.01 · anydoor-frontend · 交付
+- 依据：设计仓库提交 89cc52b（docs/relay/W.03.01.json）
+- 完成：实施卡第 1–4 条全部完成：`graphModel.ts`（T1–T3）、`graphSelectors.ts`（T4、T5、T10，含 diagsOf、editingByOthers）、graphStore（writer、ingest、actions；T6–T9、T11）、ESLint 限制 GraphWriter、GraphIngest、createGraphStore 的导入范围（T13）；实施卡用例覆盖 12/12
+- 进行中：无
+- 下一步：等独立验证和评审；不领取 W.03.04
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：`relay check W.03.01` ①–⑦ 全部通过；`pnpm -C web test` 231/231，TZ=America/New_York 17/17；`pnpm -C web build` 通过；lint 0 错误，25 条警告都在 W.03.01 以外的文件（验证者：实施者自查，待非实施者独立验证）
+- 评审：未开始（待非实施者）
+- 提交 / 推送：e5d3c37（另有 9580e4d、6503b7a）及本记录 / 未推送
+
+## 2026-12-05 01:08 · W.03.01 · anydoor-frontend · 领取
+- 依据：设计仓库提交 89cc52b（docs/relay/W.03.01.json；原 acb695c，`relay start --resume --accept-docs` 更新）
+- 依据复查：89cc52b 只改 W.03.01 §4.3 两行注释（crumbs、structureTree 根层 label 为空串，K287）和 W0301-T4 断言；签名不变。graphModel 与 T1–T3 不受影响，不用改
+- 完成：实施卡第 1 条 `graphModel.ts`（fromDoc/toDoc）；测试用例 W0301-T1–T3；第 2 条 `graphSelectors.ts`（§4.3 除 diagsOf、editingByOthers 外 9 个选择器，根层 label 按 K287 为空串）；测试用例 W0301-T4、T5、T10
+- 进行中：实施卡第 3 条 graphStore
+- 下一步：graphStore（T6–T9、T11，并补 diagsOf、editingByOthers；T5 补经 commit 的路径）、eslint 规则（T13）
+- 自主决定：toDoc 用模块内 WeakSet 记下原文带 `notes` 键的层，往返保留有无该键，不改 GraphModel 形状
+- 桩：无
+- 上报单 / 阻塞：无（Q12 已答复，K287）；留意：eslint 新限制须并入 `src/**/*.ts` 现有 `no-restricted-imports` 块；`pages/history/` 例外若无法干净表达则另写 沟通.md §6 上报）
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：b1a7555（领取）、17f2531、d79f3c3、aa88e1e 及本记录 / 未推送
 
 ## 2026-12-05 02:58 · E.16.01 · anydoor-backend · 续做（待评审）
 - 依据：设计仓库提交 c9e687c（docs/relay/E.16.01.json）；片 m1-exec-run，分支 slice/m1-exec-run

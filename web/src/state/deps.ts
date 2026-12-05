@@ -1,6 +1,10 @@
 // 状态层对协议层的最小依赖形状（W.03 §4.3）。W.04.01、W.04.02 按此形状提供；要改形状，同时改 W.03 §4.3。
 // 本文件由 W.04.01 首建协议部分；StateDeps、OpsFactory 由 W.03.05 补全（P.09 K306）。
 import type { ApiErrorCode, GraphEvent, RunEvent, SessionEvent, Ulid } from '@/lib/protocol';
+import type { CatalogStoreApi } from './catalogStore';
+import type { GraphStoreApi, GraphWriter } from './graphStore';
+import type { ModelIngestLike, ModelStoreLike, Scope, ViewStoreLike } from './types';
+import type { UiStoreApi } from './uiStore';
 
 // 键写 camelCase，W.04.03 转成 snake_case；数组用逗号连接
 export type Query = Record<string, string | number | boolean | readonly string[] | undefined>;
@@ -63,4 +67,36 @@ export type StreamClient = {
       onError?(err: ApiError): void;
     },
   ): StreamHandle;
+};
+
+// W.05 §4.2 注入（W.03.05 §4.3）：state 不 import ops（W.01-R5）
+export type OpsHandle = {
+  ingestRemote(ev: GraphEvent): void;
+  onStreamOpen(info: { graphVersion?: number; reconnected: boolean }): void;
+  reload(): Promise<void>;
+  flush(): Promise<void>;
+  dispose(): void;
+};
+export type OpsFactory = (ctx: {
+  graphId: Ulid;
+  branch: string;
+  writer: GraphWriter;
+  store: GraphStoreApi;
+  client: RestClient;
+  ui: UiStoreApi;
+  catalog: CatalogStoreApi;
+}) => OpsHandle;
+
+export type StateDeps = {
+  client: RestClient;
+  streams: StreamClient;
+  ops: OpsFactory;
+  now?: () => number;
+  // W.03.02（第 ⑪ 片）、W.03.06（M4）的工厂经此注入；缺省时工作区用内置的最小实现（实施卡第 1 条）
+  createView?: (o: { graphId: Ulid; scope: Scope; persist: boolean }) => ViewStoreLike;
+  createModel?: (o: { sessionId: Ulid; graphId: Ulid; branch: string; scope: Scope; client: RestClient }) => {
+    store: ModelStoreLike;
+    ingest: ModelIngestLike;
+    dispose(): void;
+  };
 };

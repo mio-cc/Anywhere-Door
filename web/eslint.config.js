@@ -5,6 +5,32 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 import hxPlugin from '../tools/lint/eslint/index.js';
 
+// 产品代码共用的导入边界（W.12 §4.2、W.04.03 §4、W.08-R2、W.02.01 §7）
+const NAV_PATHS = ['react-router', 'react-router-dom'].map((name) => ({
+  name,
+  importNames: ['useNavigate'],
+  message: '应用代码除 routes/nav.ts 外禁止直接导入 useNavigate，请使用 useNav()（W.02.01 §7）',
+}));
+const BASE_PATTERNS = [
+  {
+    group: ['react-router/*', 'react-router-dom/*'],
+    importNames: ['useNavigate'],
+    message: '应用代码除 routes/nav.ts 外禁止从子路径导入 useNavigate，请使用 useNav()（W.02.01 §7）',
+  },
+  {
+    group: ['@tests/kit', '@tests/kit/*', '**/tests/kit', '**/tests/kit/**'],
+    message: '产品代码不能导入 web/tests/kit（W.12 §4.2）',
+  },
+  {
+    group: ['@/lib/protocol/*', '!@/lib/protocol', '**/lib/protocol/*', '!**/lib/protocol'],
+    message: 'lib/protocol/ 以外只允许从 @/lib/protocol 导入协议类型和常量（W.04.03 §4、W.04.04-R1）',
+  },
+  {
+    group: ['@/components/ui/*', '!@/components/ui', '**/components/ui/*', '!**/components/ui'],
+    message: 'components/ui 以外只允许从 @/components/ui 导入（W.01-R7、W.08-R2）',
+  },
+];
+
 export function createConfig({ enableTypeChecked = true } = {}) {
   return tseslint.config(
     {
@@ -71,7 +97,8 @@ export function createConfig({ enableTypeChecked = true } = {}) {
         'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
         '@typescript-eslint/no-explicit-any': 'error',
         '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'type-imports' }],
-        // hx/no-bare-store 由 W.03.05 启用（W.12 §6.4、P.09 K179）
+        // G.06.02-R3、W.12 §6.4、P.09 K179：use*Store() 必须带选择器（W.03.05 启用）
+        'hx/no-bare-store': 'error',
       },
     },
     // W.12 §4.2 / §6.4、W.04.03 §4、W.04.04-R1、W.08-R2、W.02.01 §7：产品代码导入边界与 useNavigate 限制
@@ -113,6 +140,39 @@ export function createConfig({ enableTypeChecked = true } = {}) {
               {
                 group: ['@/components/ui/*', '!@/components/ui', '**/components/ui/*', '!**/components/ui'],
                 message: 'components/ui 以外只允许从 @/components/ui 导入（W.01-R7、W.08-R2）',
+              },
+            ],
+          },
+        ],
+      },
+    },
+    // W.03.01 §4.4：state/、ops/ 以外禁止导入 graphStore 的写入口（pages/history/ 只读用法与测试除外）
+    {
+      files: ['src/**/*.ts', 'src/**/*.tsx'],
+      ignores: [
+        'src/state/**',
+        'src/ops/**',
+        'src/pages/history/**',
+        'src/routes/nav.ts',
+        'src/canvas/core/**',
+        'src/components/ui/**',
+        'src/lib/protocol/**',
+        'src/**/*.test.ts',
+        'src/**/*.test.tsx',
+        'src/**/*.test-d.ts',
+      ],
+      rules: {
+        'no-restricted-imports': [
+          'error',
+          {
+            paths: NAV_PATHS,
+            patterns: [
+              ...BASE_PATTERNS,
+              {
+                group: ['@/state/graphStore', '**/state/graphStore'],
+                importNames: ['GraphWriter', 'GraphIngest', 'createGraphStore'],
+                message:
+                  'state/ 与 ops/ 以外禁止导入 GraphWriter / GraphIngest / createGraphStore（W.03.01）',
               },
             ],
           },
@@ -196,6 +256,72 @@ export function createConfig({ enableTypeChecked = true } = {}) {
         ],
       },
     },
+    // W.03.05 §7、K298：panels/notice/ 与 state/ 以外禁止出现 releaseEstop 标识符（引用、属性访问、解构、声明、调用）
+    // flat config 同名规则后者整条覆盖前者，故此块同时保留上一块的全部选择器
+    {
+      files: ['src/**/*.ts', 'src/**/*.tsx'],
+      ignores: [
+        'src/panels/notice/**',
+        'src/state/**',
+        'src/lib/protocol/**',
+        'src/lib/i18n/zh.ts',
+        'src/lib/i18n/terms.ts',
+        'src/shell/keys/**',
+        'src/**/*.test.ts',
+        'src/**/*.test.tsx',
+        'src/**/*.test-d.ts',
+      ],
+      rules: {
+        'no-restricted-syntax': [
+          'error',
+          {
+            selector: 'MemberExpression[computed=false][property.name=/^[a-z][a-z0-9]*_[a-z0-9_]+$/]',
+            message:
+              'lib/protocol/ 以外禁止使用 snake_case 属性名；开放对象请使用字符串键访问（W.04.03 §6.4、§10 验收 5）',
+          },
+          {
+            selector:
+              "CallExpression[callee.property.name='addEventListener'][arguments.0.value=/^(keydown|keyup)$/]",
+            message:
+              '禁止在 shell/keys/ 以外直接调用 addEventListener 监听 keydown/keyup，控件内请用 React onKeyDown，全局键经快捷键注册中心注册（W.02.04 §7）',
+          },
+          {
+            selector: 'AssignmentExpression[left.property.name=/^onkey(down|up)$/]',
+            message:
+              '禁止在 shell/keys/ 以外直接赋值 onkeydown/onkeyup，全局键请经快捷键注册中心注册（W.02.04 §7）',
+          },
+          {
+            selector: "MemberExpression[property.name='useNavigate']",
+            message: '应用代码除 routes/nav.ts 外禁止访问 useNavigate，请使用 useNav()（W.02.01 §7）',
+          },
+          {
+            selector: "Identifier[name='releaseEstop']",
+            message: 'releaseEstop 只允许在 panels/notice/ 与 state/ 内出现（W.03.05 §7、INV-10）',
+          },
+          {
+            selector: "Literal[value='releaseEstop']",
+            message: 'releaseEstop 只允许在 panels/notice/ 与 state/ 内出现（W.03.05 §7、INV-10）',
+          },
+        ],
+      },
+    },
+    // W.03.05 §7：i18n 例外文件不受上一块约束，单独补 releaseEstop 限制
+    {
+      files: ['src/lib/i18n/zh.ts', 'src/lib/i18n/terms.ts'],
+      rules: {
+        'no-restricted-syntax': [
+          'error',
+          {
+            selector: "Identifier[name='releaseEstop']",
+            message: 'releaseEstop 只允许在 panels/notice/ 与 state/ 内出现（W.03.05 §7、INV-10）',
+          },
+          {
+            selector: "Literal[value='releaseEstop']",
+            message: 'releaseEstop 只允许在 panels/notice/ 与 state/ 内出现（W.03.05 §7、INV-10）',
+          },
+        ],
+      },
+    },
     // W.02.04 §7：shell/keys/ 内部允许 addEventListener('keydown'|'keyup')，但仍受 snake_case 命名约束
     {
       files: ['src/shell/keys/**/*.ts', 'src/shell/keys/**/*.tsx'],
@@ -220,6 +346,14 @@ export function createConfig({ enableTypeChecked = true } = {}) {
             message:
               'lib/protocol/ 以外禁止使用 snake_case 属性名；开放对象请使用字符串键访问（W.04.03 §6.4、§10 验收 5）',
           },
+          {
+            selector: "Identifier[name='releaseEstop']",
+            message: 'releaseEstop 只允许在 panels/notice/ 与 state/ 内出现（W.03.05 §7、INV-10）',
+          },
+          {
+            selector: "Literal[value='releaseEstop']",
+            message: 'releaseEstop 只允许在 panels/notice/ 与 state/ 内出现（W.03.05 §7、INV-10）',
+          },
         ],
       },
     },
@@ -235,6 +369,12 @@ export function createConfig({ enableTypeChecked = true } = {}) {
               {
                 group: ['@tests/kit', '@tests/kit/*', '**/tests/kit', '**/tests/kit/**'],
                 message: '产品代码不能导入 web/tests/kit（W.12 §4.2）',
+              },
+              {
+                group: ['@/state/graphStore', '**/state/graphStore'],
+                importNames: ['GraphWriter', 'GraphIngest', 'createGraphStore'],
+                message:
+                  'state/ 与 ops/ 以外禁止导入 GraphWriter / GraphIngest / createGraphStore（W.03.01）',
               },
             ],
           },
@@ -255,6 +395,14 @@ export function createConfig({ enableTypeChecked = true } = {}) {
           {
             selector: "MemberExpression[property.name='useNavigate']",
             message: '应用代码除 routes/nav.ts 外禁止访问 useNavigate，请使用 useNav()（W.02.01 §7）',
+          },
+          {
+            selector: "Identifier[name='releaseEstop']",
+            message: 'releaseEstop 只允许在 panels/notice/ 与 state/ 内出现（W.03.05 §7、INV-10）',
+          },
+          {
+            selector: "Literal[value='releaseEstop']",
+            message: 'releaseEstop 只允许在 panels/notice/ 与 state/ 内出现（W.03.05 §7、INV-10）',
           },
         ],
       },
@@ -296,6 +444,12 @@ export function createConfig({ enableTypeChecked = true } = {}) {
               {
                 group: ['@tests/kit', '@tests/kit/*', '**/tests/kit', '**/tests/kit/**'],
                 message: '产品代码不能导入 web/tests/kit（W.12 §4.2）',
+              },
+              {
+                group: ['@/state/graphStore', '**/state/graphStore'],
+                importNames: ['GraphWriter', 'GraphIngest', 'createGraphStore'],
+                message:
+                  'state/ 与 ops/ 以外禁止导入 GraphWriter / GraphIngest / createGraphStore（W.03.01）',
               },
             ],
           },

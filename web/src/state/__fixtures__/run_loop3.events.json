@@ -1,0 +1,265 @@
+[
+  {
+    "seq": 1,
+    "ts": "2026-11-23T12:00:00.000Z",
+    "kind": "run.status",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "data": { "from": "pending", "to": "running", "cause": "user" }
+  },
+  {
+    "seq": 2,
+    "ts": "2026-11-23T12:00:00.100Z",
+    "kind": "node.state",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": { "node_id": "01JDN0000000000000000000A2", "path": "根图/闭环迭代" },
+    "data": { "from": "idle", "to": "queued", "attempt": 1, "cause": "ready" }
+  },
+  {
+    "seq": 3,
+    "ts": "2026-11-23T12:00:00.200Z",
+    "kind": "node.state",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": { "node_id": "01JDN0000000000000000000A2", "path": "根图/闭环迭代" },
+    "data": {
+      "from": "queued",
+      "to": "running",
+      "attempt": 1,
+      "cause": "ready",
+      "inputs_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f"
+    }
+  },
+  {
+    "seq": 4,
+    "ts": "2026-11-23T12:00:01.000Z",
+    "kind": "node.state",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": {
+      "node_id": "01JDN0000000000000000000C1",
+      "path": "根图/闭环迭代#r1/执行者",
+      "scopes": [{ "node_id": "01JDN0000000000000000000A2", "iter": { "round": 1 } }],
+      "iter": { "attempt": 1 }
+    },
+    "data": { "from": "idle", "to": "queued", "attempt": 1, "cause": "ready" }
+  },
+  {
+    "seq": 5,
+    "ts": "2026-11-23T12:00:01.100Z",
+    "kind": "node.state",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": {
+      "node_id": "01JDN0000000000000000000C1",
+      "path": "根图/闭环迭代#r1/执行者",
+      "scopes": [{ "node_id": "01JDN0000000000000000000A2", "iter": { "round": 1 } }],
+      "iter": { "attempt": 1 }
+    },
+    "data": {
+      "from": "queued",
+      "to": "running",
+      "attempt": 1,
+      "cause": "ready",
+      "inputs_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f"
+    }
+  },
+  {
+    "seq": 6,
+    "ts": "2026-11-23T12:00:02.000Z",
+    "kind": "node.progress",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": {
+      "node_id": "01JDN0000000000000000000C1",
+      "path": "根图/闭环迭代#r1/执行者",
+      "scopes": [{ "node_id": "01JDN0000000000000000000A2", "iter": { "round": 1 } }],
+      "iter": { "attempt": 1 }
+    },
+    "data": { "pct": 0.5, "note": "写代码" }
+  },
+  {
+    "seq": 7,
+    "ts": "2026-11-23T12:00:03.000Z",
+    "kind": "node.state",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": {
+      "node_id": "01JDN0000000000000000000C1",
+      "path": "根图/闭环迭代#r1/执行者",
+      "scopes": [{ "node_id": "01JDN0000000000000000000A2", "iter": { "round": 1 } }],
+      "iter": { "attempt": 1 }
+    },
+    "data": {
+      "from": "running",
+      "to": "done",
+      "attempt": 1,
+      "cause": "ok",
+      "outputs_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "cost": { "tokens": 10, "cost_micros": 5 }
+    }
+  },
+  {
+    "seq": 8,
+    "ts": "2026-11-23T12:00:03.100Z",
+    "kind": "loop.round",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": { "node_id": "01JDN0000000000000000000A2", "path": "根图/闭环迭代" },
+    "data": {
+      "round": 1,
+      "max": 5,
+      "carry_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+    }
+  },
+  {
+    "seq": 9,
+    "ts": "2026-11-23T12:00:04.000Z",
+    "kind": "node.state",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": {
+      "node_id": "01JDN0000000000000000000C1",
+      "path": "根图/闭环迭代#r2/执行者",
+      "scopes": [{ "node_id": "01JDN0000000000000000000A2", "iter": { "round": 2 } }],
+      "iter": { "attempt": 1 }
+    },
+    "data": { "from": "idle", "to": "queued", "attempt": 1, "cause": "ready" }
+  },
+  {
+    "seq": 10,
+    "ts": "2026-11-23T12:00:04.100Z",
+    "kind": "node.throttled",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": {
+      "node_id": "01JDN0000000000000000000C1",
+      "path": "根图/闭环迭代#r2/执行者",
+      "scopes": [{ "node_id": "01JDN0000000000000000000A2", "iter": { "round": 2 } }],
+      "iter": { "attempt": 1 }
+    },
+    "data": { "pool": "llm", "waiting": 2 }
+  },
+  {
+    "seq": 11,
+    "ts": "2026-11-23T12:00:04.200Z",
+    "kind": "node.state",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": {
+      "node_id": "01JDN0000000000000000000C1",
+      "path": "根图/闭环迭代#r2/执行者",
+      "scopes": [{ "node_id": "01JDN0000000000000000000A2", "iter": { "round": 2 } }],
+      "iter": { "attempt": 1 }
+    },
+    "data": {
+      "from": "queued",
+      "to": "running",
+      "attempt": 1,
+      "cause": "ready",
+      "inputs_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f"
+    }
+  },
+  {
+    "seq": 12,
+    "ts": "2026-11-23T12:00:05.000Z",
+    "kind": "node.state",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": {
+      "node_id": "01JDN0000000000000000000C1",
+      "path": "根图/闭环迭代#r2/执行者",
+      "scopes": [{ "node_id": "01JDN0000000000000000000A2", "iter": { "round": 2 } }],
+      "iter": { "attempt": 1 }
+    },
+    "data": {
+      "from": "running",
+      "to": "done",
+      "attempt": 1,
+      "cause": "ok",
+      "outputs_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+      "cost": { "tokens": 10, "cost_micros": 5 }
+    }
+  },
+  {
+    "seq": 13,
+    "ts": "2026-11-23T12:00:05.100Z",
+    "kind": "loop.round",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": { "node_id": "01JDN0000000000000000000A2", "path": "根图/闭环迭代" },
+    "data": {
+      "round": 2,
+      "max": 5,
+      "carry_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+    }
+  },
+  {
+    "seq": 14,
+    "ts": "2026-11-23T12:00:06.000Z",
+    "kind": "node.state",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": {
+      "node_id": "01JDN0000000000000000000C1",
+      "path": "根图/闭环迭代#r3/执行者",
+      "scopes": [{ "node_id": "01JDN0000000000000000000A2", "iter": { "round": 3 } }],
+      "iter": { "attempt": 1 }
+    },
+    "data": { "from": "idle", "to": "queued", "attempt": 1, "cause": "ready" }
+  },
+  {
+    "seq": 15,
+    "ts": "2026-11-23T12:00:06.100Z",
+    "kind": "node.state",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": {
+      "node_id": "01JDN0000000000000000000C1",
+      "path": "根图/闭环迭代#r3/执行者",
+      "scopes": [{ "node_id": "01JDN0000000000000000000A2", "iter": { "round": 3 } }],
+      "iter": { "attempt": 1 }
+    },
+    "data": {
+      "from": "queued",
+      "to": "running",
+      "attempt": 1,
+      "cause": "ready",
+      "inputs_ref": "ws://sha256:0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f"
+    }
+  },
+  {
+    "seq": 16,
+    "ts": "2026-11-23T12:00:07.000Z",
+    "kind": "node.state",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": {
+      "node_id": "01JDN0000000000000000000C1",
+      "path": "根图/闭环迭代#r3/执行者",
+      "scopes": [{ "node_id": "01JDN0000000000000000000A2", "iter": { "round": 3 } }],
+      "iter": { "attempt": 1 }
+    },
+    "data": {
+      "from": "running",
+      "to": "failed",
+      "attempt": 1,
+      "cause": "error",
+      "error": { "class": "execution", "code": "exec_failed", "message": "测试未通过", "retryable": true }
+    }
+  },
+  {
+    "seq": 17,
+    "ts": "2026-11-23T12:00:07.100Z",
+    "kind": "loop.round",
+    "actor": { "kind": "runtime", "id": "sched" },
+    "run_id": "01JDRVN0000000000000000001",
+    "loc": { "node_id": "01JDN0000000000000000000A2", "path": "根图/闭环迭代" },
+    "data": {
+      "round": 3,
+      "max": 5,
+      "carry_ref": "ws://sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+    }
+  }
+]
