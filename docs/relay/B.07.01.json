@@ -3,7 +3,7 @@
   "branch": "slice/m0-platform",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T18:41:53Z",
-  "docs_commit": "1cdb869fd3403668da26704abcb26963f80311e8",
+  "docs_commit": "eaf558d15d47353f0d8dda194a13d5ed60a4b2fc",
   "docs": {
     "B_后端服务/B.01_后端总则.md": "sha256:e4173daabfc30b14b150347e43a6d12ee731063ad50afa69f128f79bb566f2b2",
     "B_后端服务/B.03_HTTP_API_总则/B.03.05_本机鉴权.md": "sha256:db826c34e7f05e2e98e4b91e5b742d68b60e150e86972988858bff0c91db2969",
@@ -12,7 +12,7 @@
     "B_后端服务/B.07_platform_平台层/B.07_platform_平台层.md": "sha256:0217cd2be17420d394b7a59340befb435d63f6cf9355ec44058b5843846151e9",
     "B_后端服务/B.08_anydoorctl_命令行.md": "sha256:c27f6d4cf6eb1b2acd3522c65f18b7a3c4b1c59c9031cbc3467665b4f1809556",
     "B_后端服务/B_后端服务.md": "sha256:1efbac8e9348e04866adad7dbafc278d513b74701c912253277bd4debf8d2126",
-    "E_内核_engine/E.07_store_持久化/E.07.01_Store_接口.md": "sha256:f01f1e433160d45ea91dcc386d032cb5264db37e481f43b64dc6cde572ed10f9",
+    "E_内核_engine/E.07_store_持久化/E.07.01_Store_接口.md": "sha256:17d4e8f644c8a375d8fdb09e8a47b3ca3cb609211953b4abe71ec8089984a969",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
     "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
     "G_工程规范/G.02_AI_实施者守则/G.02_AI_实施者守则.md": "sha256:11729c2775474c6e9e11ab7e788688d6a3a377dae165b3c9b7570ff6a2e90eec",

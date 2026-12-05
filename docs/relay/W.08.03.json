@@ -3,7 +3,7 @@
   "branch": "slice/m1-web-ui-fix",
   "claimed_by": "Gemini",
   "claimed_at": "2026-11-26T19:13:27Z",
-  "docs_commit": "379d34dc8a273ce4ceb9009f5ee4207478150434",
+  "docs_commit": "eaf558d15d47353f0d8dda194a13d5ed60a4b2fc",
   "docs": {
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
     "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
@@ -25,7 +25,7 @@
     "U_UI_UX_规范/U.24_待修问题清单.md": "sha256:2f0a0210635bb0bae8450d71a6ef9940ba8835094e0a4769a958a7fd8989c450",
     "W_前端实现_web/W.01_前端总则.md": "sha256:f88936181531e191dfeef4e0e016fc5357a95616abd80c50df11eaf650379725",
     "W_前端实现_web/W.02_应用外壳与路由/W.02.04_快捷键注册中心.md": "sha256:904708bf8bd9a27fdbc167ced3ceaceee9ca331003e137a7c0af68399eb63163",
-    "W_前端实现_web/W.06_画布引擎/W.06.01_引擎生命周期.md": "sha256:c91c4c35163561d24028231b18f3a64819224a4edfa78c3726cb6841cf6b542f",
+    "W_前端实现_web/W.06_画布引擎/W.06.01_引擎生命周期.md": "sha256:df9c70fcd879f2ae8c3eae12266a47fb4e7d3a226bf401dd85691a8978c80c33",
     "W_前端实现_web/W.07_面板组件/W.07.03_右侧栏_属性.md": "sha256:705c0d75fbe018fe8f9f4063e5f36896a159f4d43ce713bd071687de34139aa5",
     "W_前端实现_web/W.07_面板组件/W.07.07_底部对话框.md": "sha256:327d9e443011db3bbfa775d886453334cf38249b9a5ad9125e4b3ea18bc5e3e8",
     "W_前端实现_web/W.07_面板组件/W.07.11_右键菜单与命令面板.md": "sha256:f096b1518fe21a4b0dc8de9dd108670a9661fe55bc69f49cc1b4e7333a395efe",
