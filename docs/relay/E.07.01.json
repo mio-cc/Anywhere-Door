@@ -3,7 +3,7 @@
   "branch": "slice/m0-store",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T16:43:47Z",
-  "docs_commit": "eaf558d15d47353f0d8dda194a13d5ed60a4b2fc",
+  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
   "docs": {
     "B_后端服务/B.04_API_资源/B.04.03_runs_运行.md": "sha256:abc98b74e1a2fb8c11d14a3bb2f28d224fb8781a55750d013a18f7dfe52c1c90",
     "B_后端服务/B.04_API_资源/B.04_API_资源.md": "sha256:7d95ea062f3c53997c248c75ee6148a6e6425cfacc569fded93b341c47474d28",
@@ -18,7 +18,7 @@
     "E_内核_engine/E.07_store_持久化/E.07.01_Store_接口.md": "sha256:17d4e8f644c8a375d8fdb09e8a47b3ca3cb609211953b4abe71ec8089984a969",
     "E_内核_engine/E.07_store_持久化/E.07.02_SQLite_表结构.md": "sha256:6ddf0f2d2d7f2c6944f1780a402d66a3231d3e6764b8239fe612c5d9c6df266d",
     "E_内核_engine/E.07_store_持久化/E.07.05_memstore.md": "sha256:a3eb213b788e7494a34c0319ebf043d04deb269e5eb1410ed638c9096d83567e",
-    "E_内核_engine/E.07_store_持久化/E.07.06_会话仓库.md": "sha256:6f6df368435af2cfe6fc90c43a748aa96a9d723d6815ee16140f55fdb7e51b9b",
+    "E_内核_engine/E.07_store_持久化/E.07.06_会话仓库.md": "sha256:66665063388507d7f0e4d1601fdbfdca1d545324b5f465f9e0a0235442251974",
     "E_内核_engine/E.07_store_持久化/E.07_store_持久化.md": "sha256:43a02676594dd5d438921888e8d80511557ebbdcdd08d6761eb325ef4af9ee58",
     "E_内核_engine/E_内核_engine.md": "sha256:c3274d4356e442de66173f3af36dd1a1c8e73fab35eac50c1e094fe5aaf3689a",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",

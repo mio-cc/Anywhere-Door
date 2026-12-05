@@ -3,7 +3,7 @@
   "branch": "slice/m0-contract",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T05:56:02Z",
-  "docs_commit": "eaf558d15d47353f0d8dda194a13d5ed60a4b2fc",
+  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
   "docs": {
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.02_图文档/C.02.05_视图元数据.md": "sha256:1384f08589798dcd550859b8b68d2ae965055d10c26a02b78566fb82434aeadb",
@@ -21,7 +21,7 @@
     "G_工程规范/G.10_依赖管理.md": "sha256:14ef35558c4865cdf7e65e0946c315d47be66550e0314d27f21f81bb66394915",
     "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20",
     "U_UI_UX_规范/U.03_色彩与主题/U.03_色彩与主题.md": "sha256:5d53b5af74d96d157d4af3977b2af19bd0beec6b21c24bf3be1c050be2127c27",
-    "W_前端实现_web/W.03_状态层/W.03.01_graph_store.md": "sha256:db010c1dcf071b7ead814b07f72e2dafb128f51ce80595e362600637e0c10ed2",
+    "W_前端实现_web/W.03_状态层/W.03.01_graph_store.md": "sha256:9f589741f307031356d510b734597e77ec4278bd5787e9813b19e484b8c3cd47",
     "W_前端实现_web/W.03_状态层/W.03.02_view_store.md": "sha256:383be37b94e1ace8964788e3e93bea7f559e726f259c59cf31c9772220afd1a9"
   },
   "stubs": [],

@@ -3,7 +3,7 @@
   "branch": "slice/m1-web-shell",
   "claimed_by": "Gemini",
   "claimed_at": "2026-11-26T19:41:23Z",
-  "docs_commit": "379d34dc8a273ce4ceb9009f5ee4207478150434",
+  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
   "docs": {
     "C_契约层/C.10_会话与消息.md": "sha256:a93da1a74ebf39f951a6817d4f6e88685d8d49c257a142e56d5c9d6057784ae4",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
@@ -29,7 +29,7 @@
     "W_前端实现_web/W.02_应用外壳与路由/W.02.03_主题切换.md": "sha256:41ec3e0f85e531b3d9fb2c5a8ad57dbb21c9819c656529946824439886fa5625",
     "W_前端实现_web/W.02_应用外壳与路由/W.02.04_快捷键注册中心.md": "sha256:904708bf8bd9a27fdbc167ced3ceaceee9ca331003e137a7c0af68399eb63163",
     "W_前端实现_web/W.03_状态层/W.03.03_ui_store.md": "sha256:f447f1baaf1eab4703650c01310ef886ef3cabcdaca480ecfc5f733ff66838dd",
-    "W_前端实现_web/W.03_状态层/W.03.05_session_store.md": "sha256:9749fdc25608f2fa70bc72bf528e0ecf03257c6cc8098f5c6dcfd372ad1bca75",
+    "W_前端实现_web/W.03_状态层/W.03.05_session_store.md": "sha256:e7c8e36bd854de8037f4e3fd9097cea3b1dd3bb17c1ba2e36e58c215bc18bbf5",
     "W_前端实现_web/W.03_状态层/W.03_状态层.md": "sha256:97f479ffd1f10b41a88329ee4bf70c0bed4b380bde345d58ddb9ad8811bbeeb7",
     "W_前端实现_web/W.04_协议层/W.04.05_离线与重连.md": "sha256:80d374e319c961caacf8c2c0dc448a144fc0ce8164a989716f1d5c700b0b4b74",
     "W_前端实现_web/W.06_画布引擎/W.06.07_选择与拖动.md": "sha256:725871553d0a116ae0829e449031abf7ee311925d32b7441c7b3496ae2552d9f",

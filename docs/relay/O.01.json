@@ -3,7 +3,7 @@
   "branch": "feat/O.01-build",
   "claimed_by": "Quick（AWS Quick，按 G.02.06 §5 例外人工领取）",
   "claimed_at": "2026-11-23T03:20:00Z",
-  "docs_commit": "5d4b4f15258dbc69f85292cda182a52adf12f602",
+  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
   "docs": {
     "B_后端服务/B.02_anydoor_启动与组装.md": "sha256:45048bf6ea456c7935b0db781895410f86e57e58e07f827cb68f99ab1024de54",
     "B_后端服务/B.08_anydoorctl_命令行.md": "sha256:c27f6d4cf6eb1b2acd3522c65f18b7a3c4b1c59c9031cbc3467665b4f1809556",
@@ -33,7 +33,7 @@
     "W_前端实现_web/W.01_前端总则.md": "sha256:f88936181531e191dfeef4e0e016fc5357a95616abd80c50df11eaf650379725",
     "W_前端实现_web/W.02_应用外壳与路由/W.02_应用外壳与路由.md": "sha256:e467b1e3d7c93b0dfccdc63cf285bcfd42a493b7319569ab10885c8a053449c0",
     "W_前端实现_web/W.11_前端性能实现.md": "sha256:843890626e95c4d1545e121e495e15f3e13081bb9fd89960b218cdc8120ac171",
-    "W_前端实现_web/W.12_前端测试.md": "sha256:95053997d87c9f731e04dfbe2003996bb9b17f14f081171c8595bf7c3144d0d0"
+    "W_前端实现_web/W.12_前端测试.md": "sha256:0916c3a0004c7eaf4bf34f724055e2bdf45a5ab569275cfe2080ef916d61724d"
   },
   "stubs": [
     "cmd/anydoor/main.go",

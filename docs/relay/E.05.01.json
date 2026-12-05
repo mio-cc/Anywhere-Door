@@ -3,10 +3,10 @@
   "branch": "slice/m1-op",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-25T15:45:43Z",
-  "docs_commit": "eaf558d15d47353f0d8dda194a13d5ed60a4b2fc",
+  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
   "docs": {
     "B_后端服务/B.03_HTTP_API_总则/B.03_HTTP_API_总则.md": "sha256:799e060041f68c8b401837bae29a3a85000003e1e92d32c860d92feb53fd9c29",
-    "B_后端服务/B.04_API_资源/B.04.02_ops_操作提交.md": "sha256:353135a743ad9af5f16d7878d5f227e5c074041c5c53058acb4f0c02bea3e21f",
+    "B_后端服务/B.04_API_资源/B.04.02_ops_操作提交.md": "sha256:eccf036a00d12ea967d92f42f8a2854113bd065fa8cbd91e66561384b51e65a7",
     "B_后端服务/B.05_SSE_事件流/B.05_SSE_事件流.md": "sha256:a1e1a628021e285115edb089f21018c553e0994085c1a4fa99f324b60639b70a",
     "C_契约层/C.03_节点定义_NodeDef/C.03.03_锁定字段.md": "sha256:0cfa0e95d44415e9e3bb133c3938a36fa3a87f8fefb5c9cb4968e6185dc8d2f7",
     "C_契约层/C.05_Op_操作/C.05.01_Op_信封.md": "sha256:e4cd95b4c9e4b6196fee1623f496dfcd9ecacf3e01f8ef741f2a64b4bb54b71e",

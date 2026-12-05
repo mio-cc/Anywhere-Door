@@ -3,7 +3,7 @@
   "branch": "slice/m1-web-shell",
   "claimed_by": "Gemini",
   "claimed_at": "2026-11-26T19:46:22Z",
-  "docs_commit": "5d4b4f15258dbc69f85292cda182a52adf12f602",
+  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
   "docs": {
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
     "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
@@ -29,7 +29,7 @@
     "W_前端实现_web/W.06_画布引擎/W.06.13_嵌套子图.md": "sha256:3a012a6e28da11e6cdfe6797acb294b0767cb8dd92a57e63813aa8cea08f864e",
     "W_前端实现_web/W.07_面板组件/W.07.01_顶部条.md": "sha256:3990f11fef8a59e9c8779c039658166771f715b15b700e0b8f4e384202d41de0",
     "W_前端实现_web/W.09_页面/W.09.02_中心窗口_设置与资源库.md": "sha256:e9ee8c8c681bf4f42ca69dcc754416e62cc27c8fedff57b1ee1c2c7ae3136f4d",
-    "W_前端实现_web/W.12_前端测试.md": "sha256:95053997d87c9f731e04dfbe2003996bb9b17f14f081171c8595bf7c3144d0d0",
+    "W_前端实现_web/W.12_前端测试.md": "sha256:0916c3a0004c7eaf4bf34f724055e2bdf45a5ab569275cfe2080ef916d61724d",
     "W_前端实现_web/W_前端实现_web.md": "sha256:e9b65d2d0101b8727e1aa0adf07d8749c80e17d017f5d3d7e23a3fb133713d48"
   },
   "stubs": [],

@@ -3,7 +3,7 @@
   "branch": "slice/m1-web-shell",
   "claimed_by": "Gemini",
   "claimed_at": "2026-11-26T20:11:29Z",
-  "docs_commit": "c72e7a4bf385fe5eaff682a0835e37f21c15cc55",
+  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
   "docs": {
     "G_工程规范/G.02_AI_实施者守则/G.02.03_偏移检测与上报.md": "sha256:ac308832bc5e8d5795bc5edcce0e80ec0efbe9bebf0c9ec661828bc149d20c36",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
@@ -53,7 +53,7 @@
     "W_前端实现_web/W.09_页面/W.09.05_运行历史与回放.md": "sha256:84a964db60855f1bdf31e44b285d2606d0f2a288291c8f9abae2432eb2795711",
     "W_前端实现_web/W.09_页面/W.09_页面.md": "sha256:47ca379a0c8eaf6afb8a7b6b7001dd0af85a45eaeb4fd0bf8ca6c7d384b778e8",
     "W_前端实现_web/W.11_前端性能实现.md": "sha256:843890626e95c4d1545e121e495e15f3e13081bb9fd89960b218cdc8120ac171",
-    "W_前端实现_web/W.12_前端测试.md": "sha256:95053997d87c9f731e04dfbe2003996bb9b17f14f081171c8595bf7c3144d0d0",
+    "W_前端实现_web/W.12_前端测试.md": "sha256:0916c3a0004c7eaf4bf34f724055e2bdf45a5ab569275cfe2080ef916d61724d",
     "W_前端实现_web/W_前端实现_web.md": "sha256:e9b65d2d0101b8727e1aa0adf07d8749c80e17d017f5d3d7e23a3fb133713d48"
   },
   "stubs": [],
