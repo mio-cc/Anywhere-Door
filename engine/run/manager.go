@@ -1,0 +1,224 @@
+package run
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"log/slog"
+	"sync"
+	"time"
+
+	"github.com/mio-cc/anywhere-door/engine/authz"
+	"github.com/mio-cc/anywhere-door/engine/blob"
+	"github.com/mio-cc/anywhere-door/engine/exec"
+	"github.com/mio-cc/anywhere-door/engine/graph"
+	"github.com/mio-cc/anywhere-door/engine/obs"
+	"github.com/mio-cc/anywhere-door/engine/sched"
+	"github.com/mio-cc/anywhere-door/engine/schema"
+	"github.com/mio-cc/anywhere-door/engine/store"
+	"github.com/mio-cc/anywhere-door/gen"
+)
+
+var (
+	ErrRunNotFound  = errors.New("run: 没有这个活动运行")
+	ErrCancelReason = errors.New("run: 取消原因只能是 user|estop|budget|timeout")
+	errNoActor      = errors.New("run: 缺少操作者")
+)
+
+const (
+	pauseLimit = 24 * time.Hour // 暂停超过 24 小时自动取消（§5 第 5 条）
+	retryEvery = 100 * time.Millisecond
+)
+
+// ManagerConfig 由总组装（⑦）填写。
+type ManagerConfig struct {
+	Store     store.Store
+	Blobs     blob.Store
+	Registry  *schema.Registry
+	Executors *exec.Registry
+	Authz     authz.Checker
+	Graphs    GraphReader
+	Clock     sched.Clock // nil = sched.RealClock
+	NewID     func() gen.Ulid
+	Owner     string
+	Lease     time.Duration
+	Hub       *obs.Hub
+	Pools     *sched.Pools // nil：不限；每次运行取一份快照
+	Seed      func() int64
+	Logger    *slog.Logger
+	Context   context.Context // 管理器生命周期；nil = Background
+}
+
+// Manager 是活动运行表（§4）。
+type Manager struct {
+	cfg  ManagerConfig
+	st   *starter
+	mu   sync.Mutex
+	runs map[string]*Run
+}
+
+func NewManager(c ManagerConfig) (*Manager, error) {
+	if c.Clock == nil {
+		c.Clock = sched.RealClock
+	}
+	if c.Context == nil {
+		c.Context = context.Background()
+	}
+	st := &starter{store: c.Store, blobs: c.Blobs, registry: c.Registry, executors: c.Executors, authz: c.Authz, graphs: c.Graphs,
+		now: c.Clock.Now, newID: c.NewID, owner: c.Owner, lease: c.Lease, hub: c.Hub, seed: c.Seed}
+	if c.Store == nil || c.Blobs == nil || c.Registry == nil || c.Executors == nil || c.Authz == nil || c.Graphs == nil ||
+		c.NewID == nil || c.Owner == "" || c.Lease <= 0 {
+		return nil, ErrStartDeps
+	}
+	return &Manager{cfg: c, st: st, runs: map[string]*Run{}}, nil
+}
+
+func nodeParams(n *graph.Node) exec.Params {
+	p := exec.Params{}
+	if n.Params == nil {
+		return p
+	}
+	for k, raw := range *n.Params {
+		var v any
+		if json.Unmarshal(raw, &v) == nil {
+			p[k] = v
+		}
+	}
+	return p
+}
+
+// Start 完成启动事务后启动调度 goroutine；投影与视图快照经 onEvent 接入。
+func (m *Manager) Start(ctx context.Context, req StartRequest) (*gen.RunMeta, error) {
+	p, err := m.st.prepare(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	id := string(p.meta.ID)
+	proj := NewProjection(p.meta.ID)
+	if err := proj.Apply(p.created); err != nil {
+		return nil, err
+	}
+	clock := m.cfg.Clock
+	views := newViewWriter(p.meta.ID, m.cfg.Store.Runs(), m.cfg.Blobs, clock.Now())
+	ctl := newControl(m.cfg.Context)
+	root, _ := p.snap.Graph.Scope(graph.RootScope)
+	rd := &runDeps{RunID: id, View: p.snap.View, Meta: map[string]any{}, Blobs: newRunBlobs(m.cfg.Blobs), Logger: m.cfg.Logger}
+	var pools *sched.PoolSet
+	if m.cfg.Pools != nil {
+		pools = m.cfg.Pools.Snapshot()
+	}
+	d := loopDeps{store: m.cfg.Store, hub: m.cfg.Hub, executors: m.cfg.Executors, now: clock.Now, owner: m.cfg.Owner, lease: m.cfg.Lease,
+		pools: pools, clock: clock,
+		retry: func() <-chan time.Time { return clock.After(retryEvery) },
+		newCtx: func(n *loopNode) exec.RunCtx {
+			wired := map[string]bool{}
+			if def, ok := p.snap.View.NodeDef(string(n.n.Type)); ok && root != nil {
+				_, outs := schema.Ports(n.n, def, p.snap.View)
+				for port := range outs {
+					wired[port] = len(root.Out(string(n.n.ID), port)) > 0
+				}
+			}
+			return newRunCtx(ctl, n.key(), rd, nodeSite{Loc: n.loc, Node: n.n, Params: nodeParams(n.n), Wired: wired}, n.e)
+		},
+		onEvent: func(ev gen.RunEvent) error {
+			if err := proj.Apply(ev); err != nil {
+				return err
+			}
+			_, err := views.maybeSave(context.WithoutCancel(m.cfg.Context), proj, clock.Now())
+			return err
+		}}
+	l, err := newLoop(d, p, ctl)
+	if err != nil {
+		return nil, err
+	}
+	r := &Run{id: id, ctl: ctl, done: make(chan struct{})}
+	m.mu.Lock()
+	m.runs[id] = r
+	m.mu.Unlock()
+	go func() {
+		r.err = l.run(m.cfg.Context)
+		ctl.close()
+		close(r.done)
+	}()
+	meta := p.meta
+	return &meta, nil
+}
+
+func (m *Manager) Get(id string) (*Run, bool) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	r, ok := m.runs[id]
+	return r, ok
+}
+
+func (m *Manager) active(ctx context.Context, id string, by gen.Actor) (*Run, error) {
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+	if by.ID == "" || by.Kind == "" {
+		return nil, errNoActor
+	}
+	r, ok := m.Get(id)
+	if !ok {
+		return nil, ErrRunNotFound
+	}
+	return r, nil
+}
+
+// Pause 停止派发；超过 24 小时未继续则按 timeout 取消。
+func (m *Manager) Pause(ctx context.Context, id string, by gen.Actor) error {
+	r, err := m.active(ctx, id, by)
+	if err != nil {
+		return err
+	}
+	if err := r.ctl.pause(); err != nil {
+		return err
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.stopPause != nil {
+		return nil
+	}
+	stop := make(chan struct{})
+	r.stopPause = stop
+	t := m.cfg.Clock.NewTimer(pauseLimit)
+	go func() {
+		defer t.Stop()
+		select {
+		case <-t.C():
+			_ = r.ctl.cancelRoot(&cancelRequest{by: schedActor, reason: causeTimeout})
+		case <-stop:
+		case <-r.done:
+		}
+	}()
+	return nil
+}
+
+func (m *Manager) Resume(ctx context.Context, id string, by gen.Actor) error {
+	r, err := m.active(ctx, id, by)
+	if err != nil {
+		return err
+	}
+	if err := r.ctl.resume(); err != nil {
+		return err
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.stopPause != nil {
+		close(r.stopPause)
+		r.stopPause = nil
+	}
+	return nil
+}
+
+// Cancel 硬取消：只交出带原因的根取消，事件由调度循环（单写者）写。
+func (m *Manager) Cancel(ctx context.Context, id string, by gen.Actor, reason string) error {
+	if !cancelReasons[reason] {
+		return ErrCancelReason
+	}
+	r, err := m.active(ctx, id, by)
+	if err != nil {
+		return err
+	}
+	return r.ctl.cancelRoot(&cancelRequest{by: by, reason: reason})
+}

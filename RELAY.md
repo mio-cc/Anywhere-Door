@@ -18,6 +18,105 @@
 
 ---
 
+## 2026-12-05 11:50 · E.16.01、E.16.06 · 设计方代表（ZCode） · 合并登记
+- 依据：设计仓库提交 e0ca89f（docs/relay/E.16.01.json、E.16.06.json）；裁决 K279–K286、K294、K297、K299、K400–K402。
+- 完成：第 ⑥c 片 `m1-exec-run` squash 合并进 `main`：E.16.01 运行生命周期、E.16.06 取消与急停联动（含 K402 用量汇总，评审后头 `4ebaf68`）。两叶领取记录标为 `merged`。
+- 进行中：无
+- 下一步：设计仓库冻结 E.16.01、E.16.06（变更记录写合并提交号）；后端线领取 `E.07.06 会话仓库`（片 `m1-session-store`）。已知未接：生产路径的 `runDeps` 还没有注入模型和工具（`engine/run/manager.go` 的 `Start`），真实运行的用量暂时是 0，由 ⑦ 总组装接上。
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：合并前门禁（`O.02` §4.2）在 `4ebaf68` 上各项退出码都是 0：`relay slice m1-exec-run`（E.16.01 ①–⑥ 通过，⑤ 14/14；E.16.06 ①–⑥ 通过，⑤ 4/4；⑦ 通过）、linux 和 darwin 的 `go vet`、`tools/ci/deps`、govulncheck、`pnpm audit`、gitleaks、全仓覆盖率 85.0%（`engine/run` 84.5%）。本片没有改 `cmd/`、`internal/api/`、`web/`，构建预览和冒烟不适用（验证者：设计方代表，输出在 `.relay/gates/m1-exec-run/`）
+- 评审：docs/relay/m1-exec-run.review.md 21 行：19 符合、0 不符合、2 有疑问（第 6、21 行，已复核处理）（评审者：anydoor-frontend，非实施者）
+- 提交 / 推送：本提交 / 已推送
+
+## 2026-12-05 11:25 · E.16.06 · anydoor-backend · 交付
+- 依据：设计仓库提交 e0ca89f（docs/relay/E.16.06.json、E.16.01.json，db5e0a0）；裁决 K297、K299、K400、K401、K402
+- 完成：K297 汇合提前就绪软取消及 E1606-T2、E1406-T2（90a2976）；K299 cancelled 原因常量与字面量替换（8c1553f、13361b4、7c091e8）；K400 派发前跳过已终态节点、E1406-T2 上游改共享、finishCancelled 兜底原因、stubs 登记、编号更正（7e78318、4e96ebe、35df860、77116b6、2298b34、d8e035b）；K401 k_of_n 软取消与 wait=all 用例、9 个零覆盖函数补测（f75c542、02f3079）；K402 用量汇总：loop.go 在写 llm.call 的同一事务里 AddUsage，终态 run.status 带 cost，新增 E1601-T10（本提交）
+- 进行中：无
+- 下一步：等独立评审与整片检查
+- 桩：无
+- 上报单 / 阻塞：无。注意：M1 生产路径的 runDeps 没有注入 LLM（manager.go:105），llm.call 目前只由测试经 loop.record 写入；真实运行的 RunMeta.usage 要等有生产路径经调度循环写 llm.call 后才会非 0
+- relay check：① 到 ⑦ 全部通过（⑤ 覆盖 4/4）；golangci-lint 0 issues；go test -race ./engine/... 中只有 sqlite TestWriter/E0704-T1 的耗时断言失败（race 下 45.8s，要求 < 10s），不开 race 时通过（1.6s），本分支没改 engine/store/（验证者：anydoor-backend）
+- 评审：docs/relay/m1-exec-run.review.md：19 符合、2 有疑问（第 6、21 行），设计方裁决 K402（评审者：交叉评审）
+- 提交 / 推送：本提交 / 未推送（协调方要求不推送）
+
+## 2026-12-05 03:50 · E.16.06 · anydoor-backend · 续做（阻塞）
+- 依据：设计仓库提交 af4f110（docs/relay/E.16.06.json）；裁决 K297、K299
+- 完成：7 个 cause 常量与 schema 对照测试（8c1553f）；K299 字面量替换（13361b4、7c091e8）；软取消、loop.go 调用、E1606-T2/E1406-T2（90a2976）
+- 进行中：全包测试有一条失败，E.16.01 的 testE1406T2提前就绪（run_test.go:599）断言独占上游 2 为 done，软取消后它是 cancelled
+- 下一步：等 Q20 裁决后修这条测试或调整图，再跑交付前的 5 条检查
+- 桩：无
+- 上报单 / 阻塞：阻塞：沟通.md §6 Q20
+- relay check：未重跑；go test -race ./engine/run/... FAIL（1 条）；lint 0 issues
+- 评审：未开始
+- 提交 / 推送：本提交 / 未推送
+
+## 2026-12-05 03:40 · E.16.06 · anydoor-backend · 续做（部分阻塞）
+- 依据：设计仓库提交 af4f110（docs/relay/E.16.06.json）
+- 完成：lint 修正（dadd9d4、1faf8e0）；E1606-T1、E1606-T4 通过；硬取消由 E.16.01 的 cancelRoot/finishCancelled 实现
+- 进行中：E1606-T2 和 E1406-T2 的软取消那一半停下，还没写代码
+- 下一步：等 Q19 裁决后，写 cancel.go 的软取消函数，按 K297 在 loop.go 加一行调用，补测试
+- 桩：无
+- 上报单 / 阻塞：阻塞：沟通.md §6 Q19（gen 没有 cancelled 原因常量）
+- relay check：上次结果是 ⑤ 3/4，⑦ 的 lint 已修，完整检查未重跑
+- 评审：未开始
+- 提交 / 推送：1faf8e0 / 未推送
+
+## 2026-12-05 03:00 · E.16.06 · anydoor-backend · 领取
+- 依据：设计仓库提交 af4f110（docs/relay/E.16.06.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/E.16.06.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-05 02:58 · E.16.01 · anydoor-backend · 续做（待评审）
+- 依据：设计仓库提交 c9e687c（docs/relay/E.16.01.json）；片 m1-exec-run，分支 slice/m1-exec-run
+- 完成：接受新依据 c9e687c（9a1d607）；E1401-T2、E0901-T3 改用 t.Run 连字符编号，不改测试逻辑和断言（834dd21）
+- 进行中：无（E.16.01 实施卡完成，待独立评审）
+- 下一步：片内领取 E.16.06（含 E1406-T2 软取消部分）
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：E.16.01 ①–⑦ 通过，⑤ 覆盖 13/13；go test -count=1 -race ./engine/run/... 通过（16.330s）；go vet 无输出；tools/ci/deps 通过（验证者：anydoor-backend 自测）
+- 评审：未开始
+- 提交 / 推送：本提交 / 未推送（等评审）
+
+## 2026-12-05 02:39 · E.16.01 · anydoor-backend · 续做（待评审）
+- 依据：设计仓库提交 acb695c（docs/relay/E.16.01.json）；片 m1-exec-run，分支 slice/m1-exec-run
+- 完成：按 K294 补 E1406-T2 调度部分（汇合提前就绪、调度时钟截止唤醒）与 E1408-T2 下游跳过；实现 9f0d16d，测试 60ef8cc
+- 进行中：无（E.16.01 实施卡完成，待独立评审）
+- 下一步：前端线做独立验证和交叉评审 → 通过后领取 E.16.06（含 E1406-T2 软取消部分）
+- 桩：无
+- 上报单 / 阻塞：无。E1406-T2、E1408-T2 还没登记进实施卡测试用例清单，所以 ⑤ 仍按 9 项统计（已知，设计方在本片合并后补登）
+- relay check：E.16.01 ①–⑦ 通过，⑤ 覆盖 9/9；go test -count=1 -race ./engine/run/... 通过（16.594s）；go vet 无输出；tools/ci/deps 通过（验证者：anydoor-backend 自测）
+- 评审：未开始
+- 提交 / 推送：本提交 / 未推送（等评审）
+
+## 2026-12-05 02:19 · E.16.01 · anydoor-backend · 续做
+- 依据：设计仓库提交 acb695c（docs/relay/E.16.01.json）；片 m1-exec-run，分支 slice/m1-exec-run
+- 完成：E1403-T1（可信包发布交接，ctx.assembled 与 done 同事务）、E1403-T4（内部摘要子执行 RunCtx）实现与接收测试；E1403-T2 只验反向（K284）；用例编号接入 t.Run，补 E1601-T5 终态一致
+- 进行中：无（E.16.01 实施卡完成，待评审）
+- 下一步：E.16.01 独立评审 → 领取 E.16.06（只改 cancel.go / cancel_test.go）
+- 桩：无
+- 上报单 / 阻塞：待确认 E1406-T2、E1408-T2 是否归 ⑥c（engine/run 里目前没有对应测试，check ⑤ 不计入）
+- relay check：E.16.01 ①–⑦ 通过，⑤ 覆盖 9/9；go test -race ./engine/run/... 通过；go vet 无输出；tools/ci/deps 通过（验证者：anydoor-backend 自测）
+- 评审：未开始
+- 提交 / 推送：bab5a5b / 未推送（说明：a59b701 单独编译不过，漏提交的 loop.go、runctx.go 已由 bab5a5b 补上）
+
+## 2026-12-05 01:10 · E.16.01 · anydoor-backend · 领取
+- 依据：设计仓库提交 acb695c（docs/relay/E.16.01.json）；片 m1-exec-run，分支 slice/m1-exec-run
+- 完成：snapshot.go（冻结快照、两类预检错误 invalid_graph / run_unsupported、shape=dict 参数预检、引用钉住）；测试用例 E1401-T2、E1601-T3（参数支持、执行器注册、全图校验）
+- 进行中：snapshot.go、start.go、control.go、runctx.go、adapter.go、loop.go、projection.go、views.go、manager.go、run.go 已完成（投影与视图快照经 onEvent 接入；run.cancel_requested 由循环单写者写）。未做：run.status 终态用量汇总、参数默认值补全、rc.LLM / rc.Tool 生产注入（归 ⑦）、E1403-T1/T2/T4 接收测试。已知限制：执行器不响应 ctx 取消时，失败/取消收尾的等待会阻塞（M1 接受）；T1 带连线直线图已补。说明：E.01 §4 的 M1 RunCtx 方法集里没有 Emit / Checkpoint（E-R2 不扩接口），所以安全点只挂在 rc.LLM / rc.Tool 上
+- 下一步：E1403-T1/T2/T4 接收测试 → 完整 relay check E.16.01 → 评审
+- 桩：无
+- 上报单 / 阻塞：无（Q11 已答复，方案 ①）
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：4c38669 / 未推送
+
 ## 2026-12-05 01:10 · C.06.02、C.11、E.02.01、E.03.01、E.03.03、E.09.01、E.11.08、E.14.01、E.14.03、E.14.06、E.14.08、E.15.01、E.15.02 · 设计方代表（ZCode） · 依据复查
 - 依据：设计仓库 e02defb → acb695c（docs/relay/ 下 13 个叶子的 json）；relay stale 指出 C.06.02、C.11、E.16.01、E.16.06 在冻结后改过。
 - 读了什么：acb695c 对这 4 份文档的改动，都是设计方本人写的：C.11、C.06.02 的状态改为"冻结"、变更记录写合并提交号（`635da88`、`51b0db9`）；E.16.01 状态改"已审"，§5 写入 K286 的 queued 时机；E.16.06 状态改"已审"，去掉"本叶保持草稿"的措辞。schema、事件、错误码、接口、不变量都没有改。
