@@ -18,6 +18,28 @@
 
 ---
 
+## 2026-12-05 23:41 · m1-fix-schema-blob · 设计方代表（ZCode） · 整片合并
+- 依据：设计仓库提交 cf95530（docs/relay/E.03.01.json、docs/relay/E.08.json）；裁决 P.09 K410、K412、K416、K417。
+- 完成：修复片 `m1-fix-schema-blob` squash 合并：E.03.01 增加 `TypeSchemaJSON`、导出内置 NodeDef JSON 测试向量；E.08 修复 Windows 并发写的 `.meta.json` 去重并补 `E08-T6`。两叶领取记录在本次合并中标为 `merged`。
+- 进行中：无
+- 下一步：后端线把 E.16.07 接到修复片后的 `main`，完成 T1、T2、T7；前端线在新 `main` 上完成 W.05 的独立验证与合并。
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：`relay slice m1-fix-schema-blob` 通过；整片门禁 01–07、11–13 全部 exit=0（验证者：设计方代表，输出在 `.relay/gates/m1-fix-schema-blob/`）。
+- 评审：`docs/relay/m1-fix-schema-blob.review.md`：7 项符合、0 项不符合、1 项有疑问，已处理；评审者为 anydoor-frontend，非实施者。
+- 提交 / 推送：本次 squash 提交 / 待设计仓库冻结记录后推送
+
+## 2026-12-05 19:17 · E.03.01 · anydoor-backend · 领取
+- 依据：设计仓库提交 60e019a（docs/relay/E.03.01.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/E.03.01.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-05 14:55 · E.02.01–E.02.03、E.03.01–E.03.04、E.05.01–E.05.05、E.07.01–E.07.06、E.08、E.09.01、E.10.x、E.11.x、E.13.x、E.14.x、E.15.x、E.16.01、E.16.06 等 54 个叶子 · 设计方代表（ZCode） · 依据复查
 - 依据：设计仓库 d295d23 → 40fdcdb；relay stale 列出 54 个叶子，改动的依据文档是 `E.01_内核总则.md` 和 `E_内核_engine.md` 两份。
 - 读了什么：`40fdcdb`（K408）：新建实施叶子 `E.01.01 内核组装`；`E.01` §2 的组装入口改成 M1 口径并指向新叶子（去掉 M1 没有的价格表、用量、追踪、编排、恢复，内置资产改由调用方以 `fs.FS` 传入）；`E` 总则的下级清单补上三个实施叶子，并加了变更记录一节。

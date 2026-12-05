@@ -1,15 +1,16 @@
 {
   "leaf": "E.08",
-  "branch": "slice/m1-base",
-  "claimed_by": "Quick（AWS Quick）",
+  "branch": "slice/m1-fix-schema-blob",
+  "claimed_by": "anydoor-backend",
   "claimed_at": "2026-11-26T06:32:12Z",
-  "docs_commit": "40fdcdb21078573f91ebdf837df75c50a021a5b0",
+  "docs_commit": "cf955300dd727e2a6d2d426788b0dd142fe6a350",
   "docs": {
     "B_后端服务/B.09_后台维护任务.md": "sha256:aadb0b43df5bfa878f7d2114deee0535f8ac9869dd028427ecb68c59122fc78e",
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.06_事件/C.06.01_事件信封.md": "sha256:2feb20c08eafd18d3d66a4721fb12d53c58f39ea3189eb0a632109099b0aea4b",
     "E_内核_engine/E.01_内核总则.md": "sha256:da445dedf5fff194e65d0b3968cde9902ad2dd960399f6771ad9193493de6862",
-    "E_内核_engine/E.08_blob_内容寻址存储.md": "sha256:82ddc41626c65d936ad71157a644217fa06fc6e8cddae8e53aa89a229d46c96f",
+    "E_内核_engine/E.08_blob_内容寻址存储.md": "sha256:2bb395d572a05a92e1b0f36db52e2b1e4a97a9cf7dbef8d8c14bd0a1ae339362",
+    "E_内核_engine/E.16_run_运行/E.16.07_运行层生产接线.md": "sha256:db0ce00f781fd10568f566111691bb9f9e28bd3831dcc48ae83a66547dcaa81c",
     "E_内核_engine/E_内核_engine.md": "sha256:e9a4abf383dec959ba7a645e778a9de4e9d532b1a0cd625b7ed3c22b90294e1a",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
     "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
@@ -22,7 +23,7 @@
   },
   "stubs": [],
   "state": "merged",
-  "slice": "m1-base",
-  "base": "1910fbc5e3b45281b1da9100dd2cd5dcb6d1419f",
-  "head": "e13728cf6019c4291b14a286adf3edef96f64ae7"
+  "slice": "m1-fix-schema-blob",
+  "base": "d14d032b81f4552befa752b7efc32f04f7ab5c79",
+  "head": "376518276ee2f43a080fb6b773b2e08a4665b579"
 }

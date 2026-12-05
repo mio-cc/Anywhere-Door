@@ -156,16 +156,17 @@ const builtinOwner = ""
 
 // state 是注册表的一版内容；发布后不再修改。
 type state struct {
-	nodedefs    map[string][]*gen.NodeDef // 查找键 → 按次版本升序
-	types       map[string][]*gen.TypeDef // 名称@主版本 → 按次版本升序
-	recipes     map[string]*gen.Recipe    // 名称@版本
-	rolecards   map[string]*gen.Rolecard  // 名称@版本
-	owner       map[string]string         // 种类:名称 → 包名（内置为 ""）
-	packages    map[string]bool
-	docs        map[string]*jsonschema.Schema
-	typeSchemas map[string]*jsonschema.Schema // 名称@主版本
-	msgs        *Messages
-	hash        string
+	nodedefs       map[string][]*gen.NodeDef // 查找键 → 按次版本升序
+	types          map[string][]*gen.TypeDef // 名称@主版本 → 按次版本升序
+	recipes        map[string]*gen.Recipe    // 名称@版本
+	rolecards      map[string]*gen.Rolecard  // 名称@版本
+	owner          map[string]string         // 种类:名称 → 包名（内置为 ""）
+	packages       map[string]bool
+	docs           map[string]*jsonschema.Schema
+	typeSchemas    map[string]*jsonschema.Schema // 名称@主版本
+	typeSchemaJSON map[string][]byte             // 名称@主版本 → JSON Schema 原文（K410 ①）
+	msgs           *Messages
+	hash           string
 }
 
 func newState() *state {
@@ -174,7 +175,8 @@ func newState() *state {
 		recipes: map[string]*gen.Recipe{}, rolecards: map[string]*gen.Rolecard{},
 		owner: map[string]string{}, packages: map[string]bool{},
 		docs: map[string]*jsonschema.Schema{}, typeSchemas: map[string]*jsonschema.Schema{},
-		msgs: &Messages{log: slog.New(slog.DiscardHandler)},
+		typeSchemaJSON: map[string][]byte{},
+		msgs:           &Messages{log: slog.New(slog.DiscardHandler)},
 	}
 }
 
@@ -199,7 +201,7 @@ func (st *state) clone() *state {
 		nodedefs: cloneLists(st.nodedefs), types: cloneLists(st.types),
 		recipes: cloneMap(st.recipes), rolecards: cloneMap(st.rolecards),
 		owner: cloneMap(st.owner), packages: cloneMap(st.packages),
-		docs: st.docs, typeSchemas: cloneMap(st.typeSchemas), msgs: st.msgs,
+		docs: st.docs, typeSchemas: cloneMap(st.typeSchemas), typeSchemaJSON: cloneMap(st.typeSchemaJSON), msgs: st.msgs,
 	}
 }
 
@@ -224,6 +226,7 @@ func (st *state) remove(pkg string) {
 				if len(l) > 0 && l[0].Name == name {
 					delete(st.types, key)
 					delete(st.typeSchemas, key)
+					delete(st.typeSchemaJSON, key)
 				}
 			}
 		case "recipe":

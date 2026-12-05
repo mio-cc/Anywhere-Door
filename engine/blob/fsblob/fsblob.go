@@ -102,9 +102,13 @@ func (s *store) Put(ctx context.Context, r io.Reader, mediaType string) (blob.Re
 	if err != nil {
 		return fail(err)
 	}
+	// 两次改名失败时，只要目标已经存在，就当作另一个写入者先到了（去重）：
+	// 内容按哈希寻址，同一哈希的元数据和内容相同；Windows 上目标被打开时改名会失败。
 	if err := os.Rename(mtmp, dst+".meta.json"); err != nil {
 		_ = os.Remove(mtmp)
-		return fail(err)
+		if !exists(dst + ".meta.json") {
+			return fail(err)
+		}
 	}
 	if err := os.Rename(tmp, dst); err != nil {
 		if exists(dst) { // 另一个写入者先到了

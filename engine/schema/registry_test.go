@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"errors"
 	"io/fs"
+	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 	"testing"
@@ -11,6 +13,7 @@ import (
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
 
+	"github.com/mio-cc/anywhere-door/engine/graph"
 	"github.com/mio-cc/anywhere-door/gen"
 )
 
@@ -398,6 +401,108 @@ func TestRegistry(t *testing.T) {
 		c, ok := r.Live().RoleCard("子卡@1")
 		if !ok || c.Extends == nil || *c.Extends != "智囊" || c.Identity != "测试" {
 			t.Errorf("原样返回，不合并继承：%+v", c)
+		}
+	})
+
+	t.Run("E0301-T13 类型 JSON Schema 原文", func(t *testing.T) {
+		r := builtinRegistry(t)
+		v := r.Live()
+		c := jsonschema.NewCompiler()
+		c.DefaultDraft(jsonschema.Draft2020)
+		for k := range r.state().types {
+			raw, ok := v.TypeSchemaJSON(k)
+			if !ok {
+				t.Fatalf("%s 没有 JSON Schema 原文", k)
+			}
+			doc, err := jsonschema.UnmarshalJSON(strings.NewReader(string(raw)))
+			if err != nil {
+				t.Fatalf("%s 原文不是合法 JSON：%v", k, err)
+			}
+			if err := c.AddResource(typeURL(k), doc); err != nil {
+				t.Fatal(err)
+			}
+		}
+		for _, cs := range []struct{ ref, doc string }{
+			{"整数@1", `3`},
+			{"整数@1", `"三"`},
+			{"任务卡@1", `{"id":"t1","instruction":"查资料","purpose":"写报告","good_result":"三条来源","output_type":"执行结果@1"}`},
+			{"任务卡@1", `{"instruction":"查资料","purpose":"写报告","good_result":"三条来源","output_type":"执行结果@1"}`},
+			{"执行结果@1", `{"task_id":"t1","status":"完成","conclusion":"找到了"}`},
+			{"执行结果@1", `{"task_id":"t1","status":"差不多","conclusion":"找到了"}`},
+		} {
+			name, major, _ := splitNamed(cs.ref)
+			re, err := c.Compile(typeURL(typeKey(name, major)))
+			if err != nil {
+				t.Fatalf("%s 原文重新编译失败：%v", cs.ref, err)
+			}
+			orig, _ := v.TypeSchema(cs.ref)
+			if (validJSON(t, orig, cs.doc) == nil) != (validJSON(t, re, cs.doc) == nil) {
+				t.Errorf("%s 校验 %.40s：原文与 TypeSchema 结果不一致", cs.ref, cs.doc)
+			}
+		}
+		snap := r.Snapshot()
+		before, _ := snap.TypeSchemaJSON("整数@1")
+		if msg := installErr(t, r, &Package{Name: "p", Types: []*gen.TypeDef{extType("线索", 1, field("url", "string", true))}}); msg != "" {
+			t.Fatal(msg)
+		}
+		if after, _ := snap.TypeSchemaJSON("整数@1"); string(after) != string(before) {
+			t.Error("安装后快照上的原文变了")
+		}
+		if _, ok := snap.TypeSchemaJSON("线索@1"); ok {
+			t.Error("快照不应看到后装的类型")
+		}
+		b, _ := v.TypeSchemaJSON("整数@1")
+		for i := range b {
+			b[i] = 'x'
+		}
+		if again, _ := v.TypeSchemaJSON("整数@1"); string(again) != string(before) {
+			t.Error("改返回的切片影响了注册表")
+		}
+	})
+
+	t.Run("E0301-T14 内置节点定义导出", func(t *testing.T) {
+		r := builtinRegistry(t)
+		ds := append([]*gen.NodeDef(nil), r.Live().NodeDefs()...)
+		sort.Slice(ds, func(i, j int) bool { return ds[i].Name < ds[j].Name })
+		items := make([]json.RawMessage, len(ds))
+		for i, d := range ds {
+			b, err := graph.Canonical(d)
+			if err != nil {
+				t.Fatalf("%s 规范化失败：%v", d.Name, err)
+			}
+			items[i] = b
+		}
+		path := filepath.Join("..", "..", "schema", "examples", "builtin_nodedefs_vectors.json")
+		data, err := os.ReadFile(path)
+		if errors.Is(err, fs.ErrNotExist) {
+			out, err := graph.Canonical(items)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(path, append(out, '\n'), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			t.Logf("已生成 %s（%d 个节点定义）", path, len(items))
+			return
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got []json.RawMessage
+		if err := json.Unmarshal(data, &got); err != nil {
+			t.Fatalf("%s 不是 JSON 数组：%v", path, err)
+		}
+		if len(got) != len(items) {
+			t.Fatalf("节点定义数量：文件 %d，注册表 %d", len(got), len(items))
+		}
+		for i := range items {
+			c, err := graph.Canonical(got[i])
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(c) != string(items[i]) {
+				t.Errorf("第 %d 项（%s）与注册表不一致", i, ds[i].Name)
+			}
 		}
 	})
 }

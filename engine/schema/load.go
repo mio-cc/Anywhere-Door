@@ -363,9 +363,14 @@ func (st *state) compileTypes() Errors {
 	c.DefaultDraft(jsonschema.Draft2020)
 	keys := sortedKeys(st.types)
 	var ok []string
+	rawByKey := map[string][]byte{}
 	for _, k := range keys {
 		l := st.types[k]
 		doc, err := typeSchemaDoc(l[len(l)-1])
+		var raw []byte
+		if err == nil {
+			raw, err = json.Marshal(doc)
+		}
 		if err == nil {
 			err = c.AddResource(typeURL(k), doc)
 		}
@@ -373,9 +378,11 @@ func (st *state) compileTypes() Errors {
 			errs = append(errs, &RegistryError{Item: k, Msg: "生成 JSON Schema 失败：" + err.Error()})
 			continue
 		}
+		rawByKey[k] = raw
 		ok = append(ok, k)
 	}
 	out := map[string]*jsonschema.Schema{}
+	outRaw := map[string][]byte{}
 	for _, k := range ok {
 		s, err := c.Compile(typeURL(k))
 		if err != nil {
@@ -383,8 +390,10 @@ func (st *state) compileTypes() Errors {
 			continue
 		}
 		out[k] = s
+		outRaw[k] = rawByKey[k]
 	}
 	st.typeSchemas = out
+	st.typeSchemaJSON = outRaw
 	return errs
 }
 

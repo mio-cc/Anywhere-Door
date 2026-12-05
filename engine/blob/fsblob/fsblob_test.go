@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 
 	"github.com/mio-cc/anywhere-door/engine/blob"
@@ -115,6 +116,44 @@ func TestFSBlob(t *testing.T) {
 		}
 		if f := files(t, dir); len(f) != 2 { // 内容和 .meta.json
 			t.Errorf("应当只有一份内容和一份元信息：%v", f)
+		}
+	})
+
+	t.Run("E08-T6 并发写同一内容", func(t *testing.T) {
+		dir := t.TempDir()
+		s := open(t, dir)
+		data := make([]byte, 64*1024)
+		_, _ = rand.Read(data)
+		const n = 32
+		refs := make([]blob.Ref, n)
+		errs := make([]error, n)
+		var wg sync.WaitGroup
+		start := make(chan struct{})
+		for i := range n {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				<-start
+				refs[i], errs[i] = s.Put(ctx, bytes.NewReader(data), "application/octet-stream")
+			}()
+		}
+		close(start)
+		wg.Wait()
+		for i := range n {
+			if errs[i] != nil || refs[i] != refs[0] {
+				t.Fatalf("第 %d 个写入应当成功且引用相同：%s %s %v", i, refs[i], refs[0], errs[i])
+			}
+		}
+		if f := files(t, dir); len(f) != 2 {
+			t.Errorf("应当只有一份内容和一份元信息：%v", f)
+		}
+		b, m, err := readAll(t, s, refs[0])
+		if err != nil || !bytes.Equal(b, data) || m.MediaType != "application/octet-stream" {
+			t.Fatalf("读回不对：%v %+v", err, m)
+		}
+		left, _ := os.ReadDir(filepath.Join(dir, ".tmp"))
+		if len(left) != 0 {
+			t.Errorf(".tmp/ 不应当留下临时文件：%d 个", len(left))
 		}
 	})
 
