@@ -3,7 +3,7 @@
   "branch": "slice/m1-web-proto",
   "claimed_by": "Gemini",
   "claimed_at": "2026-11-27T07:58:04Z",
-  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
+  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
   "docs": {
     "B_后端服务/B.03_HTTP_API_总则/B.03.04_幂等键.md": "sha256:e9a3a032f9a6fd947e013fb9bdde3c9fea0f18565d695b40dd4de6b530719c91",
     "B_后端服务/B.03_HTTP_API_总则/B.03.05_本机鉴权.md": "sha256:db826c34e7f05e2e98e4b91e5b742d68b60e150e86972988858bff0c91db2969",
@@ -29,7 +29,7 @@
     "W_前端实现_web/W.04_协议层/W.04.02_SSE_订阅与续传.md": "sha256:cee2779a45410450ac305d47ea1b1419ac7a847de92c66bfd1a4bf7804dbae00",
     "W_前端实现_web/W.04_协议层/W.04.05_离线与重连.md": "sha256:80d374e319c961caacf8c2c0dc448a144fc0ce8164a989716f1d5c700b0b4b74",
     "W_前端实现_web/W.04_协议层/W.04_协议层.md": "sha256:dfc0a25f2758418f5386a49cea21d9931da607d21c322ed2598a0c7a54061f68",
-    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:6982a51feb95861c7e0ae57ff04ce9fd7f27aa7ccb6de665bb35ace875499d2c",
+    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:3819e945d7a4a6857bbb8f08e96f148b655887206b8b722a1f611d3af867dff8",
     "W_前端实现_web/W.07_面板组件/W.07.10_提示_横幅与通知中心.md": "sha256:5cd5f99300a7417272fd38d87ef89f908b1817c1a65d888d58b124e65f5b33a6",
     "W_前端实现_web/W.12_前端测试.md": "sha256:0916c3a0004c7eaf4bf34f724055e2bdf45a5ab569275cfe2080ef916d61724d",
     "W_前端实现_web/W_前端实现_web.md": "sha256:e9b65d2d0101b8727e1aa0adf07d8749c80e17d017f5d3d7e23a3fb133713d48"

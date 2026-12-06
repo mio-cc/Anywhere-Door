@@ -3,7 +3,7 @@
   "branch": "slice/m1-web-proto",
   "claimed_by": "Gemini",
   "claimed_at": "2026-11-27T12:41:49Z",
-  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
+  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
   "docs": {
     "B_后端服务/B.03_HTTP_API_总则/B.03.01_URL_与版本.md": "sha256:55eea5fa5e8a14e465d5e5eab43970a4cb126a42ac9a34a99085152064560204",
     "B_后端服务/B.03_HTTP_API_总则/B.03.02_请求响应格式与分页.md": "sha256:8aa0aef92ee19408df48e6ae4d3613d290c30adc7e33b7a2df489b75b3fffa69",
@@ -11,7 +11,7 @@
     "B_后端服务/B.03_HTTP_API_总则/B.03.04_幂等键.md": "sha256:e9a3a032f9a6fd947e013fb9bdde3c9fea0f18565d695b40dd4de6b530719c91",
     "B_后端服务/B.03_HTTP_API_总则/B.03.05_本机鉴权.md": "sha256:db826c34e7f05e2e98e4b91e5b742d68b60e150e86972988858bff0c91db2969",
     "B_后端服务/B.03_HTTP_API_总则/B.03_HTTP_API_总则.md": "sha256:799e060041f68c8b401837bae29a3a85000003e1e92d32c860d92feb53fd9c29",
-    "B_后端服务/B.04_API_资源/B.04.03_runs_运行.md": "sha256:abc98b74e1a2fb8c11d14a3bb2f28d224fb8781a55750d013a18f7dfe52c1c90",
+    "B_后端服务/B.04_API_资源/B.04.03_runs_运行.md": "sha256:4c8c7514541672cbb86cdbb216fad80cdc65549e79ba02c2620e4dcffb9d2558",
     "B_后端服务/B.04_API_资源/B.04.06_defs_节点库.md": "sha256:386adce4f64ae3e2f249e03ce1a70025e41448d29b6c34bc5eb3bf9e112048b1",
     "B_后端服务/B.04_API_资源/B.04.07_models_模型与提供方.md": "sha256:875a12a4f7cf5cd7d66013f9805a73125a1bf7b2a5efdeae1c6b783c9d8ee996",
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
@@ -38,7 +38,7 @@
     "W_前端实现_web/W.04_协议层/W.04.03_字段映射.md": "sha256:a2c927b0778373ca5b400a597c5b623bcafee099fe1dd1e804b7f2751797f07b",
     "W_前端实现_web/W.04_协议层/W.04.05_离线与重连.md": "sha256:80d374e319c961caacf8c2c0dc448a144fc0ce8164a989716f1d5c700b0b4b74",
     "W_前端实现_web/W.04_协议层/W.04_协议层.md": "sha256:dfc0a25f2758418f5386a49cea21d9931da607d21c322ed2598a0c7a54061f68",
-    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:6982a51feb95861c7e0ae57ff04ce9fd7f27aa7ccb6de665bb35ace875499d2c",
+    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:3819e945d7a4a6857bbb8f08e96f148b655887206b8b722a1f611d3af867dff8",
     "W_前端实现_web/W.07_面板组件/W.07.10_提示_横幅与通知中心.md": "sha256:5cd5f99300a7417272fd38d87ef89f908b1817c1a65d888d58b124e65f5b33a6",
     "W_前端实现_web/W_前端实现_web.md": "sha256:e9b65d2d0101b8727e1aa0adf07d8749c80e17d017f5d3d7e23a3fb133713d48"
   },

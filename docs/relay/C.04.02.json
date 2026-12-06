@@ -3,7 +3,7 @@
   "branch": "slice/m0-contract",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T05:33:37Z",
-  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
+  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
   "docs": {
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.04_端口类型系统/C.04.02_兼容规则.md": "sha256:2e0b6695ef4e117fa82e1fa98e0fa2a0d893ba081e33962c5e57c72cef751036",
@@ -19,7 +19,7 @@
     "G_工程规范/G.16_代码生成规范.md": "sha256:a0370eaf07e68900e21049494642e96d144cf36e5f47b8c4d47e5dec6ab19ada",
     "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20",
     "W_前端实现_web/W.03_状态层/W.03.01_graph_store.md": "sha256:9f589741f307031356d510b734597e77ec4278bd5787e9813b19e484b8c3cd47",
-    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:6982a51feb95861c7e0ae57ff04ce9fd7f27aa7ccb6de665bb35ace875499d2c"
+    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:3819e945d7a4a6857bbb8f08e96f148b655887206b8b722a1f611d3af867dff8"
   },
   "stubs": [],
   "state": "merged",

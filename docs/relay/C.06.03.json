@@ -3,7 +3,7 @@
   "branch": "slice/m0-contract-3",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T13:32:04Z",
-  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
+  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
   "docs": {
     "B_后端服务/B.05_SSE_事件流/B.05.02_断线续传.md": "sha256:874aabad6f113fd9e8b8b06e5beea20c969aba131dd8c32f1b17570249aaf3d9",
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
@@ -19,7 +19,7 @@
     "G_工程规范/G.10_依赖管理.md": "sha256:14ef35558c4865cdf7e65e0946c315d47be66550e0314d27f21f81bb66394915",
     "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20",
     "W_前端实现_web/W.04_协议层/W.04.05_离线与重连.md": "sha256:80d374e319c961caacf8c2c0dc448a144fc0ce8164a989716f1d5c700b0b4b74",
-    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:6982a51feb95861c7e0ae57ff04ce9fd7f27aa7ccb6de665bb35ace875499d2c"
+    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:3819e945d7a4a6857bbb8f08e96f148b655887206b8b722a1f611d3af867dff8"
   },
   "stubs": [],
   "state": "merged",

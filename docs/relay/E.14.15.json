@@ -3,11 +3,11 @@
   "branch": "slice/m1-exec-core",
   "claimed_by": "Gemini",
   "claimed_at": "2026-12-03T20:03:42Z",
-  "docs_commit": "40fdcdb21078573f91ebdf837df75c50a021a5b0",
+  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
   "docs": {
     "C_契约层/C.04_端口类型系统/C.04.04_多连与列表.md": "sha256:d295ee3b34e300f0582992c014e0744b5708bab7e724ddbcb5bea4bc099a4bfd",
     "E_内核_engine/E.01_内核总则.md": "sha256:da445dedf5fff194e65d0b3968cde9902ad2dd960399f6771ad9193493de6862",
-    "E_内核_engine/E.03_schema_注册与校验/E.03.01_Registry.md": "sha256:5946eaa25d9abbf7c8a450647fc2e2fe26d535339528fd6c67bf283f3b5307ee",
+    "E_内核_engine/E.03_schema_注册与校验/E.03.01_Registry.md": "sha256:e5d59f88c6d25956448c08bad85d7bd1e85f83562fbbf783de727ebf67ba75a5",
     "E_内核_engine/E.11_tools_工具/E.11.01_Tool_接口与注册.md": "sha256:670ce76eafaff25c3e0e0ecc1bec5c6e19bf5b2a140af4a4d453a6d9f17ae727",
     "E_内核_engine/E.13_ctxasm_上下文装配/E.13.06_inherit_透传.md": "sha256:12e8bfdfe453b1d26421016a14bddbeebe2cbc464903560258d400e820539867",
     "E_内核_engine/E.14_exec_执行器/E.14.06_汇合.md": "sha256:68989581886ac0416a38efda3c374f941d42a05ee7dd8ec1c6db9c05b796b231",

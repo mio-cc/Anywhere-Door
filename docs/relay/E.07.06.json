@@ -3,9 +3,9 @@
   "branch": "slice/m1-session-store",
   "claimed_by": "anydoor-backend",
   "claimed_at": "2026-12-05T03:58:19Z",
-  "docs_commit": "40fdcdb21078573f91ebdf837df75c50a021a5b0",
+  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
   "docs": {
-    "B_后端服务/B.04_API_资源/B.04.09_sessions_与_messages_会话.md": "sha256:de018b1b57fb6b9f6e74c88947dda80c98ad74bec133a326091bf6898a7d7e3e",
+    "B_后端服务/B.04_API_资源/B.04.09_sessions_与_messages_会话.md": "sha256:88c74ac4cde5021033b954e126e53f06631e6aff6ade55ccf88fe552568d4f41",
     "B_后端服务/B.06_app_产品层/B.06.01_会话管理.md": "sha256:4e0f0f933a2e4eedc4cb0f44a405c0da30230c5dd800069a7d592c8639a8c9fb",
     "C_契约层/C.10_会话与消息.md": "sha256:a93da1a74ebf39f951a6817d4f6e88685d8d49c257a142e56d5c9d6057784ae4",
     "E_内核_engine/E.01_内核总则.md": "sha256:da445dedf5fff194e65d0b3968cde9902ad2dd960399f6771ad9193493de6862",

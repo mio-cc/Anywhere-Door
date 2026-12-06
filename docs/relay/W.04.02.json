@@ -3,11 +3,11 @@
   "branch": "slice/m1-web-proto",
   "claimed_by": "未注明",
   "claimed_at": "2026-12-04T10:21:17Z",
-  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
+  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
   "docs": {
     "B_后端服务/B.05_SSE_事件流/B.05.02_断线续传.md": "sha256:874aabad6f113fd9e8b8b06e5beea20c969aba131dd8c32f1b17570249aaf3d9",
     "B_后端服务/B.05_SSE_事件流/B.05.03_心跳与背压.md": "sha256:03241f2f790abd25aee64da637dd4c9e6b7604e69e88a63bde4a58c31e6cdcf7",
-    "B_后端服务/B.05_SSE_事件流/B.05.04_三种流.md": "sha256:17cfa510da548ad5b88a9dbf2afc7c481c22b75bf51de091b87e77f36acfcab9",
+    "B_后端服务/B.05_SSE_事件流/B.05.04_三种流.md": "sha256:a4f871511d7661308cb594ad11d07fb7aa169e70f61baf17c4f2759633fe0251",
     "B_后端服务/B.05_SSE_事件流/B.05_SSE_事件流.md": "sha256:a1e1a628021e285115edb089f21018c553e0994085c1a4fa99f324b60639b70a",
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.06_事件/C.06.01_事件信封.md": "sha256:2feb20c08eafd18d3d66a4721fb12d53c58f39ea3189eb0a632109099b0aea4b",
@@ -32,7 +32,7 @@
     "W_前端实现_web/W.04_协议层/W.04.03_字段映射.md": "sha256:a2c927b0778373ca5b400a597c5b623bcafee099fe1dd1e804b7f2751797f07b",
     "W_前端实现_web/W.04_协议层/W.04.05_离线与重连.md": "sha256:80d374e319c961caacf8c2c0dc448a144fc0ce8164a989716f1d5c700b0b4b74",
     "W_前端实现_web/W.04_协议层/W.04_协议层.md": "sha256:dfc0a25f2758418f5386a49cea21d9931da607d21c322ed2598a0c7a54061f68",
-    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:6982a51feb95861c7e0ae57ff04ce9fd7f27aa7ccb6de665bb35ace875499d2c",
+    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:3819e945d7a4a6857bbb8f08e96f148b655887206b8b722a1f611d3af867dff8",
     "W_前端实现_web/W.06_画布引擎/W.06.15_运行状态渲染.md": "sha256:695e08e28e18f625a906a4c75e335a223b6d54ad2b5f9d7c55465319b90d19ef",
     "W_前端实现_web/W_前端实现_web.md": "sha256:e9b65d2d0101b8727e1aa0adf07d8749c80e17d017f5d3d7e23a3fb133713d48"
   },

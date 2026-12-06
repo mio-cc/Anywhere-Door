@@ -3,11 +3,11 @@
   "branch": "slice/m0-fix-entry",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T15:02:34Z",
-  "docs_commit": "5d4b4f15258dbc69f85292cda182a52adf12f602",
+  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
   "docs": {
     "B_后端服务/B.06_app_产品层/B.06.02_编排者对话_Agent/B.06.02.01_意图理解与工具选择.md": "sha256:0642175b2546d39ebc6926613a77417c908d7bd10c6388e0a6daac729cd59289",
     "B_后端服务/B.06_app_产品层/B.06.02_编排者对话_Agent/B.06.02_编排者对话_Agent.md": "sha256:73c8f9bdfa2d1b85df3e795b911502567153588e34bc580a0cf6097b665b8d1a",
-    "B_后端服务/B.06_app_产品层/B.06_app_产品层.md": "sha256:194b6ce96e57decc9b691e2ada8f841ff334734e95deecce7ab495ede0c773f2",
+    "B_后端服务/B.06_app_产品层/B.06_app_产品层.md": "sha256:aa149ed1b367c5f1e1a06e893ae1e46d5d6beca09acc3a4f89d7fabb1e0468f5",
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.05_Op_操作/C.05.01_Op_信封.md": "sha256:e4cd95b4c9e4b6196fee1623f496dfcd9ecacf3e01f8ef741f2a64b4bb54b71e",
     "C_契约层/C.10_会话与消息.md": "sha256:a93da1a74ebf39f951a6817d4f6e88685d8d49c257a142e56d5c9d6057784ae4",

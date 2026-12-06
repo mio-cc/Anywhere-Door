@@ -3,7 +3,7 @@
   "branch": "slice/m1-web-ui",
   "claimed_by": "Gemini",
   "claimed_at": "2026-11-26T15:31:24Z",
-  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
+  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
   "docs": {
     "C_契约层/C.03_节点定义_NodeDef/C.03.02_参数_schema_与控件映射.md": "sha256:fc75fee3cb4101167d0e83726cce4cf708ed4df836d8ebdc95b88096e8ff6f26",
     "C_契约层/C.05_Op_操作/C.05.04_并发与冲突.md": "sha256:0fccb51ccbaf4f7f0698ec54557a63606293b48a7194f4c0fa8432f3ccfb0968",
@@ -24,7 +24,7 @@
     "U_UI_UX_规范/U.23_视觉精修规则.md": "sha256:4e9bddd02b6067f27fdae7f531926d5432421baf2ee3fca2f9917fc4c439f17d",
     "W_前端实现_web/W.01_前端总则.md": "sha256:f88936181531e191dfeef4e0e016fc5357a95616abd80c50df11eaf650379725",
     "W_前端实现_web/W.02_应用外壳与路由/W.02.04_快捷键注册中心.md": "sha256:904708bf8bd9a27fdbc167ced3ceaceee9ca331003e137a7c0af68399eb63163",
-    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:6982a51feb95861c7e0ae57ff04ce9fd7f27aa7ccb6de665bb35ace875499d2c",
+    "W_前端实现_web/W.05_前端_Op_层.md": "sha256:3819e945d7a4a6857bbb8f08e96f148b655887206b8b722a1f611d3af867dff8",
     "W_前端实现_web/W.06_画布引擎/W.06.03_节点渲染.md": "sha256:082531fbd92541a4a6345d8bf3ea8411d556539c6a1480225a409dba85e286d4",
     "W_前端实现_web/W.07_面板组件/W.07.03_右侧栏_属性.md": "sha256:705c0d75fbe018fe8f9f4063e5f36896a159f4d43ce713bd071687de34139aa5",
     "W_前端实现_web/W.07_面板组件/W.07.07_底部对话框.md": "sha256:327d9e443011db3bbfa775d886453334cf38249b9a5ad9125e4b3ea18bc5e3e8",

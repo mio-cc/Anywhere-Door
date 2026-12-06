@@ -3,10 +3,10 @@
   "branch": "slice/m0-server",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-24T07:13:42Z",
-  "docs_commit": "66818d32cd2dca93fa02ac0583d487a958651fec",
+  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
   "docs": {
     "B_后端服务/B.01_后端总则.md": "sha256:e4173daabfc30b14b150347e43a6d12ee731063ad50afa69f128f79bb566f2b2",
-    "B_后端服务/B.02_anydoor_启动与组装.md": "sha256:45048bf6ea456c7935b0db781895410f86e57e58e07f827cb68f99ab1024de54",
+    "B_后端服务/B.02_anydoor_启动与组装.md": "sha256:481abfa046a8e5833ccf4e85003b595b6ad4ecebeefbae62dae7e58b6610d1b3",
     "B_后端服务/B.03_HTTP_API_总则/B.03.03_错误响应格式.md": "sha256:0af064e93d3bfeae99351ab1f1f8d652d76ec2179844dba9b2c2252a03b0c089",
     "B_后端服务/B.03_HTTP_API_总则/B.03.05_本机鉴权.md": "sha256:db826c34e7f05e2e98e4b91e5b742d68b60e150e86972988858bff0c91db2969",
     "B_后端服务/B.03_HTTP_API_总则/B.03.06_OpenAPI_文档生成.md": "sha256:e096f05cce22943bcd01a25b8ebf85143a6cc0729658b407cc5dd97be1328cfb",
