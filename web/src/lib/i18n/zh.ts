@@ -98,6 +98,16 @@ export const zh = {
   'ops.precheck.labelLength': '显示名要在 1–80 个字之间',
   'ops.precheck.tooManyTags': '标签最多 16 个',
   'ops.precheck.replaces': '将替换原连线',
+  'ops.merged': '已和最新版本合并',
+  'ops.mergedGone': '已和最新版本合并，其中有的对象已被删除，已放弃',
+  'ops.proposed': '这处修改已转为提议',
+  'ops.nodeLocked': '节点已锁定',
+  'ops.unlock': '解锁',
+  'ops.rejected': '修改没有保存：{message}',
+  'ops.serverError': '程序出了问题，已记录',
+  'ops.dependencyDropped': '有 {n} 处修改依赖的对象已被删除，已撤回',
+  'ops.history.conflictFirst': '请先处理冲突',
+  'ops.history.failed': '撤销失败：{message}',
 
   // ── canvas. 画布引擎（W.06）──
 

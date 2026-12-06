@@ -18,6 +18,17 @@
 
 ---
 
+## 2026-12-06 10:31 · W.05 · 设计方代表（ZCode） · 整片合并
+- 依据：设计仓库提交 ff77f25（docs/relay/W.05.json）；裁决 K410、K413、K417。
+- 完成：第 ⑩c 片 `m1-web-ops` squash 合并进代码仓库 `main`：W.05 前端 Op 层（预检、类型推断、乐观应用、提交队列、冲突合并、撤销、手势与 presence）；W05-T1–T22、T25 本叶覆盖 23/23，W05-T23/T24 按实施卡归其他叶子覆盖。领取记录在本次合并中标为 `merged`。
+- 进行中：无
+- 下一步：设计方冻结 W.05；然后继续 M1 第 ⑦ `m1-api` 的设计补齐与实施。
+- 桩：无
+- 上报单 / 阻塞：无。W.05 的 `pnpm run check` 脚本不存在，按设计方规则以 lint、relay ⑦ 的 build-check 和本片 gates 为准；W10-T14 的既有单测曾出现并行超时，独立运行通过，本片最终 slice/gates 全部通过。
+- relay check：`relay slice m1-web-ops` 通过；合并前 gates 01–13 全部 exit=0（验证者：设计方代表，输出在 `.relay/gates/m1-web-ops/`）。
+- 评审：`docs/relay/m1-web-ops.review.md`：12 项符合、0 项不符合、0 项有疑问；评审者为 anydoor-backend，非实施者。
+- 提交 / 推送：本次 squash 提交 / 待推送
+
 ## 2026-12-06 02:20 · E.16.07 · 设计方代表（ZCode） · 整片合并
 - 依据：设计仓库提交 b20ab08（docs/relay/E.16.07.json）；裁决 K409、K410、K418。
 - 完成：第 ⑥e 片 `m1-run-wire` squash 合并进代码仓库 `main`：E.16.07 运行层生产接线，包含模型/工具服务、真实执行器、TypeSchemaJSON 输出契约、循环单写者事件接缝、默认重试故障转移、OnWait 与策略降级事件；T1–T7 全部完成。领取记录在本次合并中标为 `merged`。
