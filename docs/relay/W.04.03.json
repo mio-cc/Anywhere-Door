@@ -3,7 +3,7 @@
   "branch": "slice/m1-web-base",
   "claimed_by": "Gemini",
   "claimed_at": "2026-11-26T11:51:07Z",
-  "docs_commit": "379d34dc8a273ce4ceb9009f5ee4207478150434",
+  "docs_commit": "46454a576bd36362fc11972b9b1a3c2d8c217315",
   "docs": {
     "B_后端服务/B.03_HTTP_API_总则/B.03.02_请求响应格式与分页.md": "sha256:8aa0aef92ee19408df48e6ae4d3613d290c30adc7e33b7a2df489b75b3fffa69",
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
@@ -19,7 +19,7 @@
     "G_工程规范/G.16_代码生成规范.md": "sha256:a0370eaf07e68900e21049494642e96d144cf36e5f47b8c4d47e5dec6ab19ada",
     "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20",
     "U_UI_UX_规范/U.02_设计令牌治理.md": "sha256:e34b7dee891bb7fa060cd2f8da4a4631ab2c867728001a98a7937f2184d98ec8",
-    "W_前端实现_web/W.01_前端总则.md": "sha256:f88936181531e191dfeef4e0e016fc5357a95616abd80c50df11eaf650379725",
+    "W_前端实现_web/W.01_前端总则.md": "sha256:3e6ee6091e9049f16a5d248d610e7e3a851efdfc5b6f5fba3e59e60935d290bc",
     "W_前端实现_web/W.03_状态层/W.03_状态层.md": "sha256:97f479ffd1f10b41a88329ee4bf70c0bed4b380bde345d58ddb9ad8811bbeeb7",
     "W_前端实现_web/W.04_协议层/W.04.01_REST_客户端.md": "sha256:dee4f809e5e42610b67640beb812334ebc8de567d49ba264deae23ee3afce561",
     "W_前端实现_web/W.04_协议层/W.04.02_SSE_订阅与续传.md": "sha256:cee2779a45410450ac305d47ea1b1419ac7a847de92c66bfd1a4bf7804dbae00",

@@ -1,0 +1,31 @@
+{
+  "leaf": "E.16.08",
+  "branch": "slice/m1-api",
+  "claimed_by": "anydoor-backend",
+  "claimed_at": "2026-12-07T10:27:53Z",
+  "docs_commit": "baf0c2e105a9f744d533d6c4b18e90eb8fa2cc73",
+  "docs": {
+    "B_后端服务/B.01_后端总则.md": "sha256:e4173daabfc30b14b150347e43a6d12ee731063ad50afa69f128f79bb566f2b2",
+    "B_后端服务/B.06_app_产品层/B.06.00_产品层入口.md": "sha256:f644540405092f6f0f8aafc2e06c47a1b8cf95dbbc0a9c52242763f25515b419",
+    "E_内核_engine/E.01.01_内核组装.md": "sha256:5c8ef35076a71907e8ddab9b0046450edb0973e19b71ce2185da5640001375b3",
+    "E_内核_engine/E.01_内核总则.md": "sha256:da445dedf5fff194e65d0b3968cde9902ad2dd960399f6771ad9193493de6862",
+    "E_内核_engine/E.16_run_运行/E.16.01_运行生命周期.md": "sha256:0805687380b2390d7c044650cd7da1b3ee174bff183d438341ea041c7ae19997",
+    "E_内核_engine/E.16_run_运行/E.16.07_运行层生产接线.md": "sha256:a717e6eea2775235d6848d637093e3c6e82d15155e16a609c0e2964a6730db3e",
+    "E_内核_engine/E.16_run_运行/E.16.08_运行管理器关闭修复.md": "sha256:337bdf9db8cac7d29484727496bc008009cbc026d28d6663535bbe6cc2316a32",
+    "E_内核_engine/E.16_run_运行/E.16_run_运行.md": "sha256:07a040f341faa289647287e4a30deeebd52754e8a10ac17df441a2522f01af03",
+    "E_内核_engine/E_内核_engine.md": "sha256:e9a4abf383dec959ba7a645e778a9de4e9d532b1a0cd625b7ed3c22b90294e1a",
+    "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
+    "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
+    "G_工程规范/G.02_AI_实施者守则/G.02_AI_实施者守则.md": "sha256:11729c2775474c6e9e11ab7e788688d6a3a377dae165b3c9b7570ff6a2e90eec",
+    "G_工程规范/G.05_Go_编码规范/G.05.02_并发与_context.md": "sha256:4b9e7202de20cc7194c08b619ea9226424e55e9f73deb69ed6a77e1757d7c2ef",
+    "G_工程规范/G.05_Go_编码规范/G.05_Go_编码规范.md": "sha256:a116ce940a1380032606b3492b9197ad2a9f7543b18e5897bbe90573225139dc",
+    "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20"
+  },
+  "stubs": [
+    "docs/relay/B.06.00.review.md"
+  ],
+  "state": "delivered",
+  "slice": "m1-api",
+  "base": "9219f6a1f11bfe455b8fd2202346d8089f090189",
+  "head": "c57cfb1f6a410654b43a49a5fe2f75b257d384a8"
+}

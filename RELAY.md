@@ -18,6 +18,693 @@
 
 ---
 
+## 2026-12-08 · m1-api · 设计方代表 · K441 最终收口
+- 依据：设计仓库提交 87da962（K441）；代码 HEAD 392e180
+- 完成：m1-api 代码实施、W.12.01 资源降峰修复、整片门禁和交叉评审全部完成；最终 `relay slice m1-api` EXIT=0，B.04.16/W.12.01 已由 relay 标为 delivered
+- 进行中：无
+- 下一步：进入合并前 gates；未获用户明确授权前不合并、不推送、不删分支
+- 桩：无新增
+- 上报单 / 阻塞：无。K441 已裁决 S3：四个领取提交只改 relay 领取元数据，按现状放行、不补 stubs；Q78 以 Q77 导出 `run.ErrShuttingDown` 为正式口径
+- relay check：最终整片 ①–⑦ 全部通过；Web 上海 87/293、纽约 8/17 全过；lint-heavy 四个 ESLint 测试通过；build-check 通过（验证者：协调方正式运行）
+- 评审：`docs/relay/m1-api.review.md` 第六轮 6/6 符合；W.12.01 由后端独立评审 `c2837b6` 9/9 符合
+- 提交 / 推送：`392e180`、`44a906e`、`87da962` / 未推送
+
+
+## 2026-12-07 23:40 · m1-api · anydoor-frontend（评审者） · 片级最终复核（第六轮）
+- 依据：docs/relay/m1-api.review.md 第六轮；设计仓库 74f851e；K434、K435、K437、K439；代码 HEAD 44a906e
+- 完成：片级最终复核（只读）。S1、S2、S4、S5 已处理；第 10 行已处理；W.12.01 引用 anydoor-backend 独立评审 c2837b6 的 9/9（本人是 W.12.01 实施者，不自评）
+- 进行中：无
+- 下一步：设计方裁决 S3（Q79 ②）后，再做合并决定
+- 桩：无新增
+- 上报单 / 阻塞：Q79 ②（S3 四个领取提交跨叶改 JSON，未登记 stubs）；Q78 正式答复待补
+- relay check：relay slice m1-api 完整运行 EXIT=0，⑤ 各叶全覆盖，⑦ 通过（数字转述自协调方正式运行，评审者未复现）
+- 评审：docs/relay/m1-api.review.md 第六轮，代码/门禁通过，S3 有疑问未决，本片尚不能合并（评审者：anydoor-frontend）
+- 提交 / 推送：本条与评审文件同一次提交 / 未推送（按规定不推送、不合并）
+
+## 2026-12-07 23:25 · W.12.01 · anydoor-backend（评审者/验证者，不是实施者） · 独立评审
+- 依据：设计仓库提交 5c47c86（docs/relay/W.12.01.json）；被评审提交 622a8d7、9001cf2
+- 完成：独立验证和交叉评审（只读，没有改代码、测试、工具或 JSON）
+- 进行中：无
+- 下一步：设计方重跑 `relay slice m1-api` 整片验证，由 relay 统一把 W.12.01、B.04.16 标为片内已完成
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：完整 `relay check W.12.01` ①–⑦ 全部通过，⑤ 0/0，EXIT=0；TZ=Asia/Shanghai 87 个文件 293 个测试全过，TZ=America/New_York 8 个文件 17 个测试全过；四个 ESLint 文件由 lint-heavy 运行，用时 1.6–3.7 秒；test:ids EXIT=0；各项目文件数 jsdom 49 + node 34 + lint-heavy 4 = 87，没有重复（验证者：anydoor-backend）
+- 评审：docs/relay/W.12.01.review.md，9 行全部符合（评审者：anydoor-backend）
+- 提交 / 推送：本条与评审文件同一次提交 / 未推送（按规定不推送、不合并）；W.12.01.json 保持 claimed
+
+## 2026-12-07 23:15 · W.12.01 · anydoor-frontend · 交付
+- 依据：设计仓库提交 5c47c86（docs/relay/W.12.01.json）
+- 完成：实施卡全部条目（实现提交 622a8d7）：nav.test.ts、registry.test.ts、Button.test.tsx、zh.test.ts 四个调用 ESLint 的测试移入串行 lint-heavy 项目（web/vitest.config.ts）
+- 进行中：无
+- 下一步：设计方运行 relay slice m1-api 整片验证（由工具把本叶标为片内已完成），再做独立评审
+- 桩：无
+- 上报单 / 阻塞：无。说明：relay 没有单叶交付命令，state=delivered 只由 relay slice 写入；docs/relay/W.12.01.json 未手改，仍为 claimed
+- relay check：完整 relay check W.12.01（不带 --no-build）①–⑦ 全部通过，EXIT=0；Vitest TZ=Asia/Shanghai 87 文件 293 条全过，TZ=America/New_York 8 文件 17 条全过；web lint 0 errors / 27 warnings；go test、golangci-lint、depcheck、quirkscheck、typenamecheck、build -check 通过（验证者：anydoor-frontend）
+- 评审：未开始
+- 提交 / 推送：实现 622a8d7；本条单独提交 / 未推送（按规定不推送、不合并）
+
+## 2026-12-07 22:55 · W.12.01 · anydoor-frontend · 领取
+- 依据：设计仓库提交 5c47c86（docs/relay/W.12.01.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/W.12.01.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-07 21:55 · m1-api · anydoor-backend · 片级验证（不通过）
+- 依据：设计仓库提交 74f851e；代码 HEAD e7aa20d；`go run ./tools/relay slice m1-api`（完整，不带 --no-build）
+- 完成：整片验证已运行，EXIT=1。①–⑥ 各叶全部通过：E.01.01 ⑤ 4/4、B.06.00 5/5、B.06.01 3/3、B.04.01 5/5、B.04.02 4/4、E.16.08 3/3、B.04.16 2/2。生成物改动 0，golangci-lint、depcheck、quirkscheck、typenamecheck、Go 全仓测试都通过
+- 进行中：无
+- 下一步：独立片级评审；Web 超时的质量修复归属由设计方决定（Q81）
+- 桩：无新增
+- 上报单 / 阻塞：Q81。⑦ `tools/build -check` 不通过：`pnpm -C web test` 87 个测试文件中 83 个通过、4 个失败；293 个测试中 289 个通过、4 个超时。超时的是 W.02.01 nav.test.ts NavHistoryTracker（15s 限制）、W0204-T8 registry.test.ts（15s）、W0801-T13 Button.test.tsx（15s）、W10-T14 zh.test.ts（5s），4 个都在测试里调用 ESLint。本片没有改动 web/，这些是本片之外的 Web 质量问题，但本次整片结果不是全绿。因为 slice 没通过，relay 没有改任何领取记录，B.04.16 仍是 claimed
+- relay check：relay slice m1-api 不通过（只有 ⑦ 不通过）（验证者：anydoor-backend，协调方正式运行结果与此一致）
+- 评审：待独立片级评审
+- 提交 / 推送：本条单独提交 / 未推送（按规定不推送、不合并）；没有改 web、测试、工具，也没有手改 JSON
+
+## 2026-12-07 21:35 · B.04.02 · anydoor-backend · 续做（接受依据）
+- 依据：设计仓库提交 74f851e（docs/relay/B.04.02.json）。已执行 `relay start B.04.02 --resume --accept-docs`。读过的改动：B.04_API_资源.md 只在元数据表“下级”一行加了“B.04.16 图恢复 HTTP 接线修复”（22b8975/K438）。处理：这是总览文案，契约和实施要求都没变，代码和测试都不改
+- 完成：实施卡全部条目（沿用原交付）
+- 进行中：无
+- 下一步：完整运行 relay check B.04.02
+- 桩：无新增
+- 上报单 / 阻塞：无
+- relay check：待本次完整运行（验证者：anydoor-backend）
+- 评审：沿用 docs/relay/B.04.02.review.md
+- 提交 / 推送：本条与 docs/relay/B.04.02.json 同一次提交 / 未推送（按规定不推送）
+
+## 2026-12-07 21:30 · B.04.01 · anydoor-backend · 续做（接受依据）
+- 依据：设计仓库提交 74f851e（docs/relay/B.04.01.json）。已执行 `relay start B.04.01 --resume --accept-docs`。读过的改动：B.04_API_资源.md 只在元数据表“下级”一行加了“B.04.16 图恢复 HTTP 接线修复”（22b8975/K438）。处理：这是总览文案，契约和实施要求都没变，代码和测试都不改
+- 完成：实施卡全部条目（沿用原交付）
+- 进行中：无
+- 下一步：完整运行 relay check B.04.01
+- 桩：无新增
+- 上报单 / 阻塞：无
+- relay check：待本次完整运行（验证者：anydoor-backend）
+- 评审：沿用 docs/relay/B.04.01.review.md
+- 提交 / 推送：本条与 docs/relay/B.04.01.json 同一次提交 / 未推送（按规定不推送）
+
+## 2026-12-07 21:18 · B.04.16 · anydoor-frontend（评审者/验证者） · 复评
+- 依据：设计仓库提交 74f851e（K439，docs/relay/B.04.16.json）；被评审提交 4d5a50e（原 5d4b965，tree 不变）
+- 完成：独立验证和复评（只读），取代 20:40 那轮的“有疑问”结论
+- 进行中：无
+- 下一步：m1-api 整片门禁由设计方统一安排
+- 桩：无
+- 上报单 / 阻塞：无。Q80 已由 K439 答复。W10-T14 计时不稳定：协调方单独跑 zh.test.ts 用了 5698ms，超过 5000ms 超时；本次完整 check 里通过。按 K435/Q71 记为外部既有问题，不阻塞本叶
+- relay check：完整运行 `relay check B.04.16`，①–⑦ 通过，⑤ 覆盖 2/2，EXIT=0（本次运行结果，不代表 W10-T14 稳定）（验证者：anydoor-frontend）
+- 评审：docs/relay/B.04.16.review.md，9 行全部符合（#6、#9 已处理），本叶独立评审通过（评审者：anydoor-frontend）
+- 提交 / 推送：本条与评审文件同一次提交 / 未推送（按规定不推送）
+
+## 2026-12-07 20:58 · B.04.16 · anydoor-backend · 交付
+- 依据：设计仓库提交 74f851e（docs/relay/B.04.16.json）。已执行 `relay start B.04.16 --resume --accept-docs`。读过的改动：B.04.16 按 K439 把 T1 改为“删除后 GET 仍能读到元数据、列表里看不到”，新增引用 E.07.01。处理：现有 T1 已是这个口径，代码和测试都不改
+- 完成：实施卡全部条目；B0416-T1、B0416-T2 通过
+- 进行中：无
+- 下一步：等前端评审者按新卡复核 #6、#9
+- 桩：无
+- 上报单 / 阻塞：Q80 已由 K439 答复
+- relay check：完整运行（含 ⑦ build -check），①–⑦ 全部通过，⑤ 覆盖 2/2（验证者：anydoor-backend）
+- 评审：docs/relay/B.04.16.review.md 待复评。提交号对应：5d4b965→4d5a50e，8248a69→8b269c3（只改了提交正文的 Refs 行，tree 31cd6c0、f580043 不变）
+- 提交 / 推送：本条与 docs/relay/B.04.16.json 同一次提交（沟通.md 被 .gitignore 忽略，只在本地更新）/ 未推送（按规定不推送）
+
+## 2026-12-07 20:40 · B.04.16 · anydoor-frontend（评审者/验证者） · 独立评审
+- 依据：设计仓库提交 22b8975（docs/relay/B.04.16.json）；被评审提交 5d4b965
+- 完成：独立验证和交叉评审（只读）
+- 进行中：无
+- 下一步：等设计方答复 Q80（T1 删除后读取 404 还是保留元数据）和 Refs 行格式问题；之后跑完整 relay check（含 ⑦）
+- 桩：无
+- 上报单 / 阻塞：Q80
+- relay check：`--no-build` 下 ①–⑥ 通过（⑤ 2/2），⑦ 跳过；go test TestB0416|TestB0401 PASS，go vet、gofmt 干净（验证者：anydoor-frontend）
+- 评审：docs/relay/B.04.16.review.md，符合 7、有疑问 2（#6 T1 口径、#9 提交信息），不符合 0（评审者：anydoor-frontend）
+- 提交 / 推送：本条与评审文件同一次提交 / 未推送（按规定不推送）
+
+## 2026-12-07 20:36 · B.04.16 · anydoor-backend · 续做
+- 依据：设计仓库提交 22b8975（docs/relay/B.04.16.json）
+- 完成：restore 路由、handler 和 TestB0416 已写好（未提交）；B0416-T2 通过
+- 进行中：B0416-T1 在“删除后读取 404”这一步失败（实际返回 200）。根因在存储层：meta() / getMeta 不过滤 deleted_at
+- 下一步：等 Q80 答复。① 修存储层后重跑 T1，提交，跑 relay check；② 如果改 T1，就按答复修改测试后提交
+- 桩：无
+- 上报单 / 阻塞：Q80
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：bb8cc1f（领取）/ 未推送；工作树有 3 个文件未提交
+
+## 2026-12-07 20:33 · B.04.16 · anydoor-backend · 领取
+- 依据：设计仓库提交 22b8975（docs/relay/B.04.16.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.04.16.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-07 20:07 · m1-api · anydoor-frontend（评审者） · 片级复核
+- 依据：docs/relay/m1-api.review.md 第五轮；Q78、Q79
+- 完成：第五轮片级复核（只读），结论不通过
+- 进行中：无
+- 下一步：等设计方答复 Q78、Q79，再复核
+- 桩：无新增
+- 上报单 / 阻塞：Q79（E.16.08 未交付；B.04.01 HTTP /restore 缺；四个领取提交越界；Q65、Q69、E.10.08 ⑥ 未决）
+- relay check：本轮没有重跑（验证者：无）
+- 评审：docs/relay/m1-api.review.md 第五轮，不通过（评审者：anydoor-frontend）
+- 提交 / 推送：本条与评审文件同一次提交 / 未推送（按规定不推送）
+
+## 2026-12-07 19:47 · E.16.08 · anydoor-frontend（评审者/验证者） · 复评
+- 依据：K436、K437（9c45db6，docs/relay/E.16.08.json）；Q75、Q76、Q77
+- 完成：复评 5688858、d6350db；取代 d89e08b 的旧结论
+- 进行中：无
+- 下一步：本叶独立评审通过；m1-api 整片门禁（含 ⑦ 的 web 超时）由设计方另行处理
+- 桩：无新增
+- 上报单 / 阻塞：无；⑦ 不通过（纽约时区那一轮 zh W10-T14 5000ms 超时），按 Q77/K435 记为外部既有失败，不阻塞本叶
+- relay check：HEAD 50a0178 完整运行 exit=1；①–⑥ 通过（⑤ 3/3），⑦ 不通过；race ok 61.421s（协调方独立复跑 ok 141.611s），vet、gofmt exit=0（验证者：anydoor-frontend）
+- 评审：docs/relay/E.16.08.review.md，9 行全部符合（第 9 行为外部门禁失败已知且不阻塞本叶），本叶独立评审通过（评审者：anydoor-frontend）
+- 提交 / 推送：本条与评审文件同一次提交 / 未推送（按规定不推送）
+
+## 2026-12-07 19:15 · E.16.08 · anydoor-frontend（评审者/验证者） · 评审
+- 依据：设计仓库提交 8aaf52f（K436，docs/relay/E.16.08.json）；Q75、Q76
+- 完成：对照任务包逐条评审 eacf048、be4a093、4095986
+- 进行中：无
+- 下一步：m1-api 整片门禁由设计方统一安排
+- 桩：跨叶 docs/relay/B.06.00.review.md 已由设计方登记进 E.16.08 stubs；本次没有新增
+- 上报单 / 阻塞：无（Q75 按 K436 采用不导出的 errManagerClosing）
+- relay check：`relay check E.16.08 --no-build` ①–⑦ 通过，⑤ 3/3，⑦ 按参数跳过；`go test -race ./engine/run/...` exit=0，`go vet ./engine/run ./engine` exit=0，gofmt 无输出（验证者：anydoor-frontend）
+- 评审：docs/relay/E.16.08.review.md，9 行全部符合（评审者：anydoor-frontend）
+- 提交 / 推送：本条与评审文件同一次提交 / 未推送（按规定不推送）
+
+## 2026-12-07 18:58 · B.06.00 · anydoor-frontend（评审者/验证者） · 评审
+- 依据：设计仓库提交 90aa7c7（docs/relay/B.06.00.json）；K434/Q63
+- 完成：对照实施卡逐条评审 9219f6a（GraphService.Restore 与 T3 恢复断言）和 0386b3a（E.07.07 前置登记）
+- 进行中：无
+- 下一步：m1-api 整片门禁由设计方统一安排
+- 桩：无新增
+- 上报单 / 阻塞：无
+- relay check：本次未跑（按派单要求）；定向 `go test -run TestB0600T3 ./internal/app/graph/...` exit=0，`go test ./internal/app/...` exit=0，`go vet ./internal/app/...` exit=0，`gofmt -l internal/app` 无输出（验证者：anydoor-frontend）
+- 评审：docs/relay/B.06.00.review.md，8 行全部符合（评审者：anydoor-frontend）
+- 提交 / 推送：本条与评审文件同一次提交 / 未推送（按规定不推送）
+
+## 2026-12-07 18:52 · E.16.08 · anydoor-backend · 交付
+- 依据：设计仓库提交 8aaf52f（K436，docs/relay/E.16.08.json，`relay start E.16.08 --resume --accept-docs` ACCEPT_EXIT=0）
+- 完成：实施卡全部条目；测试用例 E1608-T1、T2、T3。Manager 加 closing 标志和在途 Start 计数（与 runs 同锁），新增 Shutdown(ctx)；关闭后 Start 返回包内 errManagerClosing，不新增错误码（Q75）；Engine.Close 的运行等待段改为 e.runs.Shutdown(wctx)。T3 用 gateStore 包装 Store.Tx，让真实的 Start 卡在提交后、句柄登记前。T1/T3 按 Q76/K436 断言 Done 已关闭、持久化运行仍为 running（B.01 §4）
+- 进行中：无
+- 下一步：等前端线独立验证和评审（docs/relay/E.16.08.review.md）；m1-api 整片门禁留到最后
+- 桩：无
+- 上报单 / 阻塞：无。Q75：设计方答复保留导出的 ErrShuttingDown，协调方要求不导出，实际实现为不导出的 errManagerClosing，请设计方确认
+- relay check：`go run ./tools/relay check E.16.08 --no-build` exit=0，①–⑥ 通过，⑤ 覆盖 3/3，⑦ 已跳过；`go test -count=1 -race ./engine/run/...` exit=0；`go test -count=1 ./engine/...` exit=0；`go vet ./engine/run ./engine` exit=0；gofmt 无输出（验证者：实施者自查，待另一方验证）
+- 评审：未开始
+- 提交 / 推送：eacf048（实现）、be4a093（测试）加本记录的提交 / 未推送（按规定不推送）
+
+## 2026-12-07 18:27 · E.16.08 · anydoor-backend · 领取
+- 依据：设计仓库提交 90aa7c7（docs/relay/E.16.08.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/E.16.08.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-07 17:15 · B.06.00/E.01.01 · anydoor-backend · 续领（接受 K434 新依据）
+- 依据：设计仓库 `ee0fb63`；B.06.00 改动 6 份（B.04.01、B.04.02、B.06.00、B.06.01、E.01.01、E.07.01），E.01.01 改动 3 份（B.06.01、E.01.01、E.07.01）；任务包已重新生成
+- 完成：领取 JSON 提交 `c62f687`（B.06.00）、`52b6475`（E.01.01）；Q70 解除
+- 进行中：无
+- 下一步：领取 E.07.07（m1-store-restore）并实施；通过后领取 E.16.08（m1-run-shutdown）；Q62/Q64 代码保留，按新任务包重跑单叶检查
+- 桩：同片只读前置 stubs 不变
+- 上报单 / 阻塞：无（Q70 已解除）
+- relay check：未跑（等 E.07.07/E.16.08）
+- 评审：无新增
+- 提交 / 推送：本条记录（同一次提交带上前端线 17:10 那条未提交的记录）/ 未推送
+
+## 2026-12-07 17:10 · W.03.02/W.06.01/W.06.06 · anydoor-frontend · 续做（阻塞）
+- 依据：设计仓库 `7fd2597`（K434）；三叶 `relay diff` exit=0；`relay start --resume --accept-docs` exit=1（设计目录有未提交文件 B.06.00_产品层入口.md、B.04.01_graphs_图.md，HEAD `6e32c79`）
+- 完成：Q68 编号整理，W0601-T14 合并为唯一编号测试组（`78349ca`）
+- 进行中：无
+- 下一步：设计仓库提交后重跑三叶 start --resume --accept-docs，核对任务包 T14 口径，闭环 Q68，写 §5 最终结论
+- 桩：无变化
+- 上报单 / 阻塞：沟通.md Q68（待闭环）；设计仓库未提交文件（同后端 Q70）
+- relay check：未跑（等新依据）；pnpm test / vitest / lint / test:ids 均 exit=0（验证者：anydoor-frontend）
+- 评审：无新增
+- 提交 / 推送：`78349ca` / 未推送（推送由设计方做）
+
+## 2026-12-07 17:06 · B.06.00/E.01.01 · anydoor-backend · 续领（阻塞）
+- 依据：设计仓库 `7fd2597`（K434）；`relay diff B.06.00`、`relay diff E.01.01` exit=0
+- 完成：无；两叶领取 JSON 未变
+- 进行中：无
+- 下一步：设计仓库提交后续领 B.06.00、E.01.01（--accept-docs）并提交 JSON；再领 E.07.07（m1-store-restore）、E.16.08（m1-run-shutdown）
+- 桩：同片只读前置 stubs 不变
+- 上报单 / 阻塞：沟通.md Q70：sj 仓库在 7fd2597 之后有 4 个未提交文件（交接说明.md、E.01.01、E.07.01、接力日志.md），relay start exit=1
+- relay check：未跑（等新依据）
+- 评审：前端评审者已复核 Q62/Q64（f9c3ad6）
+- 提交 / 推送：本条记录 / 未推送
+
+## 2026-12-07 16:00 · m1-api（B.04.02/B.04.01） · anydoor-backend · 续做（Q62/Q64 复核补缺）
+- 依据：各叶 docs/relay/*.json 未变；沟通.md §6 第 732、734 行
+- 完成：Q62④ B0402-T2 翻页用例（limit=1 顺游标，无重复、无漏项、不停滞、顺序一致）
+- 进行中：无
+- 下一步：前端评审者复核 m1-api.review.md #8、#11、#16；设计方答 Q69，处理 Q63、Q65+Q66；之后串行跑 m1-api 整片检查
+- 桩：同片只读前置 stubs 不变
+- 上报单 / 阻塞：Q69（新增，“若干”兜底涉及文案契约）；Q63、Q65、Q66
+- relay check：本次未跑；定向 vet/test exit=0（internal/api、internal/app/ops、internal/app/session）
+- 评审：待前端复核
+- 提交 / 推送：本次 test(B.04.02) 提交与本条记录 / 未推送
+
+## 2026-12-07 15:47 · m1-api（B.04.01/B.06.00/B.06.01/E.01.01） · anydoor-backend · 续做（Q62–Q66 推荐与实施）
+- 依据：各叶 docs/relay/*.json 未变；推荐写在沟通.md §6「Q62–Q66 实施者推荐」
+- 完成：Q64② a178d7a（B0401-T3 断言 PATCH 409 带 head/missed_ops/conflicts，实现不用改）；Q62 9437961（History 的 actor 只接受 kind:id 并精确匹配，B0600-T4 补三条）；Q64① 981fb5a（B0601-T2 断言 detach 靠 graph_detached 表达清空）
+- 进行中：无
+- 下一步：前端评审者复核 m1-api.review.md #6、#14、#8、#11、#16；设计方按 §6 处理 Q63（GraphRepo.Restore 存储修复片）、Q65+Q66（E.16.07 R21 修复片：Manager.Shutdown 加阻塞执行器的等待用例；B0600-T5 夹具同步）；之后串行跑 m1-api 整片检查
+- 桩：同片只读前置 stubs 不变
+- 上报单 / 阻塞：Q63、Q65、Q66 需要设计卡边界（见 §6），不在本叶白名单
+- relay check：本次未跑（片内不重复门禁）；定向 vet 和 go test 都是 exit=0：internal/api、internal/app/ops、internal/app/session
+- 评审：待前端复核
+- 提交 / 推送：a178d7a、9437961、981fb5a、本条记录 / 未推送
+
+## 2026-12-07 15:25 · m1-api（B.04.01/B.04.02/B.06.00/B.06.01/E.01.01） · anydoor-backend · 续做（核对，阻塞）
+- 依据：各叶 docs/relay/*.json 未变；relay status exit=0（HEAD 4013365，工作区干净）
+- 完成：无新代码。核对 Q62–Q66 的设计方答复仍为空
+- 进行中：无
+- 下一步：① 前端评审者复核 m1-api.review.md #6（OpsService 已交付）、#14（B.04.02 T1 已回补 7de7550）并按 R18 标记；② 设计方把 B.06.00.json 改为 delivered 并写 head；③ 等用户裁决 Q62–Q66 后按答复返工
+- 桩：同片只读前置 stubs 不变
+- 上报单 / 阻塞：Q62（#16）、Q63（#10）、Q64（#8、#11）、Q65、Q66（E.01.01 #4），均待用户决定
+- relay check：本次未跑（无代码改动，不重复门禁）
+- 评审：未决项见 docs/relay/m1-api.review.md #4/#6/#8/#10/#11/#14/#16
+- 提交 / 推送：本条记录提交 / 未推送
+
+## 2026-12-07 10:16 · E.01.01 · 设计方代表 · Close 顺序返工跟进
+- 依据：设计仓库提交 `9779be9`（`docs/relay/E.01.01.json`）；生成任务包 `.relay/tasks/E.01.01.md`
+- 完成：`8dffff2` 实现 Close 等待活动运行（最多 10 秒）；评审 `05a3791` 指出快照先于 cancel 的漏等窗口；`47e67cf` 改为先 cancel 停止派发，再查询并等待活动运行。前端评审者 `2ac2549`、`abc071b` 复核了实现及写入路径，并确认当前测试不能证明 Close 调用时仍有活动运行。
+- 进行中：`E01-T4 关闭等在飞运行退出` 可能在 Close 前已结束且借用了实例隔离用例编号（Q65）；并发 `Manager.Start` 仍可能在 Close 查询后提交或在句柄登记前被跳过（Q66，超出本叶白名单）
+- 下一步：等待 Q65 测试策略/编号及 Q66 运行管理器修复归属；再补测试、独立复核并跑 E.01.01 单叶检查，之后才考虑 m1-api 片级门禁
+- 桩：同片前置 stubs 不变
+- 上报单 / 阻塞：Q65、Q66（工作备忘 §7 与沟通.md §6）；不改 engine/run，不把 #4 标为已处理
+- relay check：本次未跑。implementer 定向 race 测试和 vet 通过，但 E.01.01 最终验收及 m1-api 片级检查受 Q65/Q66 阻塞
+- 评审：#4 仍为有疑问（Q65、Q66），评审者 anydoor-frontend；评审记录见 `docs/relay/m1-api.review.md`
+- 提交 / 推送：`47e67cf`（代码）、`6053114`（接力记录）、`abc071b`（评审）/ 未推送
+
+## 2026-12-07 05:39 · B.04.02 · 设计方代表 · T6 返工验收
+- 依据：续领时生成的 `.relay/tasks/B.04.02.md`；`docs/relay/B.04.02.json` 领取记录未变化
+- 完成：`1f3b377` 强化 B0402-T6：撤销他人 Op 必须返回 HTTP 200 且 `applied` 为非 nil 空数组；`827c590` 前端评审者按 R18 标记第 15 项已处理
+- 进行中：B.04.02 单叶门禁通过；第 16 项 History actor/cursor 语义仍有疑问（Q62），m1-api 片未完成
+- 下一步：按 Q62 的裁决补齐历史查询语义/测试后再做片级验收
+- 桩：父方登记的同片只读前置 stubs
+- 上报单 / 阻塞：Q62（待用户决定），暂不改 History 语义
+- relay check：`go run ./tools/relay check B.04.02` exit=0，①–⑦ 全通过，⑤ 4/4；生成代码 0 改动、golangci-lint 0 issues、Go 全仓与 web 测试通过（验证者：设计方代表）
+- 评审：`docs/relay/m1-api.review.md` 第 15 项已处理；第 16 项仍有疑问（评审者：anydoor-frontend）
+- 提交 / 推送：`827c590`（评审）、`1f3b377`（测试）/ 未推送
+
+## 2026-12-07 05:39 · B.06.00 · 设计方代表 · 最终单叶验证
+- 依据：设计仓库提交 37b2b97（`docs/relay/B.06.00.json`，base `9e2d8f5`）；K431/K432
+- 完成：`c8de19a` 消除运行测试 QF1001；`8e61c2a` 前端评审者确认 De Morgan 化简等价；B0600-T5 的 K432/K8 返工已收录
+- 进行中：本叶 `relay check` 通过，m1-api 整片仍有未决评审，不进入片级验收
+- 下一步：处理剩余评审与 Q62 后，再串行跑 m1-api 整片检查
+- 桩：父方登记的同片只读前置 stubs
+- 上报单 / 阻塞：Q62 等待决定；其余未决项见 `docs/relay/m1-api.review.md`
+- relay check：`go run ./tools/relay check B.06.00` exit=0，①–⑦ 全通过，⑤ 5/5；生成代码 0 改动、golangci-lint 0 issues、depcheck/quirkscheck/typenamecheck 和 Go/web 测试通过（验证者：设计方代表）
+- 评审：RunService K1–K9 与 QF1001 返工已由 anydoor-frontend 复核；m1-api 其他未决项仍保留
+- 提交 / 推送：`8e61c2a`（评审记录）/ 未推送
+
+## 2026-12-07 03:03 · B.06.00 · anydoor-backend · 续做（K8 损坏事件测试确定执行）
+- 依据：设计仓库提交 37b2b97（docs/relay/B.06.00.json，claimed，head 空，base 9e2d8f5）；前端评审 K8
+- 完成：B0600-T5 的损坏事件用例改为确定执行。memstore 只编码、不校验 Data，所以坏事件应该能写入；写入失败时 t.Fatalf 报测试前提不成立；写入成功后断言 NodeDetail 返回带 seq=<实际 seq> 和 llm.call 的解码错误
+- 进行中：无
+- 下一步：所有返工完成后由设计方重开领取、登记 stubs，再串行跑一次 relay check 和片级 ⑦；head 应指向最终功能段（当前为 dc07825）
+- 桩：父方登记的同片只读前置 stubs，本叶没有修改
+- 上报单 / 阻塞：无
+- relay check：本次没跑。旧的七项通过用的是旧范围，不覆盖后来的授权、竞态、K432、K8 改动。gofmt 无输出，vet exit=0，T5 -count=3 exit=0，`go test ./internal/app/...` exit=0（验证者：anydoor-backend 自查）
+- 评审：待前端复核 K8
+- 提交 / 推送：dc07825 / 未推送
+
+## 2026-12-07 02:55 · B.06.00 · anydoor-backend · 交付（K432 返工）
+- 依据：设计仓库提交 37b2b97（docs/relay/B.06.00.json，claimed，head 空，base 9e2d8f5）；K432；沟通.md Q58
+- 完成：List 授权过滤后允许短页/空页，沿用原始游标；NodeDetail 按规范执行键筛选事件，费用只累加 llm.call；夹具改为合法 WsRef、执行键、枚举；T5 追加 K432 分页、隔离、费用断言；控制竞态 d67a4b5 保留
+- 进行中：无
+- 下一步：前端实例独立复核；整片 ⑦ 一次
+- 桩：父方登记的同片只读前置 stubs，本叶没有修改
+- 上报单 / 阻塞：无
+- relay check：本次未跑（按指示，留给整片 ⑦）；gofmt 无输出、vet exit=0、T5 -count=3 exit=0、`go test ./internal/app/...` exit=0（验证者：anydoor-backend 自查）
+- 评审：待前端独立复核
+- 提交 / 推送：4aecf1e、336c477 / 未推送（合并和推送由设计方做）
+
+## 2026-12-07 02:31 · B.06.00 · anydoor-backend · 续做（控制竞态修复）
+- 依据：设计仓库提交 99cb1ce（docs/relay/B.06.00.json，仍为 delivered/head=c6356017，等 K432 重开）；K431
+- 完成：runs 包内 controller 接缝；Done 检查后控制错误归一（ctx 原样、取消原因→ErrBadRequest、其余→ErrRunState 保留原错误链）；确定性测试 TestB0600T5ControlRace
+- 进行中：无
+- 下一步：等 K432：重开本叶（claimed、head 置空），覆盖返工段，记录授权范围与原片以来改动归属，再串行跑 relay check；Q58 答复后做 List 分页锁定测试、cost_micros
+- 桩：无
+- 上报单 / 阻塞：Q58 等 K432
+- relay check：本次未跑（按指示）；旧通过基于旧范围，不算最终验证。gofmt 无输出、vet exit=0、T5 -count=3 exit=0、`go test ./internal/app/...` exit=0（验证者：anydoor-backend 自查）
+- 评审：未开始
+- 提交 / 推送：d67a4b5 / 未推送（合并和推送由设计方做）
+
+## 2026-12-07 02:21 · B.06.00 · anydoor-backend · 续做（Start 授权与测试清理修复）
+- 依据：设计仓库提交 99cb1ce（docs/relay/B.06.00.json）；K431
+- 完成：Start 先判 run.start，拒绝时不建运行；T5 补未授权 Start 用例；openApp 清理先取消活动运行并等 Done，再关 app/store/blob
+- 进行中：控制竞态确定性测试（runs 包内 controller 接缝）、List 分页过滤的锁定测试
+- 下一步：做上面两项；把 List 不满页、NodeDetail cost_micros 写进沟通.md §6
+- 桩：无
+- 上报单 / 阻塞：待写 §6（List 不满页、cost_micros 来源）；Q56/Q57 仍待答
+- relay check：02:23 串行重跑 exit=0，①–⑦ 通过，⑤ 覆盖 5/5（日志 .relay/backend_check_B0600_0223.log）；gofmt、vet、T5、`go test ./internal/app/...` 都 exit=0（验证者：anydoor-backend 自查，待前端独立复核）
+- 评审：未开始
+- 提交 / 推送：1e0fe3f / 未推送（合并和推送由设计方做）
+
+## 2026-12-07 02:06 · B.06.00 · anydoor-backend · 交付（K431 RunService）
+- 依据：设计仓库提交 99cb1ce（docs/relay/B.06.00.json）；K431；沟通.md Q56
+- 完成：实施卡 `internal/app/runs/`：RunService 的 Start/List/Get/Pause/Resume/Cancel/Nodes/NodeDetail，授权判定和错误归一；`app.go` 加 Runs() 入口；测试用例 B0600-T5 通过（T1–T4 保持通过）
+- 进行中：无
+- 下一步：B.04.03 可以改走 App.Runs() 做 HTTP 适配；等另一方验证和评审
+- 桩：无
+- 上报单 / 阻塞：无新增；Q56/Q57 仍待答（m1-api.review.md、B.04.02.json 不在本叶提交）
+- relay check：通过，七项全过，⑤ 覆盖 5/5（验证者：anydoor-backend 自查）
+- 评审：未开始
+- 提交 / 推送：7dcde6d + 本条记录提交 / 未推送（合并和推送由设计方做）
+
+## 2026-12-06 19:35 · B.04.02 · anydoor-backend · 交付（回补 T1）
+- 依据：设计仓库提交 efec285（docs/relay/B.04.02.json）；K428、K429；B.06.00 OpsService（c0200d6）
+- 完成：POST ops 提交；历史、撤销、重做、撤回改走 App.Ops；空撤销返回 200 加空 applied；node_locked、estopped、forbidden、bad_request 判断和 409 详情；测试用例 B0402-T1、T2、T3、T6 通过
+- 进行中：无
+- 下一步：等 Q57、Q56 答复；423 的端到端用例等 M3 急停入口
+- 桩：internal/api/errors.go、routes.go（只做了追加）
+- 上报单 / 阻塞：沟通.md Q57（relay ① 跨叶混入、423 验证方式）；Q56
+- relay check：不通过，① 报 c0200d6 的 4 个 internal/app 文件越界；②–⑦ 通过，⑤ 覆盖 4/4（验证者：anydoor-backend 自查）
+- 评审：未开始
+- 提交 / 推送：7de7550 + 本条记录提交 / 未推送（合并和推送由设计方做）
+
+## 2026-12-06 19:30 · B.06.00 · anydoor-backend · 交付（K429 修复范围）
+- 依据：设计仓库提交 b19a5f3（docs/relay/B.06.00.json）；K429；沟通.md Q55、Q56
+- 完成：实施卡 T4：`internal/app/ops/`（OpsService：Submit/History/Undo/Redo/RevertOp 显式 actor，HistoryQuery，Normalize 归一 node_locked/estopped/forbidden/bad_request/conflict，无可撤销返回成功空 applied）；`app.go` 加 Ops() 入口和具名错误转出；`internal/app/runs/` 预留 RunService、RunQuery、NodeQuery 和运行错误；测试用例 B0600-T4 通过
+- 进行中：无
+- 下一步：回补 B.04.02：History/Undo/Redo/Revert 改走 App.Ops，补 Submit 和 B0402-T1、空撤销、node_locked/estopped/forbidden 错误映射，然后跑 relay check
+- 桩：无
+- 上报单 / 阻塞：沟通.md Q56（RunService 实现放在哪个叶子、review 文件由谁提交，待答）
+- relay check：未跑，等 B.04.02 回补以后一起跑（验证者：—）。`go test -count=1 ./internal/app/...`、`go vet ./internal/app/...` 通过（用户验证）
+- 评审：未开始
+- 提交 / 推送：本次提交 / 未推送（合并和推送由设计方做）
+
+## 2026-12-06 19:19 · B.06.00 · anydoor-backend · 续做（接受依据 b19a5f3）
+- 依据：设计仓库提交 b19a5f3（docs/relay/B.06.00.json）；K429；沟通.md Q55
+- 读过的改动：B.06.00_产品层入口.md §4：OpsService 的 Submit/History/Undo/Redo/RevertOp 显式接收 `gen.Actor`；History 改用产品层 `HistoryQuery{Branch, Actor, Cursor, SinceVersion, Limit}`，不新增 `gen.OpQuery`；预留 `RunService`（Start/List/Get/Pause/Resume/Cancel/Nodes/NodeDetail）、`RunQuery`、`NodeQuery` 及 ErrRunNotFound/ErrRunState/ErrRunUnsupported/ErrRunInvalid 与 Is*；依据文档集新增 B.04.03_runs_运行.md
+- 处理：接受；Q55 按方案 A 关闭。接受前已把工作区改动暂存到 stash@{0}（R12），提交本记录后恢复，并按新签名核对 `internal/app/ops/`、`internal/app/runs/`、`app.go`
+- 进行中：实施卡 T4（OpsService）与 RunService 预留
+- 下一步：恢复 stash，对齐签名，补 runs 产品层测试，跑 `go test ./internal/app/...` 和 relay check B.06.00，提交；再回补 B.04.02 T1。B.04.03 暂不领取
+- 桩：无
+- 上报单 / 阻塞：无（stash 中有 `docs/relay/m1-api.review.md`，不在本叶白名单，单独留出待设计方确认）
+- relay check：未跑（接受依据前的通过结果作废）（验证者：—）
+- 评审：未开始
+- 提交 / 推送：本条记录提交 / 未推送（合并和推送由设计方做）
+
+## 2026-12-06 18:48 · B.06.00 · anydoor-backend · 续做（阻塞）
+- 依据：设计仓库提交 cb2f55c（docs/relay/B.06.00.json）
+- 完成：无
+- 进行中：停在实施卡 T4。§4 的 OpsService 用了不存在的 `gen.OpQuery`，方法签名也不带 actor，而 internal/app 拿不到调用方
+- 下一步：Q55 答复后实现 `internal/app/ops/` 和 B0600-T4，跑 relay check B.06.00，再回补 B.04.02 的 T1
+- 桩：无
+- 上报单 / 阻塞：沟通.md Q55
+- relay check：未运行（没有代码改动）
+- 评审：未开始
+- 提交 / 推送：本条记录提交 / 未推送
+
+## 2026-12-06 18:45 · B.06.00 · anydoor-backend · 续做（接受依据）
+- 依据：设计仓库提交 cb2f55c（docs/relay/B.06.00.json）；K428；沟通.md Q53、Q54
+- 读过的改动：B.06.00_产品层入口.md 新增 OpsService（Submit/History/Undo/Redo/RevertOp）、ErrNodeLocked/ErrEstopped/ErrForbidden/ErrBadRequest 与 Is*、白名单加 `internal/app/ops/`、测试 B0600-T4；无可撤销归一为成功空 applied；GraphConflictDetails 由产品层构造
+- 处理：接受；在 `internal/app/ops/` 实现，`app.go` 只加入口和具名错误转出；internal/api 不 import engine/op
+- 进行中：实施卡 T4（OpsService）
+- 下一步：实现并测试 OpsService，relay check B.06.00；再回补 B.04.02 T1 与错误映射
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未跑（验证者：—）
+- 评审：未开始
+- 提交 / 推送：本条记录提交 / 未推送（合并和推送由设计方做）
+
+## 2026-12-06 18:27 · B.04.02 · anydoor-backend · 交付（部分，T1 阻塞）
+- 依据：设计仓库提交 efec285（docs/relay/B.04.02.json）；K428；用户对 Q54 的决定（方案 A）
+- 完成：GET ops 历史、POST undo、POST redo、POST ops/{op_id}/revert；routes.go 加 4 条路由；errors.go 追加 node_locked→403、estopped→423；测试用例 B0402-T2、T3、T6 通过
+- 进行中：B0402-T1 POST ops 提交和 Op 具名错误判断，等 B.06.00 的 OpsService（K428）
+- 下一步：OpsService 到位后补 T1；空撤销改成 200 加空 applied；接上 node_locked、estopped 的判断函数；历史改走服务；ops_test.go 不再直接 import engine/op
+- 桩：internal/api/errors.go、routes.go、server.go（只许追加）
+- 上报单 / 阻塞：沟通.md Q54（已答复）；Q53（RunService 补充待答）；Q52
+- relay check：不通过，⑤ 缺 B0402-T1（覆盖 3/4）；①–④、⑥、⑦ 通过（验证者：anydoor-backend 自查）
+- 评审：未开始
+- 提交 / 推送：67b8ee9 + 本条记录提交 / 未推送（合并和推送由设计方做）
+
+## 2026-12-06 18:19 · B.04.02 · anydoor-backend · 续做（部分完成，阻塞）
+- 依据：设计仓库提交 efec285（docs/relay/B.04.02.json）；按 K428 先做不依赖产品服务的部分
+- 完成：GET ops 历史、POST undo、POST redo、POST ops/{op_id}/revert（internal/api/ops.go），routes.go 加 4 条路由，errors.go 追加 node_locked→403、estopped→423；测试用例 B0402-T2、T3、T6 通过
+- 进行中：B0402-T1 和 POST ops 提交等 B.06.00 的 OpsService（K428）；改动都在工作区，没有提交
+- 下一步：Q54 答复后决定部分提交还是等一次做完；OpsService 到位后补 T1，空撤销改成 200 加空 applied，接上 node_locked、estopped 的判断函数，历史改走服务，ops_test.go 不再直接 import engine/op
+- 桩：internal/api/errors.go、routes.go、server.go（只许追加）
+- 上报单 / 阻塞：沟通.md Q54；Q53（RunService 补充待答）；Q52
+- relay check：不通过，⑤ 缺 B0402-T1（覆盖 3/4）；①–④、⑥、⑦ 通过（验证者：anydoor-backend 自查）
+- 评审：未开始
+- 提交 / 推送：HEAD 3b2897b，本次没有提交 / 未推送（等 Q54）
+
+## 2026-12-06 18:10 · B.04.02 · anydoor-backend · 续做（阻塞，补充 B.04.03）
+- 依据：设计仓库提交 efec285（docs/relay/B.04.02.json）
+- 完成：无
+- 进行中：仍停在实施卡第 1 条；核对 B.04.03 后发现同类阻塞（App 没有 Runs 服务，run.StartRequest 和运行错误都在 engine/run），没有领取 B.04.03
+- 下一步：Q53 答复后实施 B.04.02；期间只读核对 B.04.06、B.04.07 能否先做
+- 桩：internal/api/errors.go、routes.go、server.go（只许追加）
+- 上报单 / 阻塞：沟通.md Q53（已补 RunService）；Q52 ②
+- relay check：未运行（没有代码改动）
+- 评审：未开始
+- 提交 / 推送：本条记录提交 / 未推送
+
+## 2026-12-06 18:06 · B.04.02 · anydoor-backend · 续做（阻塞）
+- 依据：设计仓库提交 efec285（docs/relay/B.04.02.json）；stubs errors.go、routes.go、server.go（bcd11a6，K425）
+- 完成：无
+- 进行中：停在实施卡第 1 条。internal/api 只能 import engine 根包；提交、撤销、重做、撤回需要 op.Batch/op.Commit 和 op.ErrNothingToUndo/ErrNodeLocked/ErrEstopped，internal/app 没有 Ops 服务和这些具名错误
+- 下一步：Q53 答复后实施 B0402-T1、T2、T3、T6；期间看 B.04.03 是否可先做
+- 桩：internal/api/errors.go、routes.go、server.go（只许追加）
+- 上报单 / 阻塞：沟通.md Q53；Q52 ②（GraphConflictDetails）。另：B.04.01 18:00 完整 relay check 七项全部通过（W10-T14 3542ms），更正 8f8f851 里“⑦ 不通过”
+- relay check：未运行（没有代码改动）
+- 评审：未开始
+- 提交 / 推送：本条记录提交 / 未推送
+
+## 2026-12-06 18:04 · B.04.02 · anydoor-backend · 领取
+- 依据：设计仓库提交 efec285（docs/relay/B.04.02.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.04.02.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-06 18:00 · B.04.01 · anydoor-backend · 交付（⑦ 见 Q47/K404）
+- 依据：设计仓库提交 6db5d06（docs/relay/B.04.01.json）；stubs 含 errors.go、routes.go、server.go 及 B.06.00 前置文件（ffcc266，Q52）
+- 完成：实施卡 M1 范围；测试用例 B0401-T1、T2、T3、T6（只测删除）、T7，以及 404/409/422/500 失败用例（7c63c23）
+- 进行中：无
+- 下一步：B.04.01 等整片独立验证和交叉评审；B.04.02 等登记 routes.go/server.go/errors.go stubs 后领取
+- 桩：internal/api/errors.go、routes.go、server.go（只许追加）
+- 上报单 / 阻塞：GraphConflictDetails 留给产品图服务后续增强；Restore 和 T6 恢复部分留给存储修复片（Q49）
+- relay check：①–⑥ 通过，⑤ 5/5；⑦ 不通过，唯一失败是 web W10-T14 并行超时（relay 内 5264ms、单独 build -check 7971ms，上限 5000ms）；单独 vitest 三次 exit=0（1882/1428/1375ms），按 Q47/K404 记录，未改 web（验证者：anydoor-backend 自查，等独立验证）
+- 评审：未开始
+- 提交 / 推送：本条记录提交 / 未推送
+
+## 2026-12-06 17:46 · B.04.01 · anydoor-backend · 续做（等 Q52）
+- 依据：设计仓库提交 6db5d06（docs/relay/B.04.01.json）；stubs errors.go、routes.go、server.go；产品层图服务按 K427（B.06.00，1c8744b）
+- 完成：经 App.Graphs 实现 GET/POST /graphs、GET/PATCH/DELETE /graphs/{id}、GET /graphs/{id}/validate；errors.go 只追加 not_found、graph_conflict 409、invalid_graph 422；测试 B0401-T1、T2、T3、T6（只测删除）、T7，以及 404/409/422/500 失败用例
+- 进行中：无
+- 下一步：Q52 答复后重跑 relay check；Restore 和 T6 的恢复部分等存储修复片（Q49）；graph_conflict 的 details（GraphConflictDetails）还没填，要等产品层导出冲突详情
+- 桩：internal/api/errors.go、routes.go、server.go（只许追加）
+- 上报单 / 阻塞：沟通.md Q52（① 把 B.06.00 的文件算进来了）、Q49（Restore）
+- relay check：② 到 ⑦ 通过（⑤ 5/5）；① 不通过（internal/app/app.go、internal/app/graph/*，属于 B.06.00）（验证者：anydoor-backend 自查）
+- 评审：未开始
+- 提交 / 推送：7c63c23 / 未推送
+
+## 2026-12-06 17:39 · B.06.00 · anydoor-backend · 交付（图服务修复范围）
+- 依据：设计仓库提交 efec285（docs/relay/B.06.00.json）
+- 完成：internal/app/graph（List/Create/Get/PatchTitle/Delete/Validate，Normalize 归一为 ErrNotFound/ErrConflict/ErrInvalidGraph，原错误仍在链上）；app.go 导出 Graphs()、具名错误、IsNotFound/IsConflict/IsInvalidGraph、GraphHead 和类型别名；测试 B0600-T1、T2、T3
+- 进行中：无
+- 下一步：回到 B.04.01，经 App.Graphs 补 T1、T3 和 404/409/422 映射
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：全部通过（⑤ 3/3）（验证者：anydoor-backend 自查）
+- 评审：未开始
+- 提交 / 推送：1c8744b / 未推送
+
+## 2026-12-06 17:33 · B.06.00 · anydoor-backend · 续做（接受新依据）
+- 依据：设计仓库提交 efec285（docs/relay/B.06.00.json，0fa1252）；改过 1 份：B.06.00_产品层入口.md（K426/K427）
+- 读过的改动与处理：§2 写明图服务在本叶修复范围；§4 新增 ErrNotFound、ErrConflict、ErrInvalidGraph、GraphService（List/Create/Get/PatchTitle/Delete/Validate）和 App.Graphs()；白名单加 internal/app/graph/（只许新建文件）；新增 B0600-T3 图服务错误出口。处理：照新依据实现，engine/ 和 internal/api/ 不动，depcheck 不改
+- 完成：无
+- 进行中：实施卡新增部分（internal/app/graph/，以及 app.go 里的 Graphs 和具名错误）
+- 下一步：补完 B0600-T3 后回到 B.04.01，通过 App.Graphs 补 T1、T3 和 404/409/422 映射
+- 桩：无
+- 上报单 / 阻塞：无（Restore 仍等存储修复片，属于 B.04.01）
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：0fa1252 / 未推送
+
+## 2026-12-06 17:20 · B.04.01 · anydoor-backend · 续做（错误映射阻塞）
+- 依据：设计仓库提交 6db5d06（docs/relay/B.04.01.json）；relay diff 显示依据未变，不需要 --accept-docs；stubs errors.go（dc6b60e）、routes.go、server.go（d5d3417）
+- 完成：核对 K426 授权的四类映射。bad_request 400 已有映射，T2 已测标题超长、未知字段、非法 version；本次没有改代码
+- 进行中：无
+- 下一步：K426 产品层图服务修复片导出具名错误或判断函数后，在 errors.go 追加 not_found/graph_conflict/invalid_graph 映射并补 404/409/422 断言，同时补 T1 列表、T3 PATCH；存储修复片提供 Restore 后补恢复接口和 T6 恢复部分
+- 桩：internal/api/errors.go、routes.go、server.go（只许追加）
+- 上报单 / 阻塞：沟通.md Q51（op.ErrNotFound/ErrConflict/ErrInvalidGraph、store.ErrNotFound 在 engine 子包，depcheck 只许 internal/api import engine 根包，根包和 internal/app 都没有导出）；Q50/K426；Q49（Restore）
+- relay check：①②③④⑥⑦ 通过；⑤ 不通过（缺 B0401-T1、T3，3/5）；W10-T14 两轮都通过。go vet ./internal/api/ 和 go test -run TestB0401 exit=0（验证者：anydoor-backend 自查）
+- 评审：未开始
+- 提交 / 推送：本条记录提交 / 未推送
+
+## 2026-12-06 17:07 · B.04.01 · anydoor-backend · 续做（部分完成）
+- 依据：设计仓库提交 6db5d06（docs/relay/B.04.01.json）；stubs routes.go、server.go（d5d3417，K425）
+- 完成：POST /graphs、GET /graphs/{id}、DELETE /graphs/{id}、GET /graphs/{id}/validate；Deps 追加 App、Now；测试 B0401-T2、T6（仅删除）、T7
+- 进行中：无
+- 下一步：Q50 答复后做 T1 列表、T3 PATCH、内核错误映射（errors.go 需先登记 stubs）；存储修复片提供 Restore 后补恢复接口和 T6 恢复部分；headVersion 常量改为引用
+- 桩：internal/api/routes.go、internal/api/server.go（K425，只许追加）
+- 上报单 / 阻塞：沟通.md Q49（①已答：另开存储修复片）、Q50
+- relay check：①②③④⑥⑦ 通过；⑤ 不通过（缺 B0401-T1、T3，3/5）（验证者：anydoor-backend 自查）
+- 评审：未开始
+- 提交 / 推送：1c04aa9 / 未推送（推送由设计方做）
+
+## 2026-12-06 17:00 · B.04.01 · anydoor-backend · 续做（部分阻塞）
+- 依据：设计仓库提交 6db5d06（docs/relay/B.04.01.json）；K425 已登记 stubs routes.go、server.go（d5d3417）；设计方口头答复 Q49：Restore 另开存储修复片，errors.go 的本叶映射待登记 stubs
+- 完成：无
+- 进行中：先写 T2（新建、读取）、T7（校验）、T6 删除的成功路径
+- 下一步：等 Q50 答复（internal/api 不能 import engine/**，T1 列表、T3 PATCH、内核错误映射都受影响）；等 errors.go 登记进 stubs；等存储修复片提供 Restore
+- 桩：internal/api/routes.go、internal/api/server.go（K425，只许追加）
+- 上报单 / 阻塞：沟通.md Q49（部分已答）、Q50
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：fc37c5a / 未推送
+
+## 2026-12-06 16:56 · B.04.01 · anydoor-backend · 续做（阻塞）
+- 依据：设计仓库提交 6db5d06（docs/relay/B.04.01.json）；Q48 已答复（K425，方案 A：routes.go、server.go 只许追加）
+- 完成：无
+- 进行中：停在实施卡第 1 条。核对内核能力时发现两处阻塞：① GraphRepo 没有恢复软删除图的方法（engine/store/store.go:41），restore 接口和 T6 做不了；② internal/api/errors.go 不映射内核错误（store.ErrNotFound、op.ErrConflict、op.ErrInvalidGraph 等会落到 500），errors.go 不在白名单里
+- 下一步：等 Q49 答复。答复前可以先做 T1，以及 T2、T3、T7 的成功路径
+- 桩：无（K425 授权的 routes.go、server.go 追加由设计方登记）
+- 上报单 / 阻塞：阻塞：沟通.md Q49
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：见本条之后的文档提交 / 未推送
+
+## 2026-12-06 16:50 · B.04.01 · anydoor-backend · 续做（阻塞）
+- 依据：设计仓库提交 6db5d06（docs/relay/B.04.01.json）
+- 完成：无
+- 进行中：停在实施卡第 1 条。路由要在 internal/api/routes.go 注册、依赖要加进 server.go 的 Deps，但两个文件都不在 relay 白名单里，stubs 也是空的
+- 下一步：等 Q48 答复，之后实施 T1、T2、T3、T6、T7
+- 桩：无
+- 上报单 / 阻塞：阻塞：沟通.md Q48（Q47 已按 K404 口径确认）
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：10418d9（领取）/ 未推送
+
+## 2026-12-06 16:47 · B.04.01 · anydoor-backend · 领取
+- 依据：设计仓库提交 6db5d06（docs/relay/B.04.01.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.04.01.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-06 16:50 · B.06.01 · anydoor-backend · 交付
+- 依据：设计仓库提交 6db5d06（docs/relay/B.06.01.json）
+- 完成：实施卡全部（M1 范围）；测试用例 B0601-T1、T2、T4。T3 归 M3（K403）
+- 进行中：无
+- 下一步：片内继续 B.04.01；B.06.01 等整片独立验证和交叉评审
+- 桩：无
+- 上报单 / 阻塞：Q47（前端 W10-T14 并行跑时超时，与本叶无关）。自主决定：事件在 Store().Tx 里经 AppendSession 写，提交后经 Hub 广播，不用 Engine.Events()（不走事务）
+- relay check：①–⑥ 通过，覆盖 3/3；⑦ 两次都因 web/src/lib/i18n/zh.test.ts W10-T14 超时 5000ms 不通过；单独跑 build -check exit=0，W10-T14 单独跑 3 次都通过（验证者：anydoor-backend 自检，等独立验证）
+- 评审：未开始
+- 提交 / 推送：9c64269 / 未推送
+
+## 2026-12-06 16:28 · B.06.01 · anydoor-backend · 领取
+- 依据：设计仓库提交 6db5d06（docs/relay/B.06.01.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.06.01.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-06 16:30 · B.06.00 · anydoor-backend · 交付
+- 依据：设计仓库提交 6db5d06（docs/relay/B.06.00.json）；K424
+- 完成：实施卡全部；测试用例 B0600-T1、B0600-T2，外加 TestAssetsCopyMatchesSource（副本与源双向逐字节一致，排除 examples/）
+- 进行中：无
+- 下一步：片内继续 B.06.01；B.06.00 等整片独立验证和交叉评审
+- 桩：无
+- 上报单 / 阻塞：Q46 已由 K424 答复。自主决定：副本不带 schema/builtin/messages/messages.go（Go 源文件，不是资产，复制会多出一个重复的包），请设计方确认
+- relay check：通过，七项通过，覆盖 2/2（验证者：anydoor-backend 自检，等独立验证）
+- 评审：未开始
+- 提交 / 推送：c8c3801（资产副本）、d4d0ffd（app 入口）/ 未推送
+
+## 2026-12-06 16:20 · B.06.00 · anydoor-backend · 续做（接受新依据）
+- 依据：设计仓库提交 6db5d06（docs/relay/B.06.00.json）；K424（Q46 答复）
+- 读过的改动：B.06.00 §4 改为 `//go:embed all:schema` 嵌入 internal/app/assets/schema/ 的同步副本，再用 fs.Sub 返回 schema 根；§5 第 2 条写明副本包含根下全部 *.schema.json 和 builtin/、不含 examples/；白名单加 internal/app/assets/schema/；B0600-T1 加副本与源一致性检查。处理：代码按新卡实施，此前没有代码，不用回改
+- 完成：无
+- 进行中：实施卡第 1 条（资产副本、assets.go、assets_test.go）
+- 下一步：assets → app.go、B0600-T1/T2 → relay check → B.06.01
+- 桩：无
+- 上报单 / 阻塞：Q46 已由 K424 答复，无未关闭
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：见本条之后的提交 / 未推送
+
+## 2026-12-06 16:00 · B.06.00 · anydoor-backend · 续做（阻塞）
+- 依据：设计仓库提交 67aacdb（docs/relay/B.06.00.json）
+- 完成：无
+- 进行中：停在实施卡第 1 条（assets.go 的 go:embed）。go:embed 不能嵌入包目录以外的文件，实测 `../*.schema.json` 报 invalid pattern syntax；白名单只有 internal/app/** 下的四个文件，做不出来
+- 下一步：等 Q46 答复（A：schema/ 下放嵌入文件；B：生成器复制到 internal/app/assets/schema/ 再嵌入，推荐；C：设计方另定），答复后写 assets.go、app.go 和 B0600-T1、T2；之后按顺序做 B.06.01、B.04.01/.02/.03/.06/.07/.09、B.05.01/.04、B.02
+- 桩：无
+- 上报单 / 阻塞：阻塞：沟通.md Q46
+- relay check：未运行（没有代码改动）
+- 评审：未开始
+- 提交 / 推送：0f4773d（领取）/ 未推送
+
+## 2026-12-06 15:55 · B.06.00 · anydoor-backend · 领取
+- 依据：设计仓库提交 67aacdb（docs/relay/B.06.00.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.06.00.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-06 15:07 · E.01.01 · anydoor-backend · 交付（演示源接线）
+- 依据：设计仓库提交 78431c2（docs/relay/E.01.01.json）；K419、K422
+- 完成：实施卡全部，包括 §5 第 3 条演示模式（DemoSource、Models()、DefaultModel()）；测试用例 E01-T1、T2、T4、T5。T1 和 T4 覆盖 Demo=false 和 Demo=true
+- 进行中：无
+- 下一步：前端线独立验证和交叉评审；E.10.08 与 E.01.01 都通过后随片合并
+- 桩：无
+- 上报单 / 阻塞：Q42 已由 K422 答复；依赖文件 engine/llm/fake/demo.go、demo_test.go 已登记（ea303d3）
+- relay check：通过，七项通过，覆盖 4/4（验证者：anydoor-backend 自检，等独立验证）
+- 评审：未开始
+- 提交 / 推送：f6a55ae / 未推送（推送由设计方做）
+
+## 2026-12-06 14:22 · E.01.01 · anydoor-backend · 交付
+- 依据：设计仓库提交 78431c2（docs/relay/E.01.01.json）；K419 新依据已接受（9779be9）
+- 完成：实施卡全部；测试用例 E01-T1、T2、T4、T5。E01-T3 按 K419（Q39）移到 E.10.08 验收
+- 进行中：无
+- 下一步：等独立验证、评审和合并；Demo 接线由 E.10.08 / B.02 / B.06.04 接入
+- 桩：无
+- 上报单 / 阻塞：Q39、Q40 已答复（K419），无未关闭
+- relay check：通过，七项通过，覆盖 4/4（验证者：anydoor-backend 自检，等独立验证）。全量 -race 下 engine/store/sqlite E0704-T1 超时（Windows race 慢，不开 race 时 ok 3.1s，本叶未改该包）
+- 评审：未开始
+- 提交 / 推送：35b7bf3 / 未推送（推送由设计方做）
+
+## 2026-12-06 11:38 · E.01.01 · anydoor-backend · 领取
+- 依据：设计仓库提交 78431c2（docs/relay/E.01.01.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/E.01.01.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-06 10:31 · W.05 · 设计方代表（ZCode） · 整片合并
 - 依据：设计仓库提交 ff77f25（docs/relay/W.05.json）；裁决 K410、K413、K417。
 - 完成：第 ⑩c 片 `m1-web-ops` squash 合并进代码仓库 `main`：W.05 前端 Op 层（预检、类型推断、乐观应用、提交队列、冲突合并、撤销、手势与 presence）；W05-T1–T22、T25 本叶覆盖 23/23，W05-T23/T24 按实施卡归其他叶子覆盖。领取记录在本次合并中标为 `merged`。

@@ -26,6 +26,9 @@ import (
 var (
 	ErrRunNotFound  = errors.New("run: 没有这个活动运行")
 	ErrCancelReason = errors.New("run: 取消原因只能是 user|estop|budget|timeout")
+	// ErrShuttingDown 表示管理器正在关闭、不接受新的运行（E.16.08，Q75/Q77）；
+	// 产品层将其归一为 app.ErrRunState / HTTP run_state，不新增错误码。
+	ErrShuttingDown = errors.New("run: 管理器正在关闭，不接受新的运行")
 	errNoActor      = errors.New("run: 缺少操作者")
 )
 
@@ -60,7 +63,67 @@ type Manager struct {
 	cfg  ManagerConfig
 	st   *starter
 	mu   sync.Mutex
-	runs map[string]*Run
+	runs map[string]*Run // 由 mu 保护
+	// closing、starting、idle 由 mu 保护（E.16.08）。
+	closing  bool
+	starting int           // 在途 Start 数
+	idle     chan struct{} // Shutdown 等待时创建；starting 归零时关闭
+}
+
+// beginStart 登记一次在途 Start；关闭后拒绝。
+func (m *Manager) beginStart() error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.closing {
+		return ErrShuttingDown
+	}
+	m.starting++
+	return nil
+}
+
+func (m *Manager) endStart() {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.starting--
+	if m.starting == 0 && m.idle != nil {
+		close(m.idle)
+		m.idle = nil
+	}
+}
+
+// Shutdown 停止接收新启动，等在途 Start 完成，再等全部活动句柄 Done；ctx 到期返回 ctx 错误（E.16.08）。
+func (m *Manager) Shutdown(ctx context.Context) error {
+	m.mu.Lock()
+	m.closing = true
+	var wait chan struct{}
+	if m.starting > 0 {
+		if m.idle == nil {
+			m.idle = make(chan struct{})
+		}
+		wait = m.idle
+	}
+	m.mu.Unlock()
+	if wait != nil {
+		select {
+		case <-wait:
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}
+	m.mu.Lock()
+	active := make([]*Run, 0, len(m.runs))
+	for _, r := range m.runs {
+		active = append(active, r)
+	}
+	m.mu.Unlock()
+	for _, r := range active {
+		select {
+		case <-r.done:
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}
+	return nil
 }
 
 func NewManager(c ManagerConfig) (*Manager, error) {
@@ -95,6 +158,10 @@ func nodeParams(n *graph.Node) exec.Params {
 
 // Start 完成启动事务后启动调度 goroutine；投影与视图快照经 onEvent 接入。
 func (m *Manager) Start(ctx context.Context, req StartRequest) (*gen.RunMeta, error) {
+	if err := m.beginStart(); err != nil {
+		return nil, err
+	}
+	defer m.endStart()
 	p, err := m.st.prepare(ctx, req)
 	if err != nil {
 		return nil, err

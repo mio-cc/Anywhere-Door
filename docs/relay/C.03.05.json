@@ -3,7 +3,7 @@
   "branch": "slice/m0-fix-entry",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T14:59:54Z",
-  "docs_commit": "6658b08e7888b8eb79e1c020e1f3140f8b637dd7",
+  "docs_commit": "46454a576bd36362fc11972b9b1a3c2d8c217315",
   "docs": {
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.02_图文档/C.02.03_Edge_连线.md": "sha256:01a47ff5fa817b51689dfd465a6f4f560e83cbb3a845360b0405d234c3a99747",
@@ -29,7 +29,7 @@
     "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20",
     "U_UI_UX_规范/U.10_画布视觉/U.10.07_参数与端口.md": "sha256:cdefe982600da357e388d0877a3d7ba1a9ebe283f0d8695f60be963b37ac33e1",
     "U_UI_UX_规范/U.11_控件规范.md": "sha256:00fa8e645f47e7157106dc31ae87c7fb0ccf95e0e18f50e1b2e8dc3e057eecdc",
-    "W_前端实现_web/W.01_前端总则.md": "sha256:f88936181531e191dfeef4e0e016fc5357a95616abd80c50df11eaf650379725",
+    "W_前端实现_web/W.01_前端总则.md": "sha256:3e6ee6091e9049f16a5d248d610e7e3a851efdfc5b6f5fba3e59e60935d290bc",
     "W_前端实现_web/W.06_画布引擎/W.06.03_节点渲染.md": "sha256:082531fbd92541a4a6345d8bf3ea8411d556539c6a1480225a409dba85e286d4",
     "W_前端实现_web/W.06_画布引擎/W.06.10_几何计算.md": "sha256:0d56e15fcae7eb053be600c77227c5b28a5398c55e76841ad3faa74586a31581",
     "W_前端实现_web/W.07_面板组件/W.07.03_右侧栏_属性.md": "sha256:705c0d75fbe018fe8f9f4063e5f36896a159f4d43ce713bd071687de34139aa5"

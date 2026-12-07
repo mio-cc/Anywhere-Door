@@ -3,7 +3,7 @@
   "branch": "slice/m0-ci-fix",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-24T12:13:18Z",
-  "docs_commit": "888a3775ca8a561c6895c181cc98980b8874492c",
+  "docs_commit": "46454a576bd36362fc11972b9b1a3c2d8c217315",
   "docs": {
     "E_内核_engine/E.14_exec_执行器/E.14.07_聚合.md": "sha256:a77efda951cbb862b7ce967765daf2c72b4dd4a41b8cdbd5a9a8853ae94b61e3",
     "G_工程规范/G.02_AI_实施者守则/G.02.01_实施任务包格式.md": "sha256:0c703857f67d97d9a3710822a858942a20b63dd69baa9b2a6498617d198a0164",
@@ -26,7 +26,7 @@
     "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20",
     "Q_质量与测试/Q.06_模型调用测试.md": "sha256:fddfcc3c33f42e3efe8ccd217bd1adf7dec663f50298a46d28fb3f5bb42e0980",
     "S_安全与隐私/S.12_供应链安全.md": "sha256:5e268c2ea392119aee74ee32669513e48e01043720d435a2629ee014a0d88b45",
-    "W_前端实现_web/W.06_画布引擎/W.06.13_嵌套子图.md": "sha256:3a012a6e28da11e6cdfe6797acb294b0767cb8dd92a57e63813aa8cea08f864e",
+    "W_前端实现_web/W.06_画布引擎/W.06.13_嵌套子图.md": "sha256:6c631a573d472d7d0c410504c8ab218781ff67ee1fbcfa17513474c29e7b01a9",
     "W_前端实现_web/W.11_前端性能实现.md": "sha256:843890626e95c4d1545e121e495e15f3e13081bb9fd89960b218cdc8120ac171",
     "W_前端实现_web/W.12_前端测试.md": "sha256:0916c3a0004c7eaf4bf34f724055e2bdf45a5ab569275cfe2080ef916d61724d"
   },

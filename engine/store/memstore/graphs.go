@@ -251,6 +251,20 @@ func (r graphs) SoftDelete(ctx context.Context, id string, at time.Time) error {
 	})
 }
 
+func (r graphs) Restore(ctx context.Context, id string) error {
+	return r.s.write(func(d *data) error {
+		m, err := d.meta(id)
+		if err != nil {
+			return err
+		}
+		if m.DeletedAt == nil {
+			return nil
+		}
+		m.DeletedAt = nil
+		return d.putMeta(m)
+	})
+}
+
 func (r graphs) Branches(ctx context.Context, id string) (out []gen.BranchMeta, err error) {
 	err = r.s.read(func(d *data) error {
 		if _, err := d.meta(id); err != nil {

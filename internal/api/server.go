@@ -7,19 +7,23 @@ import (
 	"net/http"
 	"strconv"
 	"sync"
+	"time"
 
+	"github.com/mio-cc/anywhere-door/internal/app"
 	"github.com/mio-cc/anywhere-door/internal/platform/auth"
 )
 
 // Deps 是 NewServer 需要的东西，由 cmd/anydoor 组装（B.02 §5）。
 type Deps struct {
-	Auth     *auth.Auth   // B.07.01
-	Port     int          // 实际监听端口：Host / Origin 校验用（B.02 先监听再建 Server）
-	Version  string       // health 返回（B.04.14）
-	Dev      bool         // --dev：CSP 放宽（S.02-R9）
-	Static   http.Handler // /api/ 以外的路径：嵌入的前端或 Vite 代理（B.02）；nil 时 404
-	Shutdown func()       // POST /api/v1/admin/shutdown 调用（B.04.14）；只会被调用一次
-	Logger   *slog.Logger // nil 时丢弃
+	Auth     *auth.Auth       // B.07.01
+	Port     int              // 实际监听端口：Host / Origin 校验用（B.02 先监听再建 Server）
+	Version  string           // health 返回（B.04.14）
+	Dev      bool             // --dev：CSP 放宽（S.02-R9）
+	Static   http.Handler     // /api/ 以外的路径：嵌入的前端或 Vite 代理（B.02）；nil 时 404
+	Shutdown func()           // POST /api/v1/admin/shutdown 调用（B.04.14）；只会被调用一次
+	Logger   *slog.Logger     // nil 时丢弃
+	App      *app.App         // B.04.01 起各资源接口用；nil 时这些接口返回 500（只测骨架的测试不传）
+	Now      func() time.Time // B.04.01：新建、删除图的时间；nil 时 time.Now
 }
 
 // Server 是本机 HTTP 服务；Handler 可以并发使用。
@@ -35,6 +39,8 @@ type Server struct {
 	mux      *http.ServeMux  // /api/ 下的路由（routes.go）
 	public   map[string]bool // 不鉴权的路由模式（B-R3）
 	handler  http.Handler
+	app      *app.App // B.04.01
+	now      func() time.Time
 }
 
 // NewServer 检查依赖、读入错误文案、注册路由、组好中间件链。
@@ -66,6 +72,11 @@ func NewServer(d Deps) (*Server, error) {
 		origins:  map[string]bool{},
 		mux:      http.NewServeMux(),
 		public:   map[string]bool{},
+		app:      d.App,
+		now:      d.Now,
+	}
+	if s.now == nil {
+		s.now = time.Now
 	}
 	p := strconv.Itoa(d.Port)
 	for _, h := range []string{"127.0.0.1", "localhost", "[::1]"} {

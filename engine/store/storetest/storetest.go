@@ -67,6 +67,18 @@ func RunSessionCase(t *testing.T, newStore Factory, name string) {
 	t.Fatalf("没有名为 %q 的会话用例", name)
 }
 
+// RunGraphCase 用一个新的 Store 跑名字为 name 的图用例（E.07.07），让各实现的 _test.go 按实施卡的编号起子测试名。
+func RunGraphCase(t *testing.T, newStore Factory, name string) {
+	t.Helper()
+	for _, c := range graphCases() {
+		if c.name == name {
+			c.fn(t, newStore(t))
+			return
+		}
+	}
+	t.Fatalf("没有名为 %q 的图用例", name)
+}
+
 var ctx = context.Background()
 
 // t0 是测试的虚拟时间起点；存储不读时钟（E.07-R5）。

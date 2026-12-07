@@ -69,6 +69,35 @@ func graphCases() []tcase {
 			}
 			isErr(t, "删除不存在的图", s.Graphs().SoftDelete(ctx, id(99), at(6)), store.ErrNotFound)
 		}},
+		{"E0707-T1 恢复契约", func(t *testing.T, s store.Store) {
+			g1, g2 := newGraph(t, s, 1, 1), newGraph(t, s, 2, 2)
+			before, err := s.Graphs().Meta(ctx, g1)
+			must(t, err)
+			must(t, s.Graphs().SoftDelete(ctx, g1, at(5)))
+			p, err := s.Graphs().List(ctx, store.GraphQuery{})
+			must(t, err)
+			same(t, "删除后列表隐藏", graphIDs(p), []string{g2})
+			must(t, s.Graphs().Restore(ctx, g1))
+			p, err = s.Graphs().List(ctx, store.GraphQuery{})
+			must(t, err)
+			same(t, "恢复后列表出现", graphIDs(p), []string{g2, g1})
+			after, err := s.Graphs().Meta(ctx, g1)
+			must(t, err)
+			same(t, "恢复后元数据和版本不变", after, before)
+		}},
+		{"E0707-T2 不存在与幂等", func(t *testing.T, s store.Store) {
+			g1 := newGraph(t, s, 1, 1)
+			isErr(t, "恢复不存在的图", s.Graphs().Restore(ctx, id(99)), store.ErrNotFound)
+			must(t, s.Graphs().Restore(ctx, g1))
+			must(t, s.Graphs().SoftDelete(ctx, g1, at(5)))
+			must(t, s.Graphs().Restore(ctx, g1))
+			must(t, s.Graphs().Restore(ctx, g1))
+			m, err := s.Graphs().Meta(ctx, g1)
+			must(t, err)
+			if m.DeletedAt != nil {
+				t.Errorf("重复恢复后 deleted_at 应为空，是 %v", m.DeletedAt)
+			}
+		}},
 		{"Commit 推进版本、更新元信息", func(t *testing.T, s store.Store) {
 			gid := newGraph(t, s, 1, 1)
 			c := commitOf(gid, "main", opRecs(gid, "main", 1, 2), nil, 10)

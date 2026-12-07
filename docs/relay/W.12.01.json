@@ -1,0 +1,29 @@
+{
+  "leaf": "W.12.01",
+  "branch": "slice/m1-api",
+  "claimed_by": "anydoor-frontend",
+  "claimed_at": "2026-12-07T14:55:46Z",
+  "docs_commit": "5c47c8659aeff0cf3cbe265ab9b18b2f63397de6",
+  "docs": {
+    "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
+    "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
+    "G_工程规范/G.02_AI_实施者守则/G.02_AI_实施者守则.md": "sha256:11729c2775474c6e9e11ab7e788688d6a3a377dae165b3c9b7570ff6a2e90eec",
+    "G_工程规范/G.06_TypeScript_React_编码规范/G.06.04_前端_lint_与格式化.md": "sha256:f97caefd55be7d1bd57a04897a58efce95999ad3513e5d04c74d73753d019930",
+    "G_工程规范/G.06_TypeScript_React_编码规范/G.06_TypeScript_React_编码规范.md": "sha256:0e32e72003cfc3790dc0957025498f5df8a08d73b29d668fbc0b86fb22564bd8",
+    "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20",
+    "U_UI_UX_规范/U.02_设计令牌治理.md": "sha256:e34b7dee891bb7fa060cd2f8da4a4631ab2c867728001a98a7937f2184d98ec8",
+    "W_前端实现_web/W.01_前端总则.md": "sha256:3e6ee6091e9049f16a5d248d610e7e3a851efdfc5b6f5fba3e59e60935d290bc",
+    "W_前端实现_web/W.02_应用外壳与路由/W.02.01_路由表.md": "sha256:fddf8b264bcb29be364ea3f2e1ca0a85fc46f2e055ca83c364587f391a6d64e8",
+    "W_前端实现_web/W.02_应用外壳与路由/W.02.04_快捷键注册中心.md": "sha256:904708bf8bd9a27fdbc167ced3ceaceee9ca331003e137a7c0af68399eb63163",
+    "W_前端实现_web/W.08_基础组件库/W.08.01_按钮类.md": "sha256:afe369c3040aa79799de6c2f7f87a807b4ac91b52ffe73f7bc33ec592d26be2f",
+    "W_前端实现_web/W.10_国际化与格式化.md": "sha256:8c71983dc492be5b919c5493d188ce8337f1eeba107095fd10b4173114562f54",
+    "W_前端实现_web/W.12_前端测试/W.12.01_ESLint_测试资源降峰修复.md": "sha256:1250f3d9b2ccc243e5c62dfc8151253cdc9c38dcf6614fe33bd99bac36a73012",
+    "W_前端实现_web/W.12_前端测试/W.12_前端测试.md": "sha256:653b5830d2b7b7b0592ad13731c9393f174ab47211725c66dcbe7b261795b99c",
+    "W_前端实现_web/W_前端实现_web.md": "sha256:e9b65d2d0101b8727e1aa0adf07d8749c80e17d017f5d3d7e23a3fb133713d48"
+  },
+  "stubs": [],
+  "state": "delivered",
+  "slice": "m1-api",
+  "base": "c1254846315ba553a2d7b52e5ed1724e89c583ac",
+  "head": "c2837b62947c01369a184ff1e4adfae5352b7640"
+}

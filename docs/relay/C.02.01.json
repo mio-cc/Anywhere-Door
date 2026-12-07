@@ -3,7 +3,7 @@
   "branch": "slice/m1-validate",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-25T08:47:18Z",
-  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
+  "docs_commit": "46454a576bd36362fc11972b9b1a3c2d8c217315",
   "docs": {
     "C_契约层/C.01_契约总则.md": "sha256:1d8f4f46b2df2f20f4aa83523a0ef2713062cf90b57ad8e65864d260c502a970",
     "C_契约层/C.02_图文档/C.02.01_Graph_顶层结构.md": "sha256:67d0e745abe466110063e6886d45ea9fa3d95255dac0cdb0d7e0eba3bc8d247c",
@@ -32,7 +32,7 @@
     "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20",
     "W_前端实现_web/W.03_状态层/W.03.01_graph_store.md": "sha256:9f589741f307031356d510b734597e77ec4278bd5787e9813b19e484b8c3cd47",
     "W_前端实现_web/W.05_前端_Op_层.md": "sha256:3819e945d7a4a6857bbb8f08e96f148b655887206b8b722a1f611d3af867dff8",
-    "W_前端实现_web/W.06_画布引擎/W.06.01_引擎生命周期.md": "sha256:df9c70fcd879f2ae8c3eae12266a47fb4e7d3a226bf401dd85691a8978c80c33",
+    "W_前端实现_web/W.06_画布引擎/W.06.01_引擎生命周期.md": "sha256:12a46e305b23559642d00633f3e8044d28dbcf9f0088e46c3b380911dc6f159f",
     "W_前端实现_web/W.12_前端测试.md": "sha256:0916c3a0004c7eaf4bf34f724055e2bdf45a5ab569275cfe2080ef916d61724d"
   },
   "stubs": [],

@@ -15,6 +15,9 @@ func TestContract(t *testing.T) {
 	t.Run("E0705-T1 契约测试", func(t *testing.T) {
 		storetest.Run(t, func(t *testing.T) store.Store { return memstore.New() })
 	})
+	newMem := func(t *testing.T) store.Store { return memstore.New() }
+	t.Run("E0707-T1 恢复契约", func(t *testing.T) { storetest.RunGraphCase(t, newMem, "E0707-T1 恢复契约") })
+	t.Run("E0707-T2 不存在与幂等", func(t *testing.T) { storetest.RunGraphCase(t, newMem, "E0707-T2 不存在与幂等") })
 }
 
 func TestNoSharing(t *testing.T) {

@@ -194,6 +194,8 @@ func TestSQLite(t *testing.T) {
 	t.Run("E0706-T3 软删除", func(t *testing.T) { storetest.RunSessionCase(t, newSessStore, "E0706-T3 软删除") })
 	t.Run("E0706-T4 不存在与重复", func(t *testing.T) { storetest.RunSessionCase(t, newSessStore, "E0706-T4 不存在与重复") })
 	t.Run("E0706-T5 事务与游标", func(t *testing.T) { storetest.RunSessionCase(t, newSessStore, "E0706-T5 事务与游标") })
+	t.Run("E0707-T1 恢复契约", func(t *testing.T) { storetest.RunGraphCase(t, newSessStore, "E0707-T1 恢复契约") })
+	t.Run("E0707-T2 不存在与幂等", func(t *testing.T) { storetest.RunGraphCase(t, newSessStore, "E0707-T2 不存在与幂等") })
 	t.Run("E0702-T4 重新打开", func(t *testing.T) {
 		dir := t.TempDir()
 		path := filepath.Join(dir, "anydoor.db")

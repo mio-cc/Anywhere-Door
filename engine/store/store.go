@@ -39,6 +39,8 @@ type GraphRepo interface {
 	Commit(ctx context.Context, c Commit) error
 	Base(ctx context.Context, id, branch string, version int64) (Snapshot, error)
 	SoftDelete(ctx context.Context, id string, at time.Time) error
+	// Restore 只清除 deleted_at，不改版本、标题、内容和更新时间；不存在：ErrNotFound；未删除：nil。
+	Restore(ctx context.Context, id string) error
 	Branches(ctx context.Context, id string) ([]gen.BranchMeta, error)
 	CreateBranch(ctx context.Context, id string, b gen.BranchMeta) error
 	DeleteBranch(ctx context.Context, id, name string, at time.Time) error

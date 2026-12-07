@@ -7,8 +7,20 @@ import (
 
 // routes 注册 /api/ 下的全部路由（B.03.05 §4）；B.04 的叶子各自往这里加。
 func (s *Server) routes() {
-	s.handlePublic("GET /api/v1/health", s.handleHealth)      // B.04.14：唯一不鉴权的接口（B-R3）
-	s.handle("POST /api/v1/admin/shutdown", s.handleShutdown) // B.04.14
+	s.handlePublic("GET /api/v1/health", s.handleHealth)                      // B.04.14：唯一不鉴权的接口（B-R3）
+	s.handle("POST /api/v1/admin/shutdown", s.handleShutdown)                 // B.04.14
+	s.handle("GET /api/v1/graphs", s.handleGraphList)                         // B.04.01
+	s.handle("POST /api/v1/graphs", s.handleGraphCreate)                      // B.04.01
+	s.handle("GET /api/v1/graphs/{id}", s.handleGraphGet)                     // B.04.01
+	s.handle("PATCH /api/v1/graphs/{id}", s.handleGraphPatch)                 // B.04.01
+	s.handle("DELETE /api/v1/graphs/{id}", s.handleGraphDelete)               // B.04.01
+	s.handle("POST /api/v1/graphs/{id}/restore", s.handleGraphRestore)        // B.04.16
+	s.handle("GET /api/v1/graphs/{id}/validate", s.handleGraphValidate)       // B.04.01
+	s.handle("GET /api/v1/graphs/{id}/ops", s.handleOpsHistory)               // B.04.02
+	s.handle("POST /api/v1/graphs/{id}/undo", s.handleUndo)                   // B.04.02
+	s.handle("POST /api/v1/graphs/{id}/redo", s.handleRedo)                   // B.04.02
+	s.handle("POST /api/v1/graphs/{id}/ops/{op_id}/revert", s.handleRevertOp) // B.04.02
+	s.handle("POST /api/v1/graphs/{id}/ops", s.handleOpsSubmit)               // B.04.02（K429）
 }
 
 // dispatch：/api/ 交给路由表；带 t 参数的 GET / 是引导（B.03.05 §5 第 2 条）；其余交给 Static。

@@ -6,12 +6,14 @@ import (
 	"fmt"
 	"net/http"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 
 	"github.com/goccy/go-yaml"
 
 	"github.com/mio-cc/anywhere-door/gen"
+	"github.com/mio-cc/anywhere-door/internal/app"
 	"github.com/mio-cc/anywhere-door/schema/builtin/messages"
 )
 
@@ -65,6 +67,10 @@ var statusOf = map[gen.ApiErrorCode]int{
 	gen.ErrCodeNotFound:       http.StatusNotFound,
 	gen.ErrCodeTooLarge:       http.StatusRequestEntityTooLarge,
 	gen.ErrCodeInternal:       http.StatusInternalServerError,
+	gen.ErrCodeGraphConflict:  http.StatusConflict,            // B.04.01（K426）
+	gen.ErrCodeInvalidGraph:   http.StatusUnprocessableEntity, // B.04.01（K426）
+	gen.ErrCodeNodeLocked:     http.StatusForbidden,           // B.04.02（K428）；判断函数待 OpsService
+	gen.ErrCodeEstopped:       http.StatusLocked,              // B.04.02（K428）；判断函数待 OpsService
 }
 
 // classify 把错误归到一个错误码、它的 details（写进响应）和文案变量（填 {名字}）。
@@ -98,8 +104,33 @@ func classify(err error) (gen.ApiErrorCode, map[string]any, map[string]string) {
 		return gen.ErrCodeUnauthorized, nil, nil
 	case errors.Is(err, errOrigin):
 		return gen.ErrCodeOriginRejected, nil, nil
+	case app.IsNodeLocked(err): // B.04.02（K428/K429）
+		return gen.ErrCodeNodeLocked, nil, map[string]string{"label": "该节点"}
+	case app.IsEstopped(err): // B.04.02（K428/K429）
+		return gen.ErrCodeEstopped, nil, nil
+	case app.IsForbidden(err): // B.04.02（K428/K429）
+		return gen.ErrCodeForbidden, map[string]any{"decision": "deny", "reasons": []string{}}, map[string]string{"reasons": "没有权限"}
+	case app.IsBadRequest(err): // B.04.02（K428/K429）
+		fe := []FieldError{{Message: err.Error()}}
+		return gen.ErrCodeBadRequest, map[string]any{"errors": fe}, map[string]string{"errors": err.Error()}
+	case app.IsConflict(err) && hasConflictDetails(err): // B.04.02：409 带 missed_ops（B.04.02 §5）
+		d, _ := app.ConflictDetails(err)
+		return gen.ErrCodeGraphConflict, map[string]any{"head": d.Head, "missed_ops": d.MissedOps, "conflicts": d.Conflicts},
+			map[string]string{"behind": strconv.Itoa(len(d.MissedOps)), "resolution": "请刷新后重试。"}
+	case app.IsNotFound(err): // B.04.01（K426）
+		return gen.ErrCodeNotFound, map[string]any{"resource": "图"}, map[string]string{"resource": "图"}
+	case app.IsConflict(err): // B.04.01（K426）；GraphConflictDetails 待产品层导出冲突详情
+		return gen.ErrCodeGraphConflict, nil, map[string]string{"behind": "若干", "resolution": "请刷新后重试。"}
+	case app.IsInvalidGraph(err): // B.04.01（K426）
+		return gen.ErrCodeInvalidGraph, nil, nil
 	}
 	return gen.ErrCodeInternal, nil, nil
+}
+
+// hasConflictDetails：产品层构造了冲突详情（B.04.02，K428）。
+func hasConflictDetails(err error) bool {
+	_, ok := app.ConflictDetails(err)
+	return ok
 }
 
 // errorBody 是 errors.schema.json#/$defs/ErrorResponse 的写法（details 为空时不写）。

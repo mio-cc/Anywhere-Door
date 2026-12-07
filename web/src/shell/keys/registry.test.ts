@@ -1,3 +1,5 @@
+// @vitest-environment jsdom
+// 原因：W.12.01 把本文件移入 node 环境的串行 lint-heavy 项目，此前一直在 jsdom 项目下运行，保持原环境语义。
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ESLint } from 'eslint';

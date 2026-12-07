@@ -3,7 +3,7 @@
   "branch": "slice/m1-llm",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-26T08:14:12Z",
-  "docs_commit": "40fdcdb21078573f91ebdf837df75c50a021a5b0",
+  "docs_commit": "46454a576bd36362fc11972b9b1a3c2d8c217315",
   "docs": {
     "B_后端服务/B.07_platform_平台层/B.07.02_密钥存储.md": "sha256:04e7a8bedfe9d91a8e95cafdcc5993dcdd3d90ca2fa2634492a86ccb624229e0",
     "C_契约层/C.03_节点定义_NodeDef/C.03.01_NodeDef_结构.md": "sha256:c5032b2c62026b675c667da77a37211cbfa400a642a9f3c5b98482f47b05f21c",
@@ -16,7 +16,7 @@
     "E_内核_engine/E.10_llm_模型适配/E.10.04_Responses_协议.md": "sha256:321a4f7d0dee6e2047e837f475c26408241a1f3567f12710a96a838394023c3b",
     "E_内核_engine/E.10_llm_模型适配/E.10.05_quirks_厂商差异表.md": "sha256:6939d38c3bab8ca8b81d91cef589023c9f0e768b195837c35b7dce45d44eac6b",
     "E_内核_engine/E.10_llm_模型适配/E.10.06_结构化输出与修复.md": "sha256:e5c56d4e5881cf9aaa05930c641b2ec4ae9bd0bff4e067262892ac950cb1ed15",
-    "E_内核_engine/E.10_llm_模型适配/E.10.08_fake_与录放_cassette.md": "sha256:8ef7292b126d22dc082908bd0780c67ff53481b3e8e50f800276db98806ebd2d",
+    "E_内核_engine/E.10_llm_模型适配/E.10.08_fake_与录放_cassette.md": "sha256:eb0a02af1ee6307275289470079384d4a752ad231b8ea6e8bdc64dd2fd20af5d",
     "E_内核_engine/E.10_llm_模型适配/E.10.09_重试_超时与限流.md": "sha256:d04fb0300d421de5f5e24c54ddfc1706eecf7f4f8ca9dcf4e4a85a0568cf571e",
     "E_内核_engine/E.10_llm_模型适配/E.10.10_多密钥与故障转移.md": "sha256:fe9678af49223c0ee654f1ebd46b2326f9f73c0e300db4fbd9b01d265a3ff8fa",
     "E_内核_engine/E.10_llm_模型适配/E.10_llm_模型适配.md": "sha256:f97f6376bd1cf524fdb673965be6f4caceff3edc2e00fccd02b544285fcfb362",

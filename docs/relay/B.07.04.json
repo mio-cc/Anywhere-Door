@@ -3,10 +3,10 @@
   "branch": "slice/m0-platform",
   "claimed_by": "Quick（AWS Quick）",
   "claimed_at": "2026-11-23T18:38:00Z",
-  "docs_commit": "78431c2d2bd13595db20cdc6840c83e0072682c2",
+  "docs_commit": "46454a576bd36362fc11972b9b1a3c2d8c217315",
   "docs": {
     "B_后端服务/B.01_后端总则.md": "sha256:e4173daabfc30b14b150347e43a6d12ee731063ad50afa69f128f79bb566f2b2",
-    "B_后端服务/B.02_anydoor_启动与组装.md": "sha256:481abfa046a8e5833ccf4e85003b595b6ad4ecebeefbae62dae7e58b6610d1b3",
+    "B_后端服务/B.02_anydoor_启动与组装.md": "sha256:77c4943bb9b2fa1fac4cd37bbe07d1550e9d9248d9bedd8a721ba2cc0ba62d5b",
     "B_后端服务/B.03_HTTP_API_总则/B.03_HTTP_API_总则.md": "sha256:799e060041f68c8b401837bae29a3a85000003e1e92d32c860d92feb53fd9c29",
     "B_后端服务/B.07_platform_平台层/B.07.04_单实例锁.md": "sha256:f2a9eadd01c7b0210fcf7f3fb8dd09283754c5a45ccbaddb2dc08da7531715e8",
     "B_后端服务/B.07_platform_平台层/B.07_platform_平台层.md": "sha256:0217cd2be17420d394b7a59340befb435d63f6cf9355ec44058b5843846151e9",
