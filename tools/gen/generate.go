@@ -41,8 +41,11 @@ func Generate(root string) ([]Output, error) {
 	if err != nil {
 		return nil, err
 	}
-	tokensOut, err := generateTokens(filepath.Join(root, "design"))
+	tokensOut, err := generateTokensWithLayout(filepath.Join(root, "design"), filepath.Join(builtin, "layout.yaml"))
 	if err != nil {
+		return nil, err
+	}
+	if err := readLayoutVectors(filepath.Join(schemaDir, "examples", "layout_vectors.json")); err != nil {
 		return nil, err
 	}
 	iconsOut, err := generateIcons(filepath.Join(root, "design", "icons"), filepath.Join(builtin, "aliases.yaml"))

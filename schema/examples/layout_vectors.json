@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Agent 默认",
+    "def": "Agent",
+    "node": { "params": {} },
+    "expect": {
+      "w": 236,
+      "h": 307,
+      "in": ["context", "model", "prompt", "tools"],
+      "out": ["result"],
+      "widgets": ["rolecard", "instruction", "output_schema"]
+    }
+  }
+]

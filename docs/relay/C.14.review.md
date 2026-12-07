@@ -16,3 +16,34 @@
 | 9 | C.14 RELAY.md 自主决定 | 符合 | 字段排序、`DecodeAs[T]`、整体联合 `{Kind, Raw}`、默认值仅处理标量层面等自主决定与 §3、§4、§5 的边界一致，未引入未约定的行为。 |
 
 ## 实施者处理
+
+---
+
+# 评审 · C.14（m1-layout-contract 修复片，第二轮）
+
+- 评审者 / 验证者：anydoor-frontend（不是 C.14 实施者）· 2026-12-08
+- 依据：设计仓库 90d4a0b（K443、K444）；任务包 `.relay/tasks/C.14.md`；沟通.md Q82、Q83
+- 被评审范围：`c762d00..2ef263e`（0ac47c8、780b556、e772c81、523f083、2ef263e）
+- 独立命令（原始退出码）：
+  - `go test -count=1 ./tools/gen`：ok，EXIT=0
+  - `go test -count=1 -run TestLayout -v ./tools/gen`：C14-T11 8 个子用例、T12 7 个、T13 8 个（7 个 tokens 子命令 + 1 个默认生成）全部 PASS，EXIT=0
+  - `go run ./tools/relay check C.14`（完整，含 ⑦）：①–⑦ 通过，⑤ 覆盖 13/13，EXIT=0；Vitest 上海 87/293、纽约 8/17 全过
+  - `git diff --check c762d00..HEAD`：EXIT=0；`cmp schema/builtin/layout.yaml internal/app/assets/schema/builtin/layout.yaml`：EXIT=0；`git status --short`：空
+
+| # | 实施卡 / 小节 | 结论 | 说明 |
+|---|---|---|---|
+| 1 | C.14 §5.3、§5.4；W.06.10 §5.1 `layout.yaml` 字段与数值 | 符合 | `schema/builtin/layout.yaml` 有 21 个键，键名、顺序和数值逐项和 W.06.10 §5.1 的设计稿一致（node_w 236 … place.scan_max 50，compact_types 6 项） |
+| 2 | §5.3 严格解析；C14-T11 | 符合 | `tools/gen/tables.go` 的 `readLayout`：所有字段用指针区分“没写”和 0，经 `readYAMLStrict` 拒绝未知键；能报出缺字段、负数、compact_types 重复或含空白、tidy/place 子键缺失或多余。T11 的 8 个反例都断言了错误文本 |
+| 3 | §5.4 Go `LayoutTable`/`Layout` 与 TS `LAYOUT` 同源 | 符合 | `emitTables` 只调用一次 `readLayout`：Go 由 `emitLayoutGo` 按同一字段表输出（int64、[]string、LayoutTidy、LayoutPlace）；TS 用 `addTS` 输出 YAML 原文（`as const`，键保持 snake_case）。生成物里没有第二份常数；T11 同时断言了 `gen.Layout` 和 tables.ts 的内容 |
+| 4 | §5.4 `layout_vectors.json` 资产与结构校验；C14-T12 | 符合 | 资产里的 1 条向量与 W.06.10 §5.2 一致。`readLayoutVectors` 检查：合法 JSON 数组且非空、name 非空且唯一、def/node/expect 存在、expect.w/h 为非负整数、in/out/widgets 为字符串数组。默认生成会调用它（generate.go:48）；T12 的 7 个反例有真实断言。只校验形状，没有实现几何算法 |
+| 5 | §5.3、§5.5 tokens 子命令与默认生成共用 7 个令牌检查；C14-T13 | 符合 | main.go:24（`tokens`）和 generate.go:44（默认生成）都调用 `generateTokensWithLayout` → `readLayout` + `checkLayoutTokens`。7 个映射与 §5.3 一致；CSS 值必须是带 px 的整数，报错写明 YAML 字段、令牌名和两边数值。T13 对 7 个令牌分别走 tokens 路径，另有 1 个用例走默认 `Generate`，并断言错误文本 |
+| 6 | 实施卡说明：`design/tokens.css` 只读 | 符合 | diff 里没有 design/；7 个令牌的现值（236/184/38/24/28/20/10px）与 YAML 相等 |
+| 7 | 实施卡说明：`web/src/lib/protocol/index.ts` 只新增 LAYOUT 转发 | 符合 | 只增加了一行 `LAYOUT,`，保留了 SHORTCUTS 等已有转发 |
+| 8 | K444：`internal/app/assets/schema/builtin/layout.yaml` 逐字节复制 | 符合 | cmp EXIT=0；`git diff --name-only c762d00..HEAD -- internal/` 只有这一个文件，资产测试和嵌入代码都没动 |
+| 9 | G.02.05-R1、R30；Q.01-R7 生成物与既有测试 | 符合 | gen/tables.go 和 generated/tables.ts 由生成器产出，⑦ 显示生成物改动 0；diff 里没有被删除的 `func Test`，也没有新增 t.Skip、.skip(、.only(；C14-T1–T10 仍然存在且通过 |
+| 10 | relay check 七项、白名单、提交信息 | 符合 | relay check C.14 EXIT=0；12 个改动文件都在白名单内或属于总是允许的文件；提交信息格式为 `类型(C.14): 中文`，正文末行是 `Refs: C.14` |
+
+结论：10 行全部符合，没有不符合，也没有有疑问。本叶独立评审通过。
+
+## 实施者处理（第二轮）
+无需处理。

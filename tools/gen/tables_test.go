@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -9,6 +10,143 @@ import (
 
 	"github.com/mio-cc/anywhere-door/gen"
 )
+
+func TestLayout(t *testing.T) {
+	builtinDir := filepath.Join(repoRoot, "schema", "builtin")
+	layoutPath := filepath.Join(builtinDir, "layout.yaml")
+	good, err := os.ReadFile(layoutPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	t.Run("C14-T11 布局表严格解析", func(t *testing.T) {
+		l := gen.Layout
+		if l.NodeW != 236 || l.NodeWSm != 184 || l.Row != 24 || l.MaxWidgets != 4 || len(l.CompactTypes) != 6 || l.Tidy.WrapCols != 6 || l.Place.ScanMax != 50 {
+			t.Errorf("gen.Layout 与 layout.yaml 不一致：%+v", l)
+		}
+		m := repoModel(t)
+		_, ts, err := emitTables(m, builtinDir)
+		if err != nil {
+			t.Fatalf("emitTables 失败：%v", err)
+		}
+		for _, want := range []string{"export const LAYOUT =", `"node_w": 236`, `"scan_max": 50`, "} as const;"} {
+			if !strings.Contains(string(ts), want) {
+				t.Errorf("tables.ts 缺少 %s", want)
+			}
+		}
+		src := string(good)
+		cases := []struct{ name, from, to, want string }{
+			{"缺字段", "\npad: 6", "\n# pad: 6", "缺少字段 pad"},
+			{"未知字段", "\nport: 10", "\nextra_key: 1\nport: 10", "extra_key"},
+			{"负数", "\nfoot: 26", "\nfoot: -1", "foot = -1 不能为负数"},
+			{"重复 compact_types", "[资源, 分支,", "[资源, 资源,", "重复"},
+			{"tidy 缺子键", "band: 96, ", "", "缺少字段 tidy.band"},
+			{"tidy 多余子键", "wrap_cols: 6 }", "wrap_cols: 6, extra_key: 1 }", "extra_key"},
+			{"place 缺子键", ", scan_max: 50", "", "缺少字段 place.scan_max"},
+			{"place 多余子键", "scan_max: 50", "scan_max: 50, extra_key: 2", "extra_key"},
+		}
+		for _, tc := range cases {
+			t.Run(tc.name, func(t *testing.T) {
+				if !strings.Contains(src, tc.from) {
+					t.Fatalf("layout.yaml 里找不到 %q", tc.from)
+				}
+				dir := t.TempDir()
+				copyDirFiles(t, builtinDir, dir)
+				bad := strings.Replace(src, tc.from, tc.to, 1)
+				if err := os.WriteFile(filepath.Join(dir, "layout.yaml"), []byte(bad), 0o644); err != nil {
+					t.Fatal(err)
+				}
+				if _, _, err := emitTables(m, dir); err == nil || !strings.Contains(err.Error(), tc.want) {
+					t.Errorf("应当失败并包含 %q，实际：%v", tc.want, err)
+				}
+			})
+		}
+	})
+
+	t.Run("C14-T12 布局向量资产", func(t *testing.T) {
+		if err := readLayoutVectors(filepath.Join(repoRoot, "schema", "examples", "layout_vectors.json")); err != nil {
+			t.Fatalf("仓库里的 layout_vectors.json 应当通过：%v", err)
+		}
+		ok := `{"name":"a","def":"Agent","node":{"params":{}},"expect":{"w":236,"h":307,"in":["x"],"out":[],"widgets":[]}}`
+		cases := []struct{ name, body, want string }{
+			{"缺 node", strings.Replace("["+ok+"]", `"node":{"params":{}},`, "", 1), "缺少字段 node"},
+			{"名称重复", "[" + ok + "," + ok + "]", "重复"},
+			{"负宽度", strings.Replace("["+ok+"]", "236", "-1", 1), "expect.w 必须是非负整数"},
+			{"非整数高度", strings.Replace("["+ok+"]", "307", "3.5", 1), "expect.h 必须是非负整数"},
+			{"in 不是字符串数组", strings.Replace("["+ok+"]", `["x"]`, "[1]", 1), "expect.in 必须是字符串数组"},
+			{"缺 widgets", strings.Replace("["+ok+"]", `,"widgets":[]`, "", 1), "expect 缺少 widgets"},
+			{"非法 JSON", "[" + ok, "不是合法的 JSON"},
+		}
+		for _, tc := range cases {
+			t.Run(tc.name, func(t *testing.T) {
+				p := filepath.Join(t.TempDir(), "layout_vectors.json")
+				if err := os.WriteFile(p, []byte(tc.body), 0o644); err != nil {
+					t.Fatal(err)
+				}
+				if err := readLayoutVectors(p); err == nil || !strings.Contains(err.Error(), tc.want) {
+					t.Errorf("应当失败并包含 %q，实际：%v", tc.want, err)
+				}
+			})
+		}
+	})
+
+	t.Run("C14-T13 布局令牌一致性", func(t *testing.T) {
+		lay, _, err := readLayout(layoutPath)
+		if err != nil {
+			t.Fatal(err)
+		}
+		tokensPath := filepath.Join(repoRoot, "design", "tokens.css")
+		if err := checkLayoutTokens(lay, tokensPath); err != nil {
+			t.Fatalf("仓库里的令牌应当一致：%v", err)
+		}
+		orig, err := os.ReadFile(tokensPath)
+		if err != nil {
+			t.Fatal(err)
+		}
+		vals := map[string]int64{}
+		for _, f := range lay.scalars() {
+			vals[f.key] = *f.v
+		}
+		for _, lt := range layoutTokens {
+			t.Run("tokens 子命令 "+lt.token, func(t *testing.T) {
+				design := filepath.Join(t.TempDir(), "design")
+				copyDirFiles(t, filepath.Join(repoRoot, "design"), design)
+				from := fmt.Sprintf("%s: %dpx;", lt.token, vals[lt.key])
+				to := fmt.Sprintf("%s: %dpx;", lt.token, vals[lt.key]+2)
+				if !strings.Contains(string(orig), from) {
+					t.Fatalf("tokens.css 里找不到 %q", from)
+				}
+				if err := os.WriteFile(filepath.Join(design, "tokens.css"), []byte(strings.Replace(string(orig), from, to, 1)), 0o644); err != nil {
+					t.Fatal(err)
+				}
+				_, err := generateTokensWithLayout(design, layoutPath)
+				for _, want := range []string{"字段 " + lt.key + " ", lt.token, fmt.Sprint(vals[lt.key]), fmt.Sprintf("%dpx", vals[lt.key]+2)} {
+					if err == nil || !strings.Contains(err.Error(), want) {
+						t.Errorf("应当失败并包含 %q，实际：%v", want, err)
+					}
+				}
+			})
+		}
+		t.Run("默认生成 --hx-node-row", func(t *testing.T) {
+			root := t.TempDir()
+			copyDirFiles(t, filepath.Join(repoRoot, "design"), filepath.Join(root, "design"))
+			copyDirFiles(t, filepath.Join(repoRoot, "schema"), filepath.Join(root, "schema"))
+			bad := strings.Replace(string(orig), "--hx-node-row: 24px;", "--hx-node-row: 26px;", 1)
+			if bad == string(orig) {
+				t.Fatal("tokens.css 里找不到 --hx-node-row: 24px;")
+			}
+			if err := os.WriteFile(filepath.Join(root, "design", "tokens.css"), []byte(bad), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			_, err := Generate(root)
+			for _, want := range []string{"字段 row ", "--hx-node-row", "24", "26px"} {
+				if err == nil || !strings.Contains(err.Error(), want) {
+					t.Errorf("默认生成应当失败并包含 %q，实际：%v", want, err)
+				}
+			}
+		})
+	})
+}
 
 func TestTables(t *testing.T) {
 	t.Run("C14-T5 状态机", func(t *testing.T) {

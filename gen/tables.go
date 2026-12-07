@@ -196,3 +196,69 @@ func NodeCanTransition(from, to NodeState) bool {
 func NodeIsTerminal(s NodeState) bool {
 	return nodeTerminal[s]
 }
+
+// LayoutTidy 是整理布局的间距（W.06.11）。
+type LayoutTidy struct {
+	GapX     int64
+	GapY     int64
+	Band     int64
+	WrapOver int64
+	WrapCols int64
+}
+
+// LayoutPlace 是后端为新节点定坐标的参数（U.05-R6）。
+type LayoutPlace struct {
+	GapX    int64
+	GapY    int64
+	ScanMax int64
+}
+
+// LayoutTable 是 layout.yaml 的布局常数（W.06.10 §5.1、U.05-R3）。
+type LayoutTable struct {
+	NodeW        int64
+	NodeWSm      int64
+	Head         int64
+	Pad          int64
+	Row          int64
+	Widget       int64
+	WidgetArea   int64
+	Groove       int64
+	Thumb        int64
+	Foot         int64
+	Grid         int64
+	Port         int64
+	PortHit      int64
+	SnapR        int64
+	EdgeHit      int64
+	NoteW        int64
+	NoteH        int64
+	MaxWidgets   int64
+	CompactTypes []string
+	Tidy         LayoutTidy
+	Place        LayoutPlace
+}
+
+// Layout 是 layout.yaml，前后端共用（U.05-R3）。
+var Layout = LayoutTable{
+	NodeW:        236,
+	NodeWSm:      184,
+	Head:         38,
+	Pad:          6,
+	Row:          24,
+	Widget:       28,
+	WidgetArea:   92,
+	Groove:       13,
+	Thumb:        72,
+	Foot:         26,
+	Grid:         20,
+	Port:         10,
+	PortHit:      18,
+	SnapR:        18,
+	EdgeHit:      14,
+	NoteW:        220,
+	NoteH:        120,
+	MaxWidgets:   4,
+	CompactTypes: []string{"资源", "分支", "人工", "子图端口", "账本", "汇合"},
+	Tidy:         LayoutTidy{GapX: 72, GapY: 36, Band: 96, WrapOver: 12, WrapCols: 6},
+	Place:        LayoutPlace{GapX: 72, GapY: 36, ScanMax: 50},
+}

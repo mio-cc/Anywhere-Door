@@ -383,6 +383,14 @@ export function nodeIsTerminal(s: NodeState): boolean {
 `)
 	}
 
+	// 布局常数（W.06.10 §5.1、U.05-R3）
+	if lay, raw, e := readLayout(filepath.Join(dir, "layout.yaml")); e != nil {
+		errs.add("%v", e)
+	} else {
+		emitLayoutGo(&gw, lay)
+		addTS("LAYOUT", "layout.yaml", "布局常数（W.06.10 §5.1、U.05-R3）", raw)
+	}
+
 	// 快捷键总表（只给前端，W.02.04 §4.1、C.14 §5.3）
 	var scs []shortcutYAML
 	if raw, e := readYAMLStrict(filepath.Join(dir, "shortcuts.yaml"), &scs); e != nil {
@@ -441,4 +449,313 @@ export function nodeIsTerminal(s: NodeState): boolean {
 	}
 	goSrc, err = formatGo("gen/tables.go", gw.String())
 	return goSrc, []byte(tw.String()), err
+}
+
+// 布局常数 layout.yaml（W.06.10 §5.1）。全部用指针，以区分"没写"和 0。
+type layoutTidyYAML struct {
+	GapX     *int64 `yaml:"gap_x"`
+	GapY     *int64 `yaml:"gap_y"`
+	Band     *int64 `yaml:"band"`
+	WrapOver *int64 `yaml:"wrap_over"`
+	WrapCols *int64 `yaml:"wrap_cols"`
+}
+
+type layoutPlaceYAML struct {
+	GapX    *int64 `yaml:"gap_x"`
+	GapY    *int64 `yaml:"gap_y"`
+	ScanMax *int64 `yaml:"scan_max"`
+}
+
+type layoutYAML struct {
+	NodeW        *int64           `yaml:"node_w"`
+	NodeWSm      *int64           `yaml:"node_w_sm"`
+	Head         *int64           `yaml:"head"`
+	Pad          *int64           `yaml:"pad"`
+	Row          *int64           `yaml:"row"`
+	Widget       *int64           `yaml:"widget"`
+	WidgetArea   *int64           `yaml:"widget_area"`
+	Groove       *int64           `yaml:"groove"`
+	Thumb        *int64           `yaml:"thumb"`
+	Foot         *int64           `yaml:"foot"`
+	Grid         *int64           `yaml:"grid"`
+	Port         *int64           `yaml:"port"`
+	PortHit      *int64           `yaml:"port_hit"`
+	SnapR        *int64           `yaml:"snap_r"`
+	EdgeHit      *int64           `yaml:"edge_hit"`
+	NoteW        *int64           `yaml:"note_w"`
+	NoteH        *int64           `yaml:"note_h"`
+	MaxWidgets   *int64           `yaml:"max_widgets"`
+	CompactTypes []string         `yaml:"compact_types"`
+	Tidy         *layoutTidyYAML  `yaml:"tidy"`
+	Place        *layoutPlaceYAML `yaml:"place"`
+}
+
+type layoutField struct {
+	key, goName string
+	v           *int64
+}
+
+func (l *layoutYAML) scalars() []layoutField {
+	return []layoutField{
+		{"node_w", "NodeW", l.NodeW}, {"node_w_sm", "NodeWSm", l.NodeWSm}, {"head", "Head", l.Head},
+		{"pad", "Pad", l.Pad}, {"row", "Row", l.Row}, {"widget", "Widget", l.Widget},
+		{"widget_area", "WidgetArea", l.WidgetArea}, {"groove", "Groove", l.Groove}, {"thumb", "Thumb", l.Thumb},
+		{"foot", "Foot", l.Foot}, {"grid", "Grid", l.Grid}, {"port", "Port", l.Port},
+		{"port_hit", "PortHit", l.PortHit}, {"snap_r", "SnapR", l.SnapR}, {"edge_hit", "EdgeHit", l.EdgeHit},
+		{"note_w", "NoteW", l.NoteW}, {"note_h", "NoteH", l.NoteH}, {"max_widgets", "MaxWidgets", l.MaxWidgets},
+	}
+}
+
+func (t *layoutTidyYAML) fields() []layoutField {
+	return []layoutField{{"gap_x", "GapX", t.GapX}, {"gap_y", "GapY", t.GapY}, {"band", "Band", t.Band}, {"wrap_over", "WrapOver", t.WrapOver}, {"wrap_cols", "WrapCols", t.WrapCols}}
+}
+
+func (p *layoutPlaceYAML) fields() []layoutField {
+	return []layoutField{{"gap_x", "GapX", p.GapX}, {"gap_y", "GapY", p.GapY}, {"scan_max", "ScanMax", p.ScanMax}}
+}
+
+// readLayout 严格读取 layout.yaml：未知键、缺字段、负数、重复 compact_types、tidy/place 子键缺失或多余都报错（C14-T11）。
+func readLayout(path string) (*layoutYAML, []byte, error) {
+	var l layoutYAML
+	raw, err := readYAMLStrict(path, &l)
+	if err != nil {
+		return nil, nil, err
+	}
+	var errs genErrors
+	check := func(prefix string, fs []layoutField) {
+		for _, f := range fs {
+			if f.v == nil {
+				errs.add("layout.yaml：缺少字段 %s%s", prefix, f.key)
+			} else if *f.v < 0 {
+				errs.add("layout.yaml：%s%s = %d 不能为负数", prefix, f.key, *f.v)
+			}
+		}
+	}
+	check("", l.scalars())
+	if l.CompactTypes == nil {
+		errs.add("layout.yaml：缺少字段 compact_types")
+	}
+	seen := map[string]bool{}
+	for i, s := range l.CompactTypes {
+		if strings.TrimSpace(s) == "" || strings.TrimSpace(s) != s {
+			errs.add("layout.yaml：compact_types[%d] 不能为空或含首尾空白", i)
+		} else if seen[s] {
+			errs.add("layout.yaml：compact_types[%d] %q 重复", i, s)
+		}
+		seen[s] = true
+	}
+	if l.Tidy == nil {
+		errs.add("layout.yaml：缺少字段 tidy")
+	} else {
+		check("tidy.", l.Tidy.fields())
+	}
+	if l.Place == nil {
+		errs.add("layout.yaml：缺少字段 place")
+	} else {
+		check("place.", l.Place.fields())
+	}
+	if err := errs.err(); err != nil {
+		return nil, nil, err
+	}
+	return &l, raw, nil
+}
+
+func emitLayoutGo(gw *strings.Builder, l *layoutYAML) {
+	gw.WriteString("// LayoutTidy 是整理布局的间距（W.06.11）。\ntype LayoutTidy struct {\n")
+	for _, f := range l.Tidy.fields() {
+		fmt.Fprintf(gw, "\t%s int64\n", f.goName)
+	}
+	gw.WriteString("}\n\n// LayoutPlace 是后端为新节点定坐标的参数（U.05-R6）。\ntype LayoutPlace struct {\n")
+	for _, f := range l.Place.fields() {
+		fmt.Fprintf(gw, "\t%s int64\n", f.goName)
+	}
+	gw.WriteString("}\n\n// LayoutTable 是 layout.yaml 的布局常数（W.06.10 §5.1、U.05-R3）。\ntype LayoutTable struct {\n")
+	for _, f := range l.scalars() {
+		fmt.Fprintf(gw, "\t%s int64\n", f.goName)
+	}
+	gw.WriteString("\tCompactTypes []string\n\tTidy LayoutTidy\n\tPlace LayoutPlace\n}\n\n")
+	gw.WriteString("// Layout 是 layout.yaml，前后端共用（U.05-R3）。\nvar Layout = LayoutTable{\n")
+	for _, f := range l.scalars() {
+		fmt.Fprintf(gw, "\t%s: %d,\n", f.goName, *f.v)
+	}
+	fmt.Fprintf(gw, "\tCompactTypes: %s,\n\tTidy: LayoutTidy{", goStrings("string", l.CompactTypes))
+	for i, f := range l.Tidy.fields() {
+		if i > 0 {
+			gw.WriteString(", ")
+		}
+		fmt.Fprintf(gw, "%s: %d", f.goName, *f.v)
+	}
+	gw.WriteString("},\n\tPlace: LayoutPlace{")
+	for i, f := range l.Place.fields() {
+		if i > 0 {
+			gw.WriteString(", ")
+		}
+		fmt.Fprintf(gw, "%s: %d", f.goName, *f.v)
+	}
+	gw.WriteString("},\n}\n\n")
+}
+
+// layoutTokens 是 layout.yaml 与 design/tokens.css 必须相等的 7 项（C.14 §5.3、§5.4）。
+var layoutTokens = []struct{ key, token string }{
+	{"node_w", "--hx-node-w"}, {"node_w_sm", "--hx-node-w-sm"}, {"head", "--hx-node-head"},
+	{"row", "--hx-node-row"}, {"widget", "--hx-node-widget"}, {"grid", "--hx-grid"}, {"port", "--hx-port"},
+}
+
+// cssCustomProps 读出（已去掉注释的）CSS 里每个 --hx-* 自定义属性第一次出现的值。
+func cssCustomProps(src string) map[string]string {
+	out := map[string]string{}
+	for _, part := range strings.Split(src, ";") {
+		if i := strings.LastIndexAny(part, "{}"); i >= 0 {
+			part = part[i+1:]
+		}
+		part = strings.TrimSpace(part)
+		if !strings.HasPrefix(part, "--hx-") {
+			continue
+		}
+		name, val, ok := strings.Cut(part, ":")
+		if !ok {
+			continue
+		}
+		name = strings.TrimSpace(name)
+		if _, dup := out[name]; !dup {
+			out[name] = strings.TrimSpace(val)
+		}
+	}
+	return out
+}
+
+func isPxInt(v string) bool {
+	n := strings.TrimSuffix(v, "px")
+	if n == v || n == "" {
+		return false
+	}
+	for _, c := range n {
+		if c < '0' || c > '9' {
+			return false
+		}
+	}
+	return true
+}
+
+// checkLayoutTokens 比较 layout.yaml 的 7 项与 design/tokens.css 的对应令牌：CSS 值必须是带 px 的整数，去掉单位后与 YAML 相等（C14-T13）。
+func checkLayoutTokens(l *layoutYAML, tokensPath string) error {
+	raw, err := os.ReadFile(tokensPath)
+	if err != nil {
+		return fmt.Errorf("读取 %s：%w", tokensPath, err)
+	}
+	src, err := stripCSSComments(normalizeLF(raw), "design/tokens.css")
+	if err != nil {
+		return err
+	}
+	props := cssCustomProps(src)
+	vals := map[string]int64{}
+	for _, f := range l.scalars() {
+		vals[f.key] = *f.v
+	}
+	var errs genErrors
+	for _, lt := range layoutTokens {
+		want := vals[lt.key]
+		v, ok := props[lt.token]
+		switch {
+		case !ok:
+			errs.add("layout.yaml 字段 %s = %d：design/tokens.css 没有定义令牌 %s", lt.key, want, lt.token)
+		case !isPxInt(v):
+			errs.add("layout.yaml 字段 %s = %d：design/tokens.css 的 %s = %q 必须是带 px 的整数", lt.key, want, lt.token, v)
+		case strings.TrimSuffix(v, "px") != fmt.Sprint(want):
+			errs.add("layout.yaml 字段 %s = %d 与 design/tokens.css 的 %s = %s 不一致", lt.key, want, lt.token, v)
+		}
+	}
+	return errs.err()
+}
+
+// generateTokensWithLayout 先读取并校验布局表、比较 7 个布局令牌，再生成令牌与主题（tokens 子命令与默认生成共用，C.14 §5.4）。
+func generateTokensWithLayout(designDir, layoutPath string) ([]Output, error) {
+	l, _, err := readLayout(layoutPath)
+	if err != nil {
+		return nil, err
+	}
+	if err := checkLayoutTokens(l, filepath.Join(designDir, "tokens.css")); err != nil {
+		return nil, err
+	}
+	return generateTokens(designDir)
+}
+
+// readLayoutVectors 只检查 layout_vectors.json 的形状：名称唯一、字段完整、数值合法（C14-T12）。几何结果由 W.06.10 / E.17.02 验收。
+func readLayoutVectors(path string) error {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return fmt.Errorf("读取 %s：%w", path, err)
+	}
+	var items []map[string]json.RawMessage
+	if err := json.Unmarshal(b, &items); err != nil {
+		return fmt.Errorf("layout_vectors.json：不是合法的 JSON 数组：%w", err)
+	}
+	var errs genErrors
+	if len(items) == 0 {
+		errs.add("layout_vectors.json：至少要有一个向量")
+	}
+	seen := map[string]bool{}
+	for i, it := range items {
+		at := fmt.Sprintf("layout_vectors.json[%d]", i)
+		for _, k := range []string{"name", "def", "node", "expect"} {
+			if _, ok := it[k]; !ok {
+				errs.add("%s：缺少字段 %s", at, k)
+			}
+		}
+		if raw, ok := it["name"]; ok {
+			var name string
+			if json.Unmarshal(raw, &name) != nil || strings.TrimSpace(name) == "" {
+				errs.add("%s：name 必须是非空字符串", at)
+			} else if seen[name] {
+				errs.add("%s：name %q 重复", at, name)
+			} else {
+				seen[name] = true
+				at += "（" + name + "）"
+			}
+		}
+		if raw, ok := it["def"]; ok {
+			var d string
+			if json.Unmarshal(raw, &d) != nil || strings.TrimSpace(d) == "" {
+				errs.add("%s：def 必须是非空字符串", at)
+			}
+		}
+		if raw, ok := it["node"]; ok {
+			var n map[string]json.RawMessage
+			if json.Unmarshal(raw, &n) != nil || n == nil {
+				errs.add("%s：node 必须是对象", at)
+			}
+		}
+		raw, ok := it["expect"]
+		if !ok {
+			continue
+		}
+		var ex map[string]json.RawMessage
+		if json.Unmarshal(raw, &ex) != nil || ex == nil {
+			errs.add("%s：expect 必须是对象", at)
+			continue
+		}
+		for _, k := range []string{"w", "h"} {
+			r, ok := ex[k]
+			if !ok {
+				errs.add("%s：expect 缺少 %s", at, k)
+				continue
+			}
+			var n int64
+			if json.Unmarshal(r, &n) != nil || n < 0 {
+				errs.add("%s：expect.%s 必须是非负整数", at, k)
+			}
+		}
+		for _, k := range []string{"in", "out", "widgets"} {
+			r, ok := ex[k]
+			if !ok {
+				errs.add("%s：expect 缺少 %s", at, k)
+				continue
+			}
+			var l []string
+			if json.Unmarshal(r, &l) != nil || l == nil {
+				errs.add("%s：expect.%s 必须是字符串数组", at, k)
+			}
+		}
+	}
+	return errs.err()
 }

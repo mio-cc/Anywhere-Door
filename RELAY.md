@@ -18,6 +18,50 @@
 
 ---
 
+## 2026-12-08 · C.14 / m1-layout-contract · 设计方代表 · 本地 squash 合并登记
+- 依据：设计仓库 K444 提交 `90d4a0b`；片级评审 `f8ff314`；C.14 gates 13/13 全部通过
+- 完成：`slice/m1-layout-contract` 已通过合并前 gates，准备 squash 合并到 `main`；包含布局源、布局向量、生成器 `LAYOUT`、资产同步副本、C14-T11–T13 和独立评审
+- 进行中：无
+- 下一步：提交本次 squash，随后推送 `main`、删除已合并片分支；设计方回写真实合并提交号并冻结 C.14/G.16
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：修复片级 `relay slice m1-layout-contract` EXIT=0；合并前 gates 01–13 全部 EXIT=0（验证者：协调方）
+- 评审：`docs/relay/C.14.review.md` 第二轮 10/10 符合（评审者：anydoor-frontend）
+- 提交 / 推送：本次 squash 提交待生成 / 未推送
+
+## 2026-12-08 04:15 · C.14 · anydoor-frontend（评审者/验证者，不是实施者） · 独立评审
+- 依据：设计仓库提交 90d4a0b（K443、K444；docs/relay/C.14.json）；被评审提交 0ac47c8、780b556、e772c81、523f083、2ef263e
+- 完成：独立验证和交叉评审（只读，没有改代码、测试、工具或 JSON）
+- 进行中：无
+- 下一步：设计方安排 m1-layout-contract 合并和 C.14 冻结，之后开放 W.06.10
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：完整 `relay check C.14` ①–⑦ 全部通过，⑤ 覆盖 13/13，EXIT=0；`go test ./tools/gen` EXIT=0；TestLayout（T11/T12/T13）全部 PASS；git diff --check EXIT=0；cmp EXIT=0（验证者：anydoor-frontend）
+- 评审：docs/relay/C.14.review.md，10 行全部符合（评审者：anydoor-frontend）
+- 提交 / 推送：本条与评审文件同一次提交 / 未推送（按规定不推送、不合并）
+
+## 2026-12-08 04:05 · C.14 · anydoor-backend · 交付
+- 依据：设计仓库提交 90d4a0b（K444；docs/relay/C.14.json）。已执行 `relay start C.14 --resume --accept-docs`。读过的改动：C_契约层/C.14_代码生成映射.md 的实施卡和变更记录，补登记了 B.06.00 资产同步副本 `internal/app/assets/schema/builtin/layout.yaml`，只允许逐字节复制 `schema/builtin/layout.yaml`。处理：逐字节复制（cmp 退出码 0），没有改资产测试、嵌入代码或其他 internal/ 文件
+- 完成：实施卡全部条目；测试用例 C14-T1–T13
+- 进行中：无
+- 下一步：由另一方独立验证和评审（docs/relay/C.14.review.md）
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：完整 `go run ./tools/relay check C.14` ①–⑦ 全部通过，exit=0；⑤ 覆盖 13/13；⑦ `tools/build -check` 通过（生成物改了 0 个，golangci-lint 0 issues，depcheck、quirkscheck、typenamecheck 没有违规，web lint 0 errors / 27 warnings，go test 全过，Vitest 上海时区 87 个文件 293 个测试、纽约时区 8 个文件 17 个测试全过）；检查结束时工作树干净（验证者：anydoor-backend，待另一方复现）
+- 评审：未开始
+- 提交 / 推送：0ac47c8、780b556、e772c81、523f083；本条单独提交 / 未推送、未合并（按规定由设计方做）
+
+## 2026-12-08 03:29 · C.14 · anydoor-backend · 领取
+- 依据：设计仓库提交 cb67a69（docs/relay/C.14.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/C.14.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-08 · m1-api · 设计方代表 · 本地 squash 合并登记
 - 依据：设计仓库 K441 提交 87da962；片级最终评审提交 ccf7758
 - 完成：`slice/m1-api` 已 squash 合并到 `main`，合并提交 `23d1ac6`。包含 E.01.01、B.06.00、B.06.01、B.04.01、B.04.02、E.16.08、B.04.16、W.12.01；最终整片 relay slice EXIT=0，交叉评审和合并前 gates 已完成

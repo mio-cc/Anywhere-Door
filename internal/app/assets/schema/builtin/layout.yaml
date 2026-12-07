@@ -1,0 +1,24 @@
+# 布局常数（W.06.10 §5.1、U.05-R3–R6，P.09 K102）。
+# 前端几何（W.06.10、W.06.11）和后端定坐标（E.17.02）读同一份数据：tools/gen 生成 gen/tables.go 的 Layout 和 generated/tables.ts 的 LAYOUT（C.14 §2、G.16）。
+# 带 --hx-* 注释的 7 项必须与 design/tokens.css 里对应令牌的值相等，不等时 go run ./tools/gen 和 go run ./tools/gen tokens 都失败。
+node_w: 236          # --hx-node-w
+node_w_sm: 184       # --hx-node-w-sm
+head: 38             # --hx-node-head
+pad: 6               # 端口区上下内边距
+row: 24              # --hx-node-row：端口行
+widget: 28           # --hx-node-widget：控件行
+widget_area: 92      # 多行文本 / 代码控件行（固定 3 行，U.10.07-R1；demo v0.5 37_nodes.js）
+groove: 13           # 控件凹槽：上下内边距 12 + 分隔线 1
+thumb: 72            # 子图缩略图区：缩略图 64 + 上下间距 8（U.10.04 §1）
+foot: 26             # 状态脚
+grid: 20             # --hx-grid
+port: 10             # --hx-port
+port_hit: 18         # 端口热区（U.05-R5）
+snap_r: 18           # 拖线吸附半径，屏幕像素（U.10.03 §3）
+edge_hit: 14         # 连线热区宽（U.10.03 §2）
+note_w: 220          # 便签缺省宽（Note.size 缺省时）
+note_h: 120          # 便签缺省高
+max_widgets: 4       # 节点上最多几个参数（C.03.05-R1）
+compact_types: [资源, 分支, 人工, 子图端口, 账本, 汇合]   # 紧凑宽度（U.05 §2）；扩展节点为标准宽度
+tidy: { gap_x: 72, gap_y: 36, band: 96, wrap_over: 12, wrap_cols: 6 }   # W.06.11
+place: { gap_x: 72, gap_y: 36, scan_max: 50 }                          # U.05-R6（后端为新节点定坐标）

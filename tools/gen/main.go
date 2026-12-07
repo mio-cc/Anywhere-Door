@@ -21,7 +21,7 @@ func main() {
 	if len(os.Args) > 1 {
 		switch os.Args[1] {
 		case "tokens":
-			outs, err = generateTokens(filepath.Join(".", "design"))
+			outs, err = generateTokensWithLayout(filepath.Join(".", "design"), filepath.Join(".", "schema", "builtin", "layout.yaml"))
 		case "icons":
 			outs, err = generateIcons(filepath.Join(".", "design", "icons"), filepath.Join(".", "schema", "builtin", "aliases.yaml"))
 		case "fonts":

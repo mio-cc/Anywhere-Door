@@ -549,6 +549,48 @@ export function nodeCanTransition(from: NodeState, to: NodeState): boolean {
 export function nodeIsTerminal(s: NodeState): boolean {
   return nodeTerminal.includes(s);
 }
+/** 布局常数（W.06.10 §5.1、U.05-R3）（layout.yaml） */
+export const LAYOUT = {
+  "node_w": 236,
+  "node_w_sm": 184,
+  "head": 38,
+  "pad": 6,
+  "row": 24,
+  "widget": 28,
+  "widget_area": 92,
+  "groove": 13,
+  "thumb": 72,
+  "foot": 26,
+  "grid": 20,
+  "port": 10,
+  "port_hit": 18,
+  "snap_r": 18,
+  "edge_hit": 14,
+  "note_w": 220,
+  "note_h": 120,
+  "max_widgets": 4,
+  "compact_types": [
+    "资源",
+    "分支",
+    "人工",
+    "子图端口",
+    "账本",
+    "汇合"
+  ],
+  "tidy": {
+    "gap_x": 72,
+    "gap_y": 36,
+    "band": 96,
+    "wrap_over": 12,
+    "wrap_cols": 6
+  },
+  "place": {
+    "gap_x": 72,
+    "gap_y": 36,
+    "scan_max": 50
+  }
+} as const;
+
 
 /** 快捷键总表（U.13.04、W.02.04 §4.1）（shortcuts.yaml） */
 export const SHORTCUTS = [
