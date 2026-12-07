@@ -22,7 +22,7 @@
     "W_前端实现_web/W_前端实现_web.md": "sha256:e9b65d2d0101b8727e1aa0adf07d8749c80e17d017f5d3d7e23a3fb133713d48"
   },
   "stubs": [],
-  "state": "delivered",
+  "state": "merged",
   "slice": "m1-api",
   "base": "c1254846315ba553a2d7b52e5ed1724e89c583ac",
   "head": "c2837b62947c01369a184ff1e4adfae5352b7640"

@@ -26,7 +26,7 @@
     "S_安全与隐私/S.04_授权与审批规则.md": "sha256:ac4035b88424c2203edbbf4e20e987232ab25428204acb019d5d1ba1ee576dc7"
   },
   "stubs": [],
-  "state": "delivered",
+  "state": "merged",
   "slice": "m1-api",
   "base": "c6356017ac047db33a6928b43cc533c711019e62",
   "head": "b23a9f4721008ad71dd3b3aa0699d8b212490864"

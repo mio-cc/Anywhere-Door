@@ -85,7 +85,7 @@
     "internal/app/session/session.go",
     "internal/app/session/session_test.go"
   ],
-  "state": "delivered",
+  "state": "merged",
   "slice": "m1-api",
   "base": "9e2d8f59f0f60d12ed539710c7bd4827e6832f70",
   "head": "9219f6a1f11bfe455b8fd2202346d8089f090189"

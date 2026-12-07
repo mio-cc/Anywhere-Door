@@ -37,7 +37,7 @@
     "internal/app/graph/graph.go",
     "internal/app/graph/graph_test.go"
   ],
-  "state": "delivered",
+  "state": "merged",
   "slice": "m1-api",
   "base": "b23a9f4721008ad71dd3b3aa0699d8b212490864",
   "head": "8f8f8514b1cdbb66200a39eac14d603d15fd27bc"

@@ -34,7 +34,7 @@
     "internal/app/ops/ops_test.go",
     "internal/app/runs/runs.go"
   ],
-  "state": "delivered",
+  "state": "merged",
   "slice": "m1-api",
   "base": "8f8f8514b1cdbb66200a39eac14d603d15fd27bc",
   "head": "153bafc3753b98de6a2a2ddcf19d3e892f8f88cb"

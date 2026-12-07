@@ -42,7 +42,7 @@
     "engine/llm/fake/demo.go",
     "engine/llm/fake/demo_test.go"
   ],
-  "state": "delivered",
+  "state": "merged",
   "slice": "m1-api",
   "base": "49f789fe09bbc145614a4e170d793af357d0bc64",
   "head": "9e2d8f59f0f60d12ed539710c7bd4827e6832f70"
