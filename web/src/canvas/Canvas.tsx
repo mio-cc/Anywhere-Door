@@ -19,6 +19,9 @@ import { newUlid } from '@/lib/protocol';
 import { keys } from '@/shell/keys/registry';
 import { themeController } from '@/shell/theme/themeController';
 import { CanvasEngine } from './core/engine';
+import { createNodeLayer } from './core/render/node';
+import { createEdgeLayer } from './core/render/edge';
+import { createLodModule } from './core/render/lod';
 import type { CanvasKind, EngineCommands, EngineEvents } from './core/types';
 import { adaptKeys, adaptTheme } from './adapters';
 import { CanvasOverlays } from './CanvasOverlays';
@@ -85,16 +88,20 @@ export function Canvas(p: CanvasProps): JSX.Element {
   useEffect(() => {
     const el = root.current;
     if (!el) return undefined;
-    const eng = new CanvasEngine(el, {
-      kind,
-      ui: app.ui,
-      catalog: app.catalog,
-      keys: kind === 'main' ? adaptKeys(keys) : null,
-      theme: adaptTheme(themeController),
-      t: dyn,
-      newId: () => newUlid(),
-      icon,
-    });
+    const eng = new CanvasEngine(
+      el,
+      {
+        kind,
+        ui: app.ui,
+        catalog: app.catalog,
+        keys: kind === 'main' ? adaptKeys(keys) : null,
+        theme: adaptTheme(themeController),
+        t: dyn,
+        newId: () => newUlid(),
+        icon,
+      },
+      { nodes: createNodeLayer, edges: createEdgeLayer, lod: createLodModule },
+    );
     engineRef.current = eng;
     setEngine(eng);
     if (kind === 'main') register?.(eng);

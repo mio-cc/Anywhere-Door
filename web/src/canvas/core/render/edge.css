@@ -1,0 +1,104 @@
+/* W.06.04 §5.1、§6.3–§6.6。线宽 1.75 / 2.5、光晕 6、热区 14 是 U.10.03 §2 规定的几何量（G.06.03-R1 令牌范围不含描边宽度）。
+   第 3 级用 --_inv = 1/k 换算成屏幕 1px / 14px（U.10.06-R2）。不使用 filter（U.17-R8）。 */
+.hx-edge path {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.hx-edge__glow {
+  stroke: var(--_ec);
+  stroke-width: 6;
+  opacity: 0;
+}
+
+.hx-edge__line {
+  stroke: var(--_ec);
+  stroke-width: 1.75;
+  opacity: 0.75;
+}
+
+.hx-edge__hit {
+  stroke: transparent;
+  stroke-width: 14;
+  pointer-events: stroke;
+}
+
+.hx-edge.is-hover .hx-edge__line,
+.hx-edge.is-selected .hx-edge__line,
+.hx-edge.is-flow .hx-edge__line {
+  stroke-width: 2.5;
+}
+
+.hx-edge.is-selected .hx-edge__glow {
+  opacity: 0.18;
+}
+
+.hx-edge.is-done .hx-edge__line {
+  opacity: 1;
+}
+
+.hx-edge.is-inactive .hx-edge__line {
+  stroke-dasharray: 4 4;
+  opacity: 0.35;
+}
+
+.hx-edge.is-bad .hx-edge__line {
+  stroke-dasharray: 4 4;
+}
+
+.hx-edge.is-ghost .hx-edge__line {
+  stroke: var(--hx-model);
+  stroke-dasharray: 5 4;
+}
+
+.hx-edge.is-ghost-remove .hx-edge__line {
+  stroke: var(--hx-danger);
+  stroke-dasharray: 5 4;
+}
+
+.hx-edge__flow {
+  fill: none;
+  stroke: var(--hx-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 11;
+  animation: hx-edge-flow var(--hx-t-flow) linear infinite;
+}
+
+.hx-edges__preview {
+  fill: none;
+  stroke: var(--_ec);
+  stroke-width: 1.75;
+  visibility: hidden;
+}
+
+.hx-edges__preview.is-visible {
+  visibility: visible;
+}
+
+.hx-edges__preview.is-snap {
+  stroke-width: 2.5;
+}
+
+.hx-edges__preview.is-bad {
+  stroke: var(--hx-danger);
+  stroke-dasharray: 4 4;
+}
+
+.hx-canvas[class~='lod-3'] .hx-edge__line {
+  stroke-width: calc(1px * var(--_inv, 1));
+}
+
+.hx-canvas[class~='lod-3'] .hx-edge__hit {
+  stroke-width: calc(14px * var(--_inv, 1));
+}
+
+html[data-motion='reduce'] .hx-edge__flow {
+  animation: none;
+}
+
+@keyframes hx-edge-flow {
+  to {
+    stroke-dashoffset: -12;
+  }
+}

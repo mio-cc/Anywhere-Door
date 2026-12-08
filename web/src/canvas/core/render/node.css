@@ -1,0 +1,342 @@
+/* W.06.03 §5.1、§6.2–§6.6：节点外观。高度只用 --hx-node-head / --hx-node-row 令牌，与 W.06.10 布局常数一致（U.17-R2）。
+   类别色 --_cc 只用于图标格底色 13% 与左上角晕染 9%（U.23-R3、U.08-R3）。 */
+.hx-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1px solid var(--hx-line-2);
+  border-radius: var(--hx-r-md);
+  background: var(--hx-bg-2);
+  color: var(--hx-text-1);
+  font-size: var(--hx-fs-12);
+  will-change: transform;
+}
+
+/* 左上角晕染 9%：G.06.03-R1 禁用 color-mix，改用伪元素 + opacity */
+.hx-node::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 0 0, var(--_cc, transparent), transparent 60%);
+  content: '';
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.hx-node__head {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 6px;
+  height: var(--hx-node-head);
+  padding: 0 8px;
+}
+
+.hx-node__mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  border-radius: var(--hx-r-md) 0 0 var(--hx-r-md);
+  background: var(--_mark, transparent);
+}
+
+.hx-node__ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  position: relative;
+  border-radius: var(--hx-r-sm);
+  color: var(--hx-text-2);
+}
+
+/* 图标格底色 13%（U.23-R3）：伪元素 + opacity，图标本身不随类别变色 */
+.hx-node__ico::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--_cc, transparent);
+  content: '';
+  opacity: 0.13;
+}
+
+.hx-node__ico > svg {
+  position: relative;
+}
+
+.hx-node__ttl {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hx-node__name,
+.hx-node__type {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hx-node__name {
+  font-size: var(--hx-fs-13);
+}
+
+.hx-node__type {
+  color: var(--hx-text-3);
+  font-size: var(--hx-fs-11);
+}
+
+.hx-node__meta {
+  color: var(--hx-text-3);
+  font-family: var(--hx-font-mono, monospace);
+  font-size: var(--hx-fs-11);
+}
+
+.hx-node__lock {
+  color: var(--hx-text-3);
+}
+
+.hx-node.is-frozen .hx-node__lock {
+  color: var(--hx-text-1);
+}
+
+.hx-node__ai {
+  padding: 0 4px;
+  border: 1px solid var(--hx-model-line);
+  border-radius: var(--hx-r-xs);
+  background: var(--hx-model-weak);
+  color: var(--hx-model);
+  font-size: var(--hx-fs-10);
+}
+
+.hx-node__st {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--hx-r-full);
+}
+
+/* 端口 */
+.hx-node__ports {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.hx-node__col {
+  display: flex;
+  flex-direction: column;
+}
+
+.hx-port {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 6px;
+  height: var(--hx-node-row);
+  padding: 0 10px;
+}
+
+.hx-port.is-out {
+  flex-direction: row-reverse;
+}
+
+.hx-port__dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 1.5px solid var(--_pc);
+  border-radius: var(--hx-r-full);
+  background: var(--hx-bg-2);
+}
+
+.hx-port.is-in .hx-port__dot {
+  left: -5px;
+}
+
+.hx-port.is-out .hx-port__dot {
+  right: -5px;
+}
+
+.hx-port.is-linked .hx-port__dot {
+  background: var(--_pc);
+}
+
+.hx-port__name {
+  color: var(--hx-text-2);
+  white-space: nowrap;
+}
+
+.hx-port.is-var .hx-port__name {
+  font-family: var(--hx-font-mono, monospace);
+}
+
+.hx-port.is-bad .hx-port__name {
+  color: var(--hx-danger);
+}
+
+/* 缩略图（容器节点，U.10.04 §1） */
+.hx-node__thumb {
+  position: relative;
+  height: 64px;
+  margin: 0 6px 6px;
+  border: 1px solid var(--hx-line-1);
+  border-radius: var(--hx-r-sm);
+  background: var(--hx-bg-thumb);
+  cursor: zoom-in;
+}
+
+.hx-node__thumb canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.hx-node__thumbhint {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  color: var(--hx-text-2);
+  font-size: var(--hx-fs-10);
+  opacity: 0;
+}
+
+.hx-node__thumb:hover {
+  border-color: var(--hx-line-3);
+}
+
+.hx-node__thumb:hover .hx-node__thumbhint {
+  opacity: 1;
+}
+
+/* 状态脚（§6.3） */
+.hx-node__foot {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-top: 1px solid var(--hx-line-1);
+  font-size: var(--hx-fs-11);
+}
+
+.hx-node__foot[hidden] {
+  display: none;
+}
+
+.hx-node__foot > i {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  transform-origin: left;
+  background: var(--hx-focus);
+}
+
+.hx-node__ftxt {
+  flex: 1;
+  font-weight: normal;
+}
+
+.hx-node__acts {
+  display: flex;
+  gap: 4px;
+}
+
+.hx-node.is-running .hx-node__st {
+  border: 2px solid var(--hx-focus);
+  border-right-color: transparent;
+  animation: hx-node-spin var(--hx-t-spin) linear infinite;
+}
+
+.hx-node.is-queued .hx-node__st {
+  border: 1.5px solid var(--hx-text-3);
+}
+
+.hx-node.is-done .hx-node__st {
+  background: var(--hx-ok);
+}
+
+.hx-node.is-failed {
+  border-color: var(--hx-danger);
+}
+
+.hx-node.is-failed .hx-node__st {
+  background: var(--hx-danger);
+}
+
+.hx-node.is-cancelled .hx-node__st,
+.hx-node.is-skipped .hx-node__st,
+.hx-node.is-cached .hx-node__st {
+  background: var(--hx-text-3);
+}
+
+.hx-node.is-last {
+  filter: saturate(0.5);
+}
+
+/* 选中、标记（U.10.05） */
+.hx-node.is-selected {
+  outline: 1.5px solid var(--hx-focus);
+  outline-offset: 2px;
+}
+
+.hx-node.is-dim {
+  opacity: 0.5;
+}
+
+.hx-node.is-ghost {
+  border-style: dashed;
+  border-color: var(--hx-model-line);
+  opacity: 0.7;
+}
+
+.hx-node.is-ghost-remove {
+  border-color: var(--hx-danger);
+  opacity: 0.5;
+}
+
+.hx-node.is-flash-1 {
+  animation: hx-node-flash var(--hx-t-4) var(--hx-ease) 1;
+}
+
+.hx-node.is-flash-2 {
+  animation: hx-node-flash var(--hx-t-4) var(--hx-ease) 2;
+}
+
+.hx-node.is-flash-model {
+  box-shadow: 0 0 0 3px var(--hx-model-weak);
+}
+
+.hx-node.is-unknown .hx-node__type {
+  color: var(--hx-text-3);
+}
+
+/* 减少动效：旋转弧换成静态半圆弧，闪烁改为静态外环（U.07.04 §2） */
+html[data-motion='reduce'] .hx-node.is-running .hx-node__st {
+  animation: none;
+}
+
+html[data-motion='reduce'] .hx-node.is-flash-1,
+html[data-motion='reduce'] .hx-node.is-flash-2 {
+  outline: 1.5px solid var(--hx-focus);
+  outline-offset: 2px;
+  animation: none;
+}
+
+@keyframes hx-node-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hx-node-flash {
+  50% {
+    outline: 1.5px solid var(--hx-focus);
+    outline-offset: 2px;
+  }
+}

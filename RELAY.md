@@ -18,6 +18,18 @@
 
 ---
 
+## 2026-12-09 · m1-canvas-render · 设计方代表 · 本地 squash 合并登记
+- 依据：设计仓库 `K449–K458`；四叶交付记录 `docs/relay/W.06.02.json`、`W.06.05.json`、`W.06.03.json`、`W.06.04.json`。
+- 完成：`slice/m1-canvas-render` 在 `main` `5f3b658` 后完成 rebase，正式交叉评审为 7 项符合、0 项不符合、1 项非阻塞观察；O-1 已由 K458（`ab52dd5`）关闭。rebase 后首次 gates 在 `f6ef7aa` 上 13 项 EXIT=0；随后发现领取 JSON 仍指向旧边界，按独立 range-diff 审计更新四叶 `base/head`（提交 `e756e0a`），当前精确范围 `go run ./tools/relay slice m1-canvas-render` 再次 EXIT=0，四叶①–⑥全部通过，⑦ build-check 通过。重基前后产品文件范围经独立核对一致。
+- 验证：最终 slice 覆盖 W.06.02 12/12、W.06.05 11/11、W.06.03 16/16、W.06.04 11/11；lint 0 errors / 29 warnings；Go 全仓通过；Vitest 上海 111 个文件 433/433、纽约 8 个文件 17/17。精确范围原始输出 `.relay/m1-canvas-render-rebased-final.log`，退出码 `.relay/m1-canvas-render-rebased-final.exit`；O.02 原始 summary `.relay/gates/m1-canvas-render/summary.txt`（`f6ef7aa`，整体 EXIT=0）。
+- 进行中：无；四叶 JSON 状态会随本次 squash 合并一并改为 `merged`。
+- 下一步：推送 main；设计方将 W.06.02、W.06.05、W.06.03、W.06.04 冻结并检查 stale；随后 B.04.03 重基到新 main，再由另一方独立验证、评审和运行 O.02 gates。
+- 桩：按 K451–K457 已登记的逐叶 `stubs`，本次未新增或扩展。
+- 上报单 / 阻塞：无；视觉与浏览器验收编号按 K450 归 W.12。
+- relay check：四叶精确范围最终 slice EXIT=0；O.02 gates 在 `f6ef7aa` 整体 EXIT=0。
+- 评审：`docs/relay/m1-canvas-render.review.md` 7 符合、0 不符合、1 项 O-1 非阻塞；O-1 已由 K458 收口，允许合并。
+- 提交 / 推送：本地 squash 合并 / 随后推送 main。
+
 ## 2026-12-09 · m1-blob-visibility · 设计方代表 · 本地 squash 合并登记
 - 依据：设计仓库 B.06.06/K451（`415e055`）；验证提交 `c389bef`；独立验证/评审记录 `8f616f5`。
 - 完成：`slice/m1-blob-visibility` 已通过最终 relay slice EXIT=0、O.02 gates 整体 EXIT=0；B.06.06 交付内容含产品层 Blob 可见性/脱敏服务与 B0606-T1–T7；前端侧独立验证 EXIT=0，评审 23 符合、0 不符合、0 有疑问。
@@ -135,6 +147,172 @@
 - 完成：无
 - 进行中：刚领取
 - 下一步：读任务包 .relay/tasks/B.06.06.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-09 02:12 · m1-canvas-render · 交叉评审者（后端线） · 交付（正式评审）
+- 依据：.relay/m1-canvas-render-final.log（最终 slice EXIT=0，slice head 3155923）+ 静态审查；K449–K457
+- 完成：正式评审 7 项符合、0 项不符合、1 项观察；已核实 K450 的 4 个视觉编号归 W.12；W.06.02/.05/.03 的 head 是 relay 自动写入，W.06.04 由最终 slice 自动改为 delivered；W.06.04 的 claimed_by"未注明"保持原样，不修改
+- 进行中：无
+- 下一步：设计方决定 O-1 后合并
+- 桩：无新增
+- 上报单 / 阻塞：无
+- relay check：最终 slice 四叶 ①–⑥ 通过（12/12、11/11、16/16、11/11），⑦ 通过；gen 0 改动；lint 0 errors / 29 warnings；Vitest 上海时区 433 个用例、纽约时区 17 个用例通过（验证者：父方）
+- 评审：docs/relay/m1-canvas-render.review.md：7 项符合 / 0 项不符合 / 1 项观察，允许合并（评审者：交叉评审者（后端线））
+- 提交 / 推送：本条与正式评审单独提交 / 未推送（推送由设计方做）
+
+## 2026-12-09 02:07 · m1-canvas-render · 交叉评审者（后端线） · 交付（片级交叉评审草稿）
+- 依据：设计仓库 K449–K457（docs/relay/W.06.02/.05/.03/.04.json）
+- 完成：整片交叉评审 7 项，全部符合；head 链 29e520d → ca32821 → 1c43ecf → 1fb4222 → 3155923 连续；四叶共 50 个测试编号都已覆盖，W0602-T13、W0605-T12、W0603-T17、W0604-T12 按 K450 归 W.12
+- 进行中：无
+- 下一步：设计方决定 O-1（是否在 G.02.06-R10 里写明"共享文件按裁决追加"的例外），然后合并
+- 桩：无新增
+- 上报单 / 阻塞：无；观察项 O-1 不阻塞
+- relay check：slice ①–④、⑥、⑦ 通过；lint 0 errors / 29 warnings（Canvas.tsx 的 2 条 react-refresh 是既有问题）
+- 评审：docs/relay/m1-canvas-render.review.md：7 项符合，0 项不符合，1 项观察，允许合并
+- 提交 / 推送：本条与评审文件、W.06.04.json 同一次提交 / 未推送（推送由设计方做）
+
+## 2026-12-09 01:58 · W.06.05 · anydoor-frontend · 续做（接受依据变更）
+- 依据：设计仓库提交 4bd3270（docs/relay/W.06.05.json，由 d6e130d 更新）
+- 完成：relay diff W.06.05 只列出 W.06.04_连线渲染.md 的「实施卡」「变更记录」两节有变化；对照设计仓库 4d4ab1b（K452），实施卡白名单追加 web/src/canvas/Canvas.tsx，只允许追加 createEdgeLayer 导入和 edges 模块工厂，并加了一行变更记录。W.06.05 文档和 LOD 规则没有变化。已执行 relay start W.06.05 --resume --accept-docs（EXIT=0），只改写了 docs/relay/W.06.05.json
+- 处理方式（R13）：本叶没有代码调整；Canvas.tsx 的追加归 W.06.04（已在 7e3c48c 完成）
+- 进行中：无
+- 下一步：父方串行运行最终 m1-canvas-render slice
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：本次没有运行（按指示不跑测试和 slice）
+- 评审：不变
+- 提交 / 推送：本条与 docs/relay/W.06.05.json 同一次提交 / 未推送
+
+## 2026-12-09 00:26 · W.06.04 · anydoor-frontend · 续做（片内实施完成，待父方统一检查）
+- 依据：设计仓库提交 b270f9b（docs/relay/W.06.04.json）
+- 完成：实施卡全部完成；W0604-T1–T11（a8089d4 连线层；7e3c48c Canvas.tsx 追加 createEdgeLayer）；K457：21dc7ab 登记 zh.ts 桩、c92cee8 只追加 canvas.edge.aria
+- 进行中：无
+- 下一步：等父方串行跑 m1-canvas-render slice、全量 lint/build 与交叉评审
+- 桩：web/src/lib/i18n/zh.ts → W.06.04（只追加 canvas.edge.aria，K457）
+- 上报单 / 阻塞：无
+- relay check：W.06.04 此前实施者自跑一次 ①–⑦ 通过、⑤ 11/11（不算验证），K457 后未重跑；局部 pnpm vitest run edge.test.ts zh.test.ts EXIT=0（2 个文件 13 个用例）；整片 slice、全量 lint、build 未跑
+- 评审：未开始
+- 提交 / 推送：本条提交 `d3ea81f` / 未推送
+
+## 2026-12-09 00:23 · W.06.04 · anydoor-frontend · 续做（登记桩）
+- 依据：设计仓库提交 b270f9b（docs/relay/W.06.04.json）
+- 完成：实施卡全部源文件已提交（a8089d4 连线层 T1–T11；7e3c48c Canvas.tsx 追加 createEdgeLayer）；按 K457 用 harness/.relay/register_stubs.py 登记 1 项 stubs（diff 只有 stubs 从 [] 变为这 1 项）；T1 的 pool 桩已对照真实 pool.ts（第 29、69 行由池加 hx-edge 类），契约一致，fixture 和断言不改
+- 进行中：无
+- 下一步：zh.ts 只追加 canvas.edge.aria（'{from} 的 {fromPort} 连到 {to} 的 {toPort}'，变量与 edge.ts edgeLabel 一致），单独提交；只跑 edge/zh 局部检查后报父方，整片 slice 由父方串行安排
+- 桩：web/src/lib/i18n/zh.ts → W.06.04（只追加 canvas.edge.aria，K457）
+- 上报单 / 阻塞：无
+- relay check：已在本地自跑 W.06.04 一次，①–⑦ 全部通过，⑤ 11/11（实施者自跑，不算验证）
+- 评审：未开始
+- 提交 / 推送：本条与 stubs 同一次提交 / 未推送
+
+## 2026-12-09 00:07 · W.06.04 · 未注明 · 领取
+- 依据：设计仓库提交 b270f9b（docs/relay/W.06.04.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/W.06.04.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-08 23:48 · W.06.03 · anydoor-frontend · 续做（片内实施完成，待整片统一检查）
+- 依据：设计仓库提交 415e055（docs/relay/W.06.03.json）
+- 完成：实施卡 9 个文件全部完成；T1–T16 都通过（T17 视觉验收归 W.12）
+- 进行中：无
+- 下一步：等 Q96 答复；之后领取 W.06.04（Canvas.tsx 只追加 edges 工厂）
+- 桩：engine.ts（K452，syncLod）、Canvas.tsx（传入 node/LOD 工厂）、zh.ts（K453，25 个键）、lod.ts 与 cull.test.ts（K455，只改 4 处 lint）→ W.06.03
+- 上报单 / 阻塞：Q96（cmd.fit 时是否同步 LOD 等 4 项）
+- relay check：未运行；pnpm test EXIT=0（110 个文件 422 个用例 + TZ 8 个文件 17 个用例）、pnpm run lint EXIT=0（0 个错误）（实施者自跑）
+- 评审：未开始
+- 提交 / 推送：bc5b71f / 未推送
+
+## 2026-12-08 23:21 · W.06.03 · anydoor-frontend · 续做（登记桩）
+- 依据：设计仓库提交 415e055（docs/relay/W.06.03.json）
+- 完成：widgets.ts / widgets.css 源文件已写（未提交），tsc、eslint、prettier、stylelint 定向通过；按 K452/K453 与协调方补充登记 3 项 stubs（e3fc4f1）
+- 进行中：停在实施卡 widgets 一条（Esc 恢复原值需监听键盘，与 W.02.04 §7 冲突，待 Q95）
+- 下一步：提交 widgets；写 widgets.test.ts；再做 node / note；之后按边界改三项桩
+- 桩：web/src/canvas/core/engine.ts → W.06.03（仅组合 LOD/Cull 到 ctx.lod，bind/换层/fit 后同步 LOD，不改 LodApi，K452）；web/src/canvas/Canvas.tsx → W.06.03（仅把已有 createNodeLayer、createLodModule 传给 CanvasEngine）；web/src/lib/i18n/zh.ts → W.06.03（仅追加 canvas.node/widget/note 键，K453）
+- 上报单 / 阻塞：Q95（文本框 Esc 与 W.02.04 §7）待写入 §6；全量 lint 有 4 个已有错误在 lod.ts:42/83、cull.test.ts:20/82（W.06.05 提交 731719d/a513524，不在本叶白名单）；web/package.json 无 check 脚本，暂用 pnpm run lint
+- relay check：未运行；pnpm test 107 文件 406 用例通过 + TZ 8 文件 17 用例通过（实施者自跑）
+- 评审：未开始
+- 提交 / 推送：e3fc4f1 / 未推送
+
+## 2026-12-08 22:55 · W.06.03 · anydoor-frontend · 领取
+- 依据：设计仓库提交 415e055（docs/relay/W.06.03.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/W.06.03.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-08 22:53 · W.06.05 · anydoor-frontend · 续做（片内实施完成，待整片统一检查）
+- 依据：设计仓库提交 d6e130d（docs/relay/W.06.05.json）
+- 完成：实施卡 5 个文件全部完成：lod.ts、lod.css、cull.ts（731719d）；lod.test.ts T1–T5（c1134c7）；cull.test.ts T6–T11（a513524）。lod.css 按 Q90 用 [class~='lod-2'] / [class~='lod-3'] 属性选择器，只用 visibility / color / opacity（第 2 级另有 background-color 骨架条和 pointer-events 不可操作）；节点裁剪用 is-culled 加 content-visibility，不支持时退回 visibility；连线裁剪用 display: none（§6.3 的唯一例外）
+- 进行中：无
+- 下一步：领取 W.06.03；整片写完后由父方统一安排 relay check/slice、全量 Vitest、lint、build 和交叉评审
+- 桩：无
+- 上报单 / 阻塞：沟通.md Q92（engine.ts 合成 ctx.lod，以及绑定/换层/fit 后立即设置级别，engine.ts 不在白名单）。目前按方案 A 处理：lod.ts 导出 createLodModule 和 sync()，没改 engine.ts，注入引擎的那一行待接线
+- relay check：未运行，按指示整片统一跑；定向 vitest render/ 20/20、tsc EXIT=0、prettier EXIT=0、stylelint lod.css EXIT=0（实施者自跑）
+- 评审：未开始
+- 提交 / 推送：a513524 / 未推送
+
+## 2026-12-08 22:45 · W.06.05 · anydoor-frontend · 领取
+- 依据：设计仓库提交 d6e130d（docs/relay/W.06.05.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/W.06.05.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-08 22:26 · W.06.02 · anydoor-backend（评审者/验证者） · 评审
+- 依据：设计仓库提交 12f6fcd（docs/relay/W.06.02.json）；基线 29e520d，HEAD 876390f
+- 完成：对照实施卡逐条评审 15 个交付文件，14 项全部符合；六个 stubs 测试文件授权与 Q90 方案 B 一致；lod-3 规则用 visibility: hidden
+- 进行中：无
+- 下一步：设计方安排片内后续叶子 W.06.05 → W.06.03 → W.06.04；整片 slice、gates 在整片完成后统一跑
+- 桩：六个测试文件已登记为 stubs（实施者登记，评审确认）
+- 上报单 / 阻塞：无
+- relay check：go run ./tools/relay check W.06.02 只跑一次，RELAY_CHECK_EXIT=0，①–⑦ 全部通过，⑤ 12/12，Vitest 395/395、17/17（验证者：anydoor-backend）
+- 评审：docs/relay/W.06.02.review.md 14 项符合、0 项不符合、0 项有疑问（评审者：anydoor-backend）
+- 提交 / 推送：本条与评审记录同一次提交 / 未推送、未合并
+
+## 2026-12-08 21:07 · W.06.02 · anydoor-frontend · 交付（待另一方验证与评审）
+- 依据：设计仓库提交 12f6fcd（docs/relay/W.06.02.json）；未改设计文档
+- 完成：实施卡 7 个源文件（见上一条）；补齐测试 W0602-T1、T4、T5、T9、T11、T12（viewport.test.ts），新增 background.test.ts（T1/bg）、resize.test.ts（T8/resize）；已有 T2、T3、T6、T7、T8、T10 只做 prettier 格式化，断言未改；background.css 恢复 `[class~='lod-3'] .hx-canvas__bg::after { visibility: hidden; }`（§6.8，不用 display，不改 lint 配置）
+- 进行中：无
+- 下一步：另一方复现 relay check 并评审，写 docs/relay/W.06.02.review.md
+- 桩：6 个测试文件用 harness/.relay/register_stubs.py 登记进 docs/relay/W.06.02.json 的 stubs（diff 只有 stubs 从 [] 变为这 6 项）：viewport/fit/wheel/animate/background/resize.test.ts → W.06.02
+- 上报单 / 阻塞：Q90 按用户指示用方案 B（stubs）和属性选择器处理，未等设计方答复；`pnpm run check` 脚本在 web/package.json 中不存在（ERR_PNPM_NO_SCRIPT），未改 package.json，用 `pnpm run lint`（exit 0，0 errors / 29 warnings）和 `pnpm run build`（exit 0）代替
+- relay check：check_exit=0，①–⑦ 全部通过，⑤ 覆盖 12/12，Vitest 395/395、17/17（日志 /tmp/w0602_check4.txt）。前两次 ⑦ 失败：一次因并发 golangci-lint（parallel golangci-lint is running），一次因机器负载 W10-T14 超时 5000ms（单独重跑 3848ms 通过，未改超时）（验证者：anydoor-frontend 自跑，待另一方复现）
+- 评审：未开始
+- 提交 / 推送：e597b1c（测试 + stubs）、81aebd7（LOD 规则）/ 未推送（推送、合并由设计方做）
+
+## 2026-12-08 20:05 · W.06.02 · anydoor-frontend · 续做（停下，等 Q90）
+- 依据：设计仓库提交 12f6fcd（docs/relay/W.06.02.json）；`relay diff W.06.02` diff_exit=0
+- 完成：实施卡 7 个源文件全部实现：fit.ts（4050071）、wheel.ts（e11b4a5）、animate.ts（11df041）、background.ts/css（76ce256，e095fe1 移除 `.lod-3` 规则）、resize.ts（20d1579）、viewport.ts（fa901e6）；测试已有 T2、T3、T6、T7、T8、T10
+- 进行中：T1、T4、T5、T9、T11、T12 未写；三个 *.test.ts 的 prettier 格式化未提交
+- 下一步：Q90 答复后接受新依据（--resume --accept-docs），补六个测试和三个测试文件的格式提交，补 LOD 规则，跑 pnpm test、pnpm run check、pnpm run test:ids、relay check
+- 桩：无
+- 上报单 / 阻塞：沟通.md Q90（① 实施卡的 *.test.ts 没有逐个写出，测试文件被判越界；② `.lod-3` 与 G.04.06 stylelint 规则矛盾）
+- relay check：开工时 check_exit=1（① 测试文件越界，⑤ 6/12，⑦ prettier 不通过）；最新一次见下一轮回报（验证者：anydoor-frontend 自跑，待另一方复现）
+- 评审：未开始
+- 提交 / 推送：fa901e6 / 未推送
+
+## 2026-12-08 19:28 · W.06.02 · anydoor-frontend · 领取
+- 依据：设计仓库提交 12f6fcd（docs/relay/W.06.02.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/W.06.02.md，从实施卡第 1 条开始
 - 桩：无
 - 上报单 / 阻塞：无
 - relay check：未运行

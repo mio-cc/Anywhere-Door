@@ -1,0 +1,108 @@
+/* W.06.03 §6.4：节点上的参数控件。行高只用 --hx-node-widget 令牌，与 W.06.10 布局常数一致。 */
+.hx-node__widgets {
+  margin: 0 6px 6px;
+  border-radius: var(--hx-r-sm);
+  background: var(--hx-bg-1);
+}
+
+.hx-w {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--hx-node-widget);
+  padding: 0 6px;
+  font-size: var(--hx-fs-12);
+}
+
+.hx-w.is-tall {
+  align-items: flex-start;
+  height: auto;
+}
+
+.hx-w__lbl {
+  flex: none;
+  color: var(--hx-text-3);
+}
+
+.hx-w__ctl {
+  display: flex;
+  position: relative;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.hx-w__input,
+.hx-w__text {
+  width: 100%;
+  border: 1px solid var(--hx-line-2);
+  border-radius: var(--hx-r-sm);
+  background: var(--hx-bg-2);
+  color: var(--hx-text-1);
+  font: inherit;
+}
+
+.hx-w__text {
+  overflow-y: auto;
+  resize: none;
+}
+
+.hx-w__text.is-code {
+  font-family: var(--hx-font-mono);
+}
+
+.hx-w__hint {
+  color: var(--hx-text-3);
+  font-size: var(--hx-fs-11);
+}
+
+.hx-w__preview {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+
+.hx-w__val {
+  min-width: 24px;
+  font-family: var(--hx-font-mono);
+  text-align: center;
+  cursor: ew-resize;
+}
+
+.hx-w__track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--hx-r-xs);
+  background: var(--hx-line-2);
+}
+
+.hx-w__fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left;
+  background: var(--hx-text-2);
+}
+
+.hx-w__seg.is-on {
+  background: var(--hx-bg-3);
+  color: var(--hx-text-1);
+}
+
+.hx-w__switch[aria-checked='true'] {
+  background: var(--hx-text-2);
+}
+
+.hx-w.is-bound .hx-w__bound {
+  flex: 1;
+  padding: 0 4px;
+  background: repeating-linear-gradient(135deg, var(--hx-bg-2) 0 4px, var(--hx-bg-3) 4px 8px);
+  color: var(--hx-text-3);
+}
+
+.hx-w.is-locked,
+.hx-w__val.is-disabled,
+.hx-w__track.is-disabled {
+  opacity: 0.6;
+}

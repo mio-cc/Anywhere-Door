@@ -1,0 +1,40 @@
+/* W.06.03 §5.3：便签。底色 bg-3，有标记色时用 --hx-mark-cN-weak；r-md、无阴影、文字 13（U.10.01-R8）。 */
+.hx-note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 8px 10px;
+  overflow: auto;
+  border-radius: var(--hx-r-md);
+  background: var(--_mark, var(--hx-bg-3));
+  color: var(--hx-text-1);
+  font-size: var(--hx-fs-13);
+}
+
+.hx-note p,
+.hx-note ul {
+  margin: 0;
+}
+
+.hx-note ul {
+  padding-left: 16px;
+}
+
+.hx-note a {
+  color: var(--hx-focus);
+}
+
+.hx-note__edit {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+}
+
+.hx-note__tip {
+  color: var(--hx-danger);
+  font-size: var(--hx-fs-11);
+}

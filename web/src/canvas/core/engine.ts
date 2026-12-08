@@ -291,9 +291,11 @@ export class CanvasEngine {
     if (vs.needsFit) {
       void this.cmd.fit({ animate: false }).then((v) => {
         if (this.doc === doc) doc.stores.view.actions.markFitted(v);
+        this.syncLod();
       });
     } else {
       this.applyView(vs.view);
+      this.syncLod();
     }
     // ⑦
     if (!first) this.ctx.nest?.docSwitched();
@@ -394,10 +396,20 @@ export class CanvasEngine {
       if (vs.needsFit) {
         void this.cmd.fit({ animate: false }).then((v) => {
           if (this.doc === doc) doc.stores.view.actions.markFitted(v);
+          this.syncLod();
         });
-      } else this.applyView(vs.view);
+      } else {
+        this.applyView(vs.view);
+        this.syncLod();
+      }
       this.ctx.nest?.afterSwitch(from, to);
     });
+  }
+
+  // K452：bind / 换层 / fit 完成后立即按当前 k 设 LOD 级别并重算裁剪（W.06.05 §6.1）
+  private syncLod(): void {
+    const lod = this.ctx.lod as { sync?: () => void } | undefined;
+    lod?.sync?.();
   }
 
   private applyView(v: View): void {
@@ -500,8 +512,14 @@ export class CanvasEngine {
         x: ins.left + (aw - b.w * k) / 2 - b.x * k,
         y: ins.top + (ah - b.h * k) / 2 - b.y * k,
       };
-      if (animate && this.ctx.vp && !this.deps.theme.reducedMotion()) return this.ctx.vp.animateTo(v);
+      // K456：动画与立即 fit 的完成路径都同步 LOD
+      if (animate && this.ctx.vp && !this.deps.theme.reducedMotion())
+        return this.ctx.vp.animateTo(v).then((r) => {
+          this.syncLod();
+          return r;
+        });
       this.applyView(v);
+      this.syncLod();
       return Promise.resolve(v);
     };
     return {

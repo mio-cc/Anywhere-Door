@@ -1,0 +1,59 @@
+/* W.06.02 §6.8、U.23-R7、U.10.01-R1：画布背景（点阵、光晕、颗粒、暗角、指针柔光）。颜色只用设计令牌。 */
+.hx-canvas__bg {
+  --_px: -9999px;
+  --_py: -9999px;
+  background-color: transparent;
+  background-image: radial-gradient(circle, var(--hx-grid-dot) 1px, transparent 1.5px);
+}
+
+.hx-canvas__bg::before,
+.hx-canvas__bg::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+}
+
+/* 两团主题色光晕 + 四角暗角 */
+.hx-canvas__bg::before {
+  background:
+    radial-gradient(40% 35% at 25% 30%, var(--hx-accent-weak), transparent 70%),
+    radial-gradient(35% 30% at 75% 70%, var(--hx-accent-weak), transparent 70%),
+    radial-gradient(120% 120% at 50% 50%, transparent 60%, var(--hx-grid-dot) 100%);
+}
+
+/* 细颗粒 + 指针柔光（只读 --_px / --_py 几何值，G.06.03-R9） */
+.hx-canvas__bg::after {
+  background:
+    radial-gradient(240px circle at var(--_px) var(--_py), var(--hx-accent-weak), transparent 70%),
+    radial-gradient(circle, var(--hx-grid-dot) 0.5px, transparent 1px) 0 0 / 3px 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hx-canvas__bg::before {
+    animation: hx-bg-drift 48s ease-in-out infinite alternate;
+  }
+}
+
+html[data-motion='reduce'] .hx-canvas__bg::before {
+  animation: none;
+}
+
+/* 缩放过程中关闭网格过渡（U.10.01-R4） */
+.is-zooming .hx-canvas__bg {
+  transition: none;
+}
+
+@keyframes hx-bg-drift {
+  from {
+    transform: translate3d(-2%, -1%, 0);
+  }
+  to {
+    transform: translate3d(2%, 1%, 0);
+  }
+}
+
+/* LOD 第 3 级关闭颗粒和指针柔光（W.06.02 §6.8；根元素类名 lod-3 由 W.06.05 设置） */
+[class~='lod-3'] .hx-canvas__bg::after {
+  visibility: hidden;
+}

@@ -1,0 +1,39 @@
+/* W.06.05 §5、U.10.06：三级显示规则。规范类名 lod-2 / lod-3 用属性选择器（Q90），
+   隐藏只用 visibility / color / opacity，不用 display，元素尺寸不变（U.10.06-R1）。 */
+
+/* 第 2 级：端口名、类型行、控件标签变骨架条（U.23-R9）；控件变淡且不可操作 */
+.hx-canvas[class~='lod-2'] .hx-port__name,
+.hx-canvas[class~='lod-2'] .hx-node__type,
+.hx-canvas[class~='lod-2'] .hx-w__lbl {
+  color: transparent;
+  background-color: var(--hx-line-2);
+}
+
+.hx-canvas[class~='lod-2'] .hx-w__ctl {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* 第 3 级：只剩卡片底色、类别色、标题和状态点 */
+.hx-canvas[class~='lod-3'] .hx-port__name,
+.hx-canvas[class~='lod-3'] .hx-port__dot,
+.hx-canvas[class~='lod-3'] .hx-node__type,
+.hx-canvas[class~='lod-3'] .hx-w {
+  visibility: hidden;
+}
+
+.hx-canvas[class~='lod-3'] .hx-node__thumb canvas {
+  visibility: hidden;
+}
+
+/* 视口裁剪（§6.3）：被裁剪节点不渲染内容；不支持时退化为 visibility（§8） */
+.hx-node.is-culled {
+  visibility: hidden;
+}
+
+@supports (content-visibility: hidden) {
+  .hx-node.is-culled {
+    visibility: visible;
+    content-visibility: hidden;
+  }
+}
