@@ -110,6 +110,11 @@ export const zh = {
   'ops.history.failed': '撤销失败：{message}',
 
   // ── canvas. 画布引擎（W.06）──
+  'canvas.aria.root': '画布',
+  'canvas.aria.roledesc': '画布',
+  'canvas.hovercard.reason': '理由',
+  'canvas.hovercard.time': '时间',
+  'canvas.hovercard.actor': '操作者',
 
   // ── top. 顶部条（W.07.01）──
 

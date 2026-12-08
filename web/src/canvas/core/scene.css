@@ -1,0 +1,55 @@
+/* W.06 §5：画布骨架层次与层级（U.10.01-R8、U.06 §3）。颜色等视觉由各渲染叶子在令牌上定义。 */
+.hx-canvas {
+  position: relative;
+  overflow: hidden;
+  outline: none;
+  touch-action: none;
+  contain: strict;
+}
+
+.hx-canvas__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hx-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.hx-edges {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hx-notes,
+.hx-nodes,
+.hx-ghosts,
+.hx-world__ui {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.hx-world__ui {
+  z-index: var(--hx-z-canvas-ui);
+  pointer-events: none;
+}
+
+.hx-canvas__ui {
+  position: absolute;
+  inset: 0;
+  z-index: var(--hx-z-canvas-ui);
+  pointer-events: none;
+}
