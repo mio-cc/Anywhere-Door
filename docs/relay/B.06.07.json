@@ -1,0 +1,27 @@
+{
+  "leaf": "B.06.07",
+  "branch": "slice/m1-run-control-test",
+  "claimed_by": "anydoor-backend",
+  "claimed_at": "2026-12-08T21:57:26Z",
+  "docs_commit": "b31ba23b58b603161fa57153086b5ffe1974fb5c",
+  "docs": {
+    "B_后端服务/B.01_后端总则.md": "sha256:e4173daabfc30b14b150347e43a6d12ee731063ad50afa69f128f79bb566f2b2",
+    "B_后端服务/B.03_HTTP_API_总则/B.03_HTTP_API_总则.md": "sha256:799e060041f68c8b401837bae29a3a85000003e1e92d32c860d92feb53fd9c29",
+    "B_后端服务/B.06_app_产品层/B.06.00_产品层入口.md": "sha256:f644540405092f6f0f8aafc2e06c47a1b8cf95dbbc0a9c52242763f25515b419",
+    "B_后端服务/B.06_app_产品层/B.06.07_运行控制测试确定性.md": "sha256:e3a5e2da50c9cf2c23786bab6cc50ebd4b68e176e3e1ed62b2e9f6e35dc1a263",
+    "B_后端服务/B.06_app_产品层/B.06_app_产品层.md": "sha256:2086fcc9667429660a99f078e90b20de4f97fe9b16ac35e0d66a9cf905e12a9d",
+    "B_后端服务/B_后端服务.md": "sha256:1efbac8e9348e04866adad7dbafc278d513b74701c912253277bd4debf8d2126",
+    "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
+    "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
+    "G_工程规范/G.02_AI_实施者守则/G.02_AI_实施者守则.md": "sha256:11729c2775474c6e9e11ab7e788688d6a3a377dae165b3c9b7570ff6a2e90eec",
+    "G_工程规范/G.05_Go_编码规范/G.05.04_Go_测试写法.md": "sha256:fa32c8726a4375a25bfa17461cbae11a047a97677d1425ede9d838e1e1f5cffe",
+    "G_工程规范/G.05_Go_编码规范/G.05_Go_编码规范.md": "sha256:a116ce940a1380032606b3492b9197ad2a9f7543b18e5897bbe90573225139dc",
+    "G_工程规范/G.13_错误码与错误信息.md": "sha256:cd8d60863a68246e8cd6bf4bac801ed31058c466291201ff0f1417b48aaa3f6b",
+    "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20"
+  },
+  "stubs": [],
+  "state": "merged",
+  "slice": "m1-run-control-test",
+  "base": "7731070bc37f2e15ba82b2909724d411593049dd",
+  "head": "829794fa00280905cb09fafbdd28b38e3744997c"
+}

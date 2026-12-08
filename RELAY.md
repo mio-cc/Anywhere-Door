@@ -18,6 +18,39 @@
 
 ---
 
+## 2026-12-09 · m1-run-control-test · 设计方代表 · 本地 squash 合并登记
+- 依据：设计仓库 B.06.07/K460（`b31ba23`）；交付实现 `485ba21`；父方 O.02 gates 于 `829794f` 通过。
+- 完成：独立产品层测试修复仅更换 B0600-T5 的不稳定活动运行夹具；通过公开 Registry.Install / Executors.Register 安装仅测试阻塞 executor，以 channel 同步进入，固定 Pause→Resume→Cancel；B0600-T5 原断言全部保留，新增 B0607-T1。
+- 门禁：O.02 summary 01–07、11–13 全部 EXIT=0；08–10 因无前端相关改动不适用；整体 EXIT=0。relay slice ①–⑦通过、⑤覆盖1/1；Linux/Darwin vet、deps、govulncheck、pnpm audit、gitleaks、cover report、engine/run coverage 均退出0；engine/run coverage 84.3%。局部定向 `-race -count=20`、包测试、gofmt/vet/lint 全通过。原始输出 `.relay/gates/m1-run-control-test/`、`.relay/B.06.07-race20.log`、`.relay/B.06.07-pkg.log`。
+- 评审：`docs/relay/B.06.07.review.md` 14 符合、0 不符合、0 有疑问；非实施者 anydoor-frontend。
+- 进行中：无；本条与领取 JSON state=merged 将随本次 squash 合并进入 main。
+- 下一步：推送 main；设计方将 B.06.07 冻结并运行 stale；随后 B.04.03 在包含稳定产品层测试夹具的新 main 上重基，重跑最终范围验证和适用 O.02 gates。
+- 桩：无。
+- 上报单 / 阻塞：无；测试不调用真实模型 API。
+- 提交 / 推送：本地 squash 合并提交，随后推送 main。
+
+## 2026-12-09 06:05 · B.06.07 · anydoor-backend · 续做（父方门禁与交叉评审通过）
+- 依据：设计仓库提交 b31ba23（docs/relay/B.06.07.json）
+- 完成：仅改 internal/app/runs/runs_test.go；B0600-T5 活动运行夹具用公开 Registry.Install / Executors.Register 安装阻塞测试 executor，channel 等待进入后按 Pause→Resume→Cancel 控制；原T5所有断言保留，新增嵌套B0607-T1。
+- 进行中：无
+- 下一步：设计方按G.08-R3 squash合并片并推送，随后冻结B.06.07。
+- 桩：无
+- 上报单 / 阻塞：无；B0600-T5同款夹具竞态另按B.06.07修复，不改产品实现。
+- relay check：父方O.02在main基线7731070、HEAD829794f运行；summary 01–07、11–13全部EXIT=0，08–10因FRONT=0不适用，整体EXIT=0。01 slice①–⑦通过、⑤覆盖1/1，golangci-lint 0 issues，上海433/433、纽约17/17，build-check通过；engine/run覆盖率84.3%。局部FMT/VET/LINT=0，定向race20和整包测试EXIT=0；原始门禁 `.relay/gates/m1-run-control-test/`，局部日志 `.relay/B.06.07-race20.log`、`.relay/B.06.07-pkg.log`。
+- 评审：docs/relay/B.06.07.review.md 14/0/0，评审者anydoor-frontend。
+- 提交 / 推送：测试485ba21，文档复核79b7c17 / 未推送（由设计方合并）。
+
+## 2026-12-09 05:57 · B.06.07 · anydoor-backend · 领取
+- 依据：设计仓库提交 b31ba23（docs/relay/B.06.07.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.06.07.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-09 · m1-canvas-render · 设计方代表 · 本地 squash 合并登记
 - 依据：设计仓库 `K449–K458`；四叶交付记录 `docs/relay/W.06.02.json`、`W.06.05.json`、`W.06.03.json`、`W.06.04.json`。
 - 完成：`slice/m1-canvas-render` 在 `main` `5f3b658` 后完成 rebase，正式交叉评审为 7 项符合、0 项不符合、1 项非阻塞观察；O-1 已由 K458（`ab52dd5`）关闭。rebase 后首次 gates 在 `f6ef7aa` 上 13 项 EXIT=0；随后发现领取 JSON 仍指向旧边界，按独立 range-diff 审计更新四叶 `base/head`（提交 `e756e0a`），当前精确范围 `go run ./tools/relay slice m1-canvas-render` 再次 EXIT=0，四叶①–⑥全部通过，⑦ build-check 通过。重基前后产品文件范围经独立核对一致。

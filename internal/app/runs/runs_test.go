@@ -6,14 +6,18 @@ import (
 	"errors"
 	"fmt"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
 	"github.com/mio-cc/anywhere-door/engine/authz"
 	"github.com/mio-cc/anywhere-door/engine/blob/fsblob"
+	"github.com/mio-cc/anywhere-door/engine/exec"
+	"github.com/mio-cc/anywhere-door/engine/graph"
 	"github.com/mio-cc/anywhere-door/engine/obs"
 	"github.com/mio-cc/anywhere-door/engine/run"
 	"github.com/mio-cc/anywhere-door/engine/sched"
+	"github.com/mio-cc/anywhere-door/engine/schema"
 	"github.com/mio-cc/anywhere-door/engine/store"
 	"github.com/mio-cc/anywhere-door/engine/store/memstore"
 	"github.com/mio-cc/anywhere-door/gen"
@@ -121,66 +125,125 @@ func expect(t *testing.T, name string, err, want error, is func(error) bool) {
 	}
 }
 
+const (
+	blockPkg  = "b0600-t5-fixture"
+	blockName = "测试阻塞"
+	// 扩展节点按 包名/名称@主版本 登记与查找；执行器按节点类型原样查找。
+	blockKind = blockPkg + "/" + blockName + "@1"
+)
+
+// blockExec 是仅测试的执行器：首次进入时关闭 entered，之后只在运行上下文取消后返回。
+type blockExec struct {
+	entered chan struct{}
+	once    *sync.Once
+}
+
+func (blockExec) Kind() string                                               { return blockKind }
+func (blockExec) Caps() exec.Caps                                            { return exec.Caps{} }
+func (blockExec) Validate(*graph.Node, *graph.Graph, schema.View) []gen.Diag { return nil }
+func (b blockExec) Run(rc exec.RunCtx, _ exec.Inputs) (exec.Outputs, error) {
+	b.once.Do(func() { close(b.entered) })
+	<-rc.Done()
+	return nil, rc.Err()
+}
+
+// installBlockNode 经公开接口装仅测试扩展节点定义并注册阻塞执行器；必须早于任何 Start。
+// 失败路径由 openApp 的 Cleanup 先取消活动运行并等 Done。
+func installBlockNode(t *testing.T, a *app.App) blockExec {
+	t.Helper()
+	e := a.Engine()
+	entry := blockName
+	impl := raw(t, gen.ImplBuiltin{Type: "builtin", Entry: &entry})
+	if err := e.Registry().Install(&schema.Package{Name: blockPkg, Version: "1.0.0", NodeDefs: []*gen.NodeDef{{
+		Name: blockName, Version: "1.0", Kind: "extension", Category: "控制",
+		Impl:   gen.Impl{Type: "builtin", Raw: impl},
+		Params: map[string]gen.ParamDef{},
+		Ports:  gen.NodeDefPorts{Inputs: map[string]gen.PortDef{}, Outputs: map[string]gen.PortDef{}},
+	}}}); err != nil {
+		t.Fatal(err)
+	}
+	reg, err := e.Executors()
+	if err != nil {
+		t.Fatal(err)
+	}
+	b := blockExec{entered: make(chan struct{}), once: &sync.Once{}}
+	if err := reg.Register(b); err != nil {
+		t.Fatal(err)
+	}
+	return b
+}
+
 func TestB0600T5(t *testing.T) {
 	t.Run("B0600-T5 RunService 行为与错误出口", func(t *testing.T) {
 		a, st := openApp(t)
 		ctx := t.Context()
 		svc := a.Runs()
 
-		// ---- 真实活动运行：单个 wait=timeout 的汇合节点，时钟不推进，运行保持活动 ----
+		// ---- 真实活动运行：仅测试阻塞节点，执行器进入后只在取消时返回，控制不与运行自行结束竞争 ----
+		blk := installBlockNode(t, a) // 早于任何 Start
 		g, err := a.Graphs().Create(ctx, gen.GraphCreate{})
 		if err != nil {
 			t.Fatal(err)
 		}
-		p := map[string]json.RawMessage{"wait": json.RawMessage(`"timeout"`)}
+		p := map[string]json.RawMessage{}
 		res, err := a.Ops().Submit(ctx, string(g.Graph.ID), user, gen.OpsRequest{BaseVersion: g.Graph.Version, Branch: "main",
 			Ops: []gen.Op{{Kind: gen.OpAddNode, Payload: raw(t, gen.PayloadAddNode{Scope: "root",
-				Node: gen.Node{ID: ulid(900), Type: gen.NodeTypeJoin, Params: &p}})}}})
+				Node: gen.Node{ID: ulid(900), Type: gen.NodeTypeRef(blockKind), Params: &p}})}}})
 		if err != nil {
 			t.Fatal(err)
 		}
-		started, err := svc.Start(ctx, user, gen.RunStart{GraphID: g.Graph.ID})
-		if err != nil {
-			t.Fatal("Start 缺省 branch/version/inputs 应成功：", err)
-		}
-		if started.RunID == "" || started.GraphVersion != res.Version {
-			t.Errorf("Start 返回不对：%+v（head=%d）", started, res.Version)
-		}
-		m, err := st.Runs().Get(ctx, string(started.RunID))
-		if err != nil || m.Branch != "main" || m.StartedBy != user || m.Status == "" {
-			t.Errorf("Start 应按缺省 main 和显式 actor 建运行：%+v %v", m, err)
-		}
-		h, ok := a.Engine().Runs().Get(string(started.RunID))
-		if !ok {
-			t.Fatal("运行应有活动句柄")
-		}
-		for name, f := range map[string]func(context.Context, gen.Actor, string) (gen.RunMeta, error){
-			"pause": svc.Pause, "resume": svc.Resume} {
-			got, err := f(ctx, user, string(started.RunID))
-			if err != nil || got.ID != started.RunID {
-				t.Errorf("%s 应成功并返回持久化 RunMeta：%+v %v", name, got, err)
+		t.Run("B0607-T1 活动运行控制确定性", func(t *testing.T) {
+			started, err := svc.Start(ctx, user, gen.RunStart{GraphID: g.Graph.ID})
+			if err != nil {
+				t.Fatal("Start 缺省 branch/version/inputs 应成功：", err)
 			}
-		}
-		if _, err := svc.Pause(ctx, gen.Actor{}, string(started.RunID)); !app.IsBadRequest(err) {
-			t.Errorf("缺 actor 应是 ErrBadRequest：%v", err)
-		}
-		got, err := svc.Cancel(ctx, user, string(started.RunID))
-		if err != nil || got.ID != started.RunID {
-			t.Fatalf("cancel 应成功：%+v %v", got, err)
-		}
-		select {
-		case <-h.Done():
-		case <-time.After(10 * time.Second):
-			t.Fatal("取消后运行应退出")
-		}
-		if fin, err := st.Runs().Get(ctx, string(started.RunID)); err != nil || fin.Status != gen.RunStatusCancelled {
-			t.Errorf("取消后应持久化 cancelled：%+v %v", fin.Status, err)
-		}
-		for name, f := range map[string]func(context.Context, gen.Actor, string) (gen.RunMeta, error){
-			"pause": svc.Pause, "resume": svc.Resume, "cancel": svc.Cancel} {
-			_, err := f(ctx, user, string(started.RunID))
-			expect(t, "已终态 "+name, err, app.ErrRunState, app.IsRunState)
-		}
+			if started.RunID == "" || started.GraphVersion != res.Version {
+				t.Errorf("Start 返回不对：%+v（head=%d）", started, res.Version)
+			}
+			select {
+			case <-blk.entered:
+			case <-time.After(10 * time.Second):
+				t.Fatal("阻塞节点应开始执行")
+			}
+			m, err := st.Runs().Get(ctx, string(started.RunID))
+			if err != nil || m.Branch != "main" || m.StartedBy != user || m.Status == "" {
+				t.Errorf("Start 应按缺省 main 和显式 actor 建运行：%+v %v", m, err)
+			}
+			h, ok := a.Engine().Runs().Get(string(started.RunID))
+			if !ok {
+				t.Fatal("运行应有活动句柄")
+			}
+			// 固定顺序 Pause→Resume，不经 map 遍历。
+			for _, c := range []struct {
+				name string
+				f    func(context.Context, gen.Actor, string) (gen.RunMeta, error)
+			}{{"pause", svc.Pause}, {"resume", svc.Resume}} {
+				got, err := c.f(ctx, user, string(started.RunID))
+				if err != nil || got.ID != started.RunID {
+					t.Errorf("%s 应成功并返回持久化 RunMeta：%+v %v", c.name, got, err)
+				}
+			}
+			if _, err := svc.Pause(ctx, gen.Actor{}, string(started.RunID)); !app.IsBadRequest(err) {
+				t.Errorf("缺 actor 应是 ErrBadRequest：%v", err)
+			}
+			got, err := svc.Cancel(ctx, user, string(started.RunID))
+			if err != nil || got.ID != started.RunID {
+				t.Fatalf("cancel 应成功：%+v %v", got, err)
+			}
+			select {
+			case <-h.Done():
+			case <-time.After(10 * time.Second):
+				t.Fatal("取消后运行应退出")
+			}
+			if fin, err := st.Runs().Get(ctx, string(started.RunID)); err != nil || fin.Status != gen.RunStatusCancelled {
+				t.Errorf("取消后应持久化 cancelled：%+v %v", fin.Status, err)
+			}
+			for name, f := range map[string]func(context.Context, gen.Actor, string) (gen.RunMeta, error){
+				"pause": svc.Pause, "resume": svc.Resume, "cancel": svc.Cancel} {
+				_, err := f(ctx, user, string(started.RunID))
+				expect(t, "已终态 "+name, err, app.ErrRunState, app.IsRunState)
+			}
+		})
 		if _, err := svc.Start(ctx, user, gen.RunStart{}); !app.IsBadRequest(err) {
 			t.Errorf("缺 graph_id 应是 ErrBadRequest：%v", err)
 		}
