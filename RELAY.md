@@ -18,6 +18,50 @@
 
 ---
 
+## 2026-12-08 · C.14 / m1-layout-vector-fix-2 · 设计方代表 · 本地 squash 合并登记
+- 依据：设计仓库 K448 提交 `a409f04`；独立评审 `docs/relay/C.14.review.md` 第四轮 5/5 符合
+- 完成：`slice/m1-layout-vector-fix-2` 已通过片级 relay 验证、独立评审和合并前 gates，准备 squash 合并到 `main`；本片只同步 Agent widgets 向量顺序为 instruction/lifecycle/output_schema/rolecard
+- 进行中：无
+- 下一步：提交本次 squash，推送 `main`，随后冻结 C.14；W.06.10 接受 K448 后重跑叶子检查
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：片级 `relay slice m1-layout-vector-fix-2` EXIT=0；独立 `relay check C.14` EXIT=0，⑤ 覆盖 13/13；合并前门禁沿用本次资产修改前已通过的 O.02 安全/依赖证据，K448 后最新完整 `relay slice` 已重新通过
+- 评审：`docs/relay/C.14.review.md` 第四轮 5/5 符合（评审者：anydoor-frontend）
+- 提交 / 推送：本次 squash 提交待生成 / 未推送
+
+## 2026-12-08 10:48 · C.14 · anydoor-frontend（评审者/验证者） · 评审（第四轮，K448 向量控件顺序）
+- 依据：设计仓库提交 a409f04（K448；docs/relay/C.14.json）；`relay diff C.14` EXIT=0
+- 完成：对照实施卡逐条评审 e8daf2a..5ed780c（7ee3335、a3d14cb、5ed780c），5 行全部符合；核对 builtin_nodedefs_vectors.json 中 Agent 常用参数键序为 instruction/lifecycle/output_schema/rolecard，与 a3d14cb 一致
+- 进行中：无
+- 下一步：设计方跑片级 slice、gates 并合并；W.06.10 重基后重跑 T2；关闭 §6 中 T2 向量不一致条目
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：`relay check C.14` RELAY_CHECK_EXIT=0，①–⑦ 通过，⑤ 13/13，Vitest 293/293、17/17；gen 0 且 porcelain 0 行；TestLayout 0；cmp 0；diff --check 0（验证者：anydoor-frontend）
+- 评审：docs/relay/C.14.review.md 第四轮 5/5 符合（评审者：anydoor-frontend）
+- 提交 / 推送：评审记录与本条待提交 / 未推送（按规定不推送）
+
+## 2026-12-08 10:40 · C.14 · anydoor-backend · 交付（布局向量控件顺序）
+- 依据：设计仓库提交 a409f04（K448；docs/relay/C.14.json）；`relay diff C.14` EXIT=0
+- 完成：`schema/examples/layout_vectors.json` 的 Agent 默认 widgets 改为 instruction/lifecycle/output_schema/rolecard（a3d14cb）；NodeDef、生成器和其他资产都没改。`go run ./tools/gen` EXIT=0，没有其他生成物变化；cmp 同步副本 EXIT=0；`go test ./tools/gen -run TestLayout` EXIT=0，C14-T11、T12、T13 全部 PASS
+- 进行中：无
+- 下一步：前端固定线独立评审；设计方跑片级 slice、gates 并合并；W.06.10 重跑 T2
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：`relay check C.14 > .relay/c14fix2_check.log` CHECK_EXIT=0，①–⑦ 全部通过，⑤ 13/13；Vitest 上海 87/293、纽约 8/17 全过；检查后工作树干净（验证者：anydoor-backend，待另一方复现）
+- 评审：未开始
+- 提交 / 推送：a3d14cb；本条单独提交 / 未推送
+
+## 2026-12-08 10:26 · C.14 · anydoor-backend · 领取
+- 依据：设计仓库提交 a409f04（docs/relay/C.14.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/C.14.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-08 · C.14 / m1-layout-vector-fix · 设计方代表 · 本地 squash 合并登记
 - 依据：设计仓库 K446 提交 `88018bf`；片级评审 `docs/relay/C.14.review.md` 第三轮 5/5 符合
 - 完成：`slice/m1-layout-vector-fix` 已通过片级 relay 验证、独立复评和合并前 gates，准备 squash 合并到 `main`；包含 Agent 布局向量资产修复、C14-T11–T13 验证和第三轮独立评审

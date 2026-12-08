@@ -8,7 +8,7 @@
       "h": 359,
       "in": ["context", "model", "prompt", "role", "tools"],
       "out": ["result"],
-      "widgets": ["rolecard", "instruction", "output_schema", "lifecycle"]
+      "widgets": ["instruction", "lifecycle", "output_schema", "rolecard"]
     }
   }
 ]

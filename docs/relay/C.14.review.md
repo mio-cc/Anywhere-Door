@@ -73,3 +73,31 @@
 
 ## 实施者处理（第三轮）
 无需处理。
+
+---
+
+# 评审 · C.14（第四轮：K448 向量控件顺序）
+
+- 评审者 / 验证者：anydoor-frontend（不是 C.14 实施者）· 2026-12-08
+- 依据：设计仓库 a409f04（K448）；任务包 `C:\Users\Administrator\Desktop\harness\.relay\tasks\C.14.md`；`relay diff C.14` EXIT=0，领取后依据没有改过
+- 被评审范围：`slice/m1-layout-vector-fix-2`，从合并基点 e8daf2a 起的 7ee3335（领取）、a3d14cb（资产）、5ed780c（交付记录）
+- 独立命令（在 C:\Users\Administrator\Desktop\harness 上运行，原始退出码）：
+  - `go run ./tools/relay diff C.14`：RDIFF_EXIT=0
+  - `go run ./tools/gen`：GEN_EXIT=0；之后 `git status --porcelain` 0 行（没有生成物漂移）
+  - `go test ./tools/gen -run TestLayout -v -count=1`：TESTLAYOUT_EXIT=0
+  - `cmp schema/builtin/layout.yaml internal/app/assets/schema/builtin/layout.yaml`：CMP_EXIT=0
+  - `git diff --check e8daf2a..HEAD`：DIFFCHECK_EXIT=0
+  - `go run ./tools/relay check C.14`：RELAY_CHECK_EXIT=0，①–⑦ 全部通过，⑤ 覆盖 13/13；⑦ 中 Vitest 293/293、17/17 通过；检查后工作树 0 行改动
+
+| # | 实施卡 / 小节 | 结论 | 说明 |
+|---|---|---|---|
+| 1 | §5.4 / C14-T12 向量与内置 NodeDef、K448 一致 | 符合 | a3d14cb 只把 Agent 默认 widgets 改为 instruction/lifecycle/output_schema/rolecard。`schema/examples/builtin_nodedefs_vectors.json` 里 Agent params 按键名排序，`ui.group=常用` 的四个参数就是这个顺序；w=236、h=359、in、out 都没变 |
+| 2 | 只改允许的资产，没有生成物漂移 | 符合 | 从合并基点起只改了 RELAY.md、docs/relay/C.14.json、schema/examples/layout_vectors.json；gen 之后 0 行改动；同步副本 cmp 一致 |
+| 3 | C14-T11、T12、T13 | 符合 | TestLayout 全部 PASS，EXIT=0 |
+| 4 | relay check ①–⑦，⑤ 13/13 | 符合 | RELAY_CHECK_EXIT=0，输出“C.14 的检查全部通过” |
+| 5 | 提交与 RELAY 记录格式 | 符合 | 7ee3335 `chore(C.14)`、a3d14cb `fix(C.14)`、5ed780c `docs(C.14)`，正文末行都是 `Refs: C.14`；RELAY.md 顶部 10:40 交付条目按模板写 |
+
+结论：5 行全部符合，没有不符合，也没有有疑问。本轮独立评审通过。
+
+## 实施者处理（第四轮）
+无需处理。
