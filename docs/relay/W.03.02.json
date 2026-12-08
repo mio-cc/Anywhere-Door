@@ -3,7 +3,7 @@
   "branch": "slice/m1-canvas-core",
   "claimed_by": "anydoor-frontend",
   "claimed_at": "2026-12-06T03:39:39Z",
-  "docs_commit": "c8b21889477112dcd8ed0aaf15180a4e6c70cee9",
+  "docs_commit": "6f485868bf695160e5ad8b0352dca127f41d2625",
   "docs": {
     "C_契约层/C.02_图文档/C.02.05_视图元数据.md": "sha256:1384f08589798dcd550859b8b68d2ae965055d10c26a02b78566fb82434aeadb",
     "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
@@ -24,7 +24,7 @@
     "W_前端实现_web/W.03_状态层/W.03.05_session_store.md": "sha256:e7c8e36bd854de8037f4e3fd9097cea3b1dd3bb17c1ba2e36e58c215bc18bbf5",
     "W_前端实现_web/W.03_状态层/W.03_状态层.md": "sha256:97f479ffd1f10b41a88329ee4bf70c0bed4b380bde345d58ddb9ad8811bbeeb7",
     "W_前端实现_web/W.05_前端_Op_层.md": "sha256:3819e945d7a4a6857bbb8f08e96f148b655887206b8b722a1f611d3af867dff8",
-    "W_前端实现_web/W.06_画布引擎/W.06.02_视图变换.md": "sha256:d2be9b9d59e61e2613be0e90f60356ec2acbe6062effe3b8412948588c74c40c",
+    "W_前端实现_web/W.06_画布引擎/W.06.02_视图变换.md": "sha256:f5cf87fedb6a03d84d1dce75235a02ba54d68b4c60cace4cb5f78570bd05c7fb",
     "W_前端实现_web/W.06_画布引擎/W.06.13_嵌套子图.md": "sha256:6c631a573d472d7d0c410504c8ab218781ff67ee1fbcfa17513474c29e7b01a9",
     "W_前端实现_web/W.06_画布引擎/W.06_画布引擎.md": "sha256:63636d9f0ffb97d324ab4c1c277bfc19941801cb806fffa0491f11e69e7bb0ef",
     "W_前端实现_web/W.09_页面/W.09.02_中心窗口_设置与资源库.md": "sha256:e9ee8c8c681bf4f42ca69dcc754416e62cc27c8fedff57b1ee1c2c7ae3136f4d",
