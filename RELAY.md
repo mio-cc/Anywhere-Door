@@ -18,6 +18,17 @@
 
 ---
 
+## 2026-12-09 · m1-canvas-assembly · 设计方代表 · squash 合并登记
+- 依据：设计提交 `6220455`（W.06.16/K459/Q102），重基后 claim base `9b0b8580e1ce7b40eaa3b8c5d7cf6f13b6ca0b76`。
+- 完成：生产 Canvas 注入既有 geom/pool/vp 工厂与渲染 CSS；nodes 槽位局部组合节点层和便签层；真实 Canvas 组合测试覆盖 W0616-T1–T4。交叉评审 `docs/relay/W.06.16.review.md` 14 符合、0 不符合、0 有疑问；#9/#11/#13 经 `06b63eb`（重基后 `9d63fe4`）返工并复核。
+- 验证：最终 O.02 gates 在 worktree `harness-web`、HEAD `4bac092`、基线 main `9b0b858` 运行，01–13 全部 EXIT=0，整体 EXIT=0。01 relay slice 覆盖 4/4；lint 0 errors / 29 warnings；Vitest 上海 112 文件 437/437、纽约 8 文件 17/17；build、preview build、release smoke、依赖/漏洞/密钥扫描及覆盖率均通过。精确范围与产品映射在 `docs/relay/W.06.16.review.md`，gate 原始 summary `.relay/gates/m1-canvas-assembly/summary.txt`，slice 输出 `.relay/gates/m1-canvas-assembly/01_relay_slice.log`。
+- 进行中：无；W.06.16 claim 当前 delivered，head=`4b78d79`，四项测试和代码已验证；state 将随本次 squash 改为 merged。
+- 下一步：推送 main；设计方冻结 W.06.16 并检查 stale；随后 B.04.03 重基到包含 W.06.16 的 main 并做最终 slice/O.02。
+- 桩：无；Q102 采用原白名单内 Canvas.tsx 局部节点/便签组合，没有新增 ModuleFactories 槽位。
+- 上报单 / 阻塞：无；浏览器视觉归属仍按 W.12。
+- 评审：交叉评审 `docs/relay/W.06.16.review.md` 14/0/0，允许合并。
+- 提交 / 推送：本地 squash 合并提交，随后推送 main。
+
 ## 2026-12-09 · stale 复查 · B.06 产品层父枝清单
 - 依据：设计仓库 main `777ce36`，B.06.07 已冻结并登记代码合并提交 `9b837c3`。
 - 复查：`relay diff` 分别检查 B.06.00、B.06.01、B.06.06；唯一变化为 B.06 父枝新增 B.06.07 清单项及对应变更记录/更新时间，不改变三个叶子的职责、接口、行为或验收；已有代码无需修复。
@@ -53,6 +64,41 @@
 - 完成：无
 - 进行中：刚领取
 - 下一步：读任务包 .relay/tasks/B.06.07.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
+## 2026-12-09 06:05 · W.06.16 · anydoor-frontend · 续做（接受新依据）
+- 依据：设计仓库提交 6220455（docs/relay/W.06.16.json，由 03bd4f0 更新）
+- 读过的改动：W.06.16 §4 接口与接线、实施卡说明、变更记录（Q102 答复）。nodes 槽位改用 Canvas.tsx 里的局部组合工厂：createNodeLayer 和 createNoteLayer 各建一次，保留节点层的全部方法，sync 委托两层，dispose 逆序释放。白名单还是原来两个文件，不改 core/types，不加 notes 槽位，T1 的便签 DOM 验收不变
+- 处理：照新 §4 在 Canvas.tsx 里实现局部组合，T1 草稿的便签断言保留
+- 完成：实施卡第 1 条（36973cd）
+- 进行中：实施卡第 2 条（局部组合工厂与 W0616-T1）
+- 下一步：实现局部组合，写 W0616-T1 到 T4，跑 tsc 和局部 Vitest
+- 桩：无
+- 上报单 / 阻塞：Q102 已答复关闭
+- relay check：未运行（叶子没做完）
+- 评审：无
+- 提交 / 推送：本条与依据更新一起提交 / 未推送
+
+## 2026-12-09 05:55 · W.06.16 · anydoor-frontend · 续做（停下）
+- 依据：设计仓库提交 03bd4f0（docs/relay/W.06.16.json）
+- 完成：实施卡第 1 条（Canvas.tsx 装配 geom/pool/vp 三工厂与五份渲染样式，36973cd）；测试用例无
+- 进行中：停在实施卡第 2 条（Canvas.assembly.test.tsx 的 W0616-T1：生产组合里没有便签层，白名单内做不出便签 DOM）
+- 下一步：等 沟通.md Q102 答复（A 放宽白名单接入便签层 / B 本叶 T1 不要求便签 DOM / C 另开前置叶子），再写 W0616-T1–T4，跑 pnpm test、pnpm run check
+- 桩：无
+- 上报单 / 阻塞：Q102（createNoteLayer 只有 note.test.ts 调用，core/render/note.ts:60；ModuleFactories 没有便签项，core/types.ts:331）
+- relay check：未运行（叶子没做完）
+- 评审：无
+- 提交 / 推送：36973cd / 未推送（叶子没做完，等 Q102）
+
+## 2026-12-09 05:45 · W.06.16 · anydoor-frontend · 领取
+- 依据：设计仓库提交 03bd4f0（docs/relay/W.06.16.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/W.06.16.md，从实施卡第 1 条开始
 - 桩：无
 - 上报单 / 阻塞：无
 - relay check：未运行

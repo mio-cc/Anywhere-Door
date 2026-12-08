@@ -19,10 +19,20 @@ import { newUlid } from '@/lib/protocol';
 import { keys } from '@/shell/keys/registry';
 import { themeController } from '@/shell/theme/themeController';
 import { CanvasEngine } from './core/engine';
+import { createGeom } from './core/geom';
+import { createPool } from './core/render/pool';
+import { createViewport } from './core/view/viewport';
 import { createNodeLayer } from './core/render/node';
+import { createNoteLayer } from './core/render/note';
 import { createEdgeLayer } from './core/render/edge';
 import { createLodModule } from './core/render/lod';
-import type { CanvasKind, EngineCommands, EngineEvents } from './core/types';
+// W.06.16 §4：五份渲染样式的生产加载入口（background.css 由 background 模块自行导入）
+import './core/render/node.css';
+import './core/render/edge.css';
+import './core/render/note.css';
+import './core/render/widgets.css';
+import './core/render/lod.css';
+import type { CanvasKind, EngineCommands, EngineCtx, EngineEvents, NodeLayer } from './core/types';
 import { adaptKeys, adaptTheme } from './adapters';
 import { CanvasOverlays } from './CanvasOverlays';
 
@@ -55,6 +65,42 @@ export function useCanvasEvent<K extends keyof EngineEvents>(k: K, fn: (p: Engin
       fnRef.current(p);
     });
   }, [engine, k]);
+}
+
+// W.06.16 §4（Q102）：nodes 槽位的局部组合。节点层和便签层各建一次；
+// 节点层的方法原样委托，sync 同时交给两层，dispose 逆序释放。不新增 ModuleFactories 槽位。
+function createNodeNoteLayer(ctx: EngineCtx): NodeLayer & { dispose(): void } {
+  const nodes = createNodeLayer(ctx);
+  const notes = createNoteLayer(ctx);
+  return {
+    sync(c) {
+      nodes.sync(c);
+      notes.sync(c);
+    },
+    moveEl: (id) => {
+      nodes.moveEl(id);
+    },
+    setRun: (id, r) => {
+      nodes.setRun(id, r);
+    },
+    setMark: (id, m, on) => {
+      nodes.setMark(id, m, on);
+    },
+    flash: (id, kind, times) => {
+      nodes.flash(id, kind, times);
+    },
+    repaintThumb: (id) => {
+      nodes.repaintThumb(id);
+    },
+    renderInto: (el, rec, o) => {
+      nodes.renderInto(el, rec, o);
+    },
+    el: (id) => nodes.el(id),
+    dispose() {
+      notes.dispose();
+      nodes.dispose();
+    },
+  };
 }
 
 const icon = (): SVGSVGElement => document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -100,7 +146,14 @@ export function Canvas(p: CanvasProps): JSX.Element {
         newId: () => newUlid(),
         icon,
       },
-      { nodes: createNodeLayer, edges: createEdgeLayer, lod: createLodModule },
+      {
+        geom: createGeom,
+        pool: createPool,
+        vp: createViewport,
+        nodes: createNodeNoteLayer,
+        edges: createEdgeLayer,
+        lod: createLodModule,
+      },
     );
     engineRef.current = eng;
     setEngine(eng);
