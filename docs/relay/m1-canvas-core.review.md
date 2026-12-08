@@ -1,10 +1,10 @@
-# m1-canvas-core 评审记录（2026-12-08 独立复评：1 项有疑问（#28 mountSlot 转交，沟通.md Q89），待设计方裁决）
+# m1-canvas-core 评审记录（2026-12-08 最终收口：无未处理意见，可进入合并后冻结流程）
 
 - 片：`m1-canvas-core`（M1 ⑪a），叶子 W.03.02 → W.06.01 → W.06.06
 - 代码工作树：`C:\Users\Administrator\Desktop\harness-web`，分支 `slice/m1-canvas-core`，HEAD `3f99f9c`，工作区干净（评审开始时核对）；2026-12-08 独立复评时 HEAD `d421811`，工作区干净
 - 评审者 / 验证者：anydoor-backend（非实施者；实施者 anydoor-frontend）。运行时看不到 provider/model，档位也不可见
 - 依据：设计仓库 W.03.02（78431c2）、W.06.01、W.06.06（67aacdb）原文；`docs/relay/W.03.02.json`、`W.06.01.json`、`W.06.06.json`；`RELAY.md`；各叶 base..head 的 diff
-- 独立验证结论已按 Q61 提交 `77a461a` 之后的干净工作树补齐（见下表）；评审表中仍有未决项，不能据此合并
+- 独立验证结论已按 Q61 提交 `77a461a` 之后的干净工作树补齐（见下表）；（历史记录）当时评审表中仍有未决项。最终收口（2026-12-08）：全部意见已处理，未处理 0 项，画布片已合入 main（8d8c8bd/6c25ed7），可进入合并后冻结流程
 
 ## 独立验证状态（G.02.06-R17）
 
@@ -30,7 +30,7 @@
 | # | 实施卡 / 小节 | 结论 | 说明 |
 |---|---|---|---|
 | 1 | W.03.02 W0302-T1–T10 | 符合 | `viewStore.test.ts` 10 条，每条都有真实断言；T4 enterScope 立即写（`viewStore.ts:197`，测试 99 行）；T8 `writeBroken` 后不再写盘；T10 夹到 2.5，NaN 忽略 |
-| 2 | W.03.02 实施卡白名单 `hooks.ts`（只追加 `useZoomPercent`） | 有疑问 | 本片没有改 `hooks.ts`；`useZoomPercent` 已由 W.03.05（1d433f6）在 `web/src/state/hooks.ts:66` 实现，签名与 §4 一致，追加会造成重复导出。需设计方确认沿用（沟通.md Q38）。R18 复核（anydoor-backend，2026-12-07，只读）：任务包 W.03.02 第 1040-1041 行要求本叶在 `hooks.ts` 末尾追加 `useZoomPercent`，第 1939 行写明实现归 W.03.02；当前 `hooks.ts:66` 的实现来自 W.03.05 `1d433f6`，签名 `(): number`、行为（选择器读 view `zoomPct`）都满足 §4，但再追加会重复导出，任务包没有例外。保持有疑问，等 Q38 |
+| 2 | W.03.02 实施卡白名单 `hooks.ts`（只追加 `useZoomPercent`） | 有疑问 | 本片没有改 `hooks.ts`；`useZoomPercent` 已由 W.03.05（1d433f6）在 `web/src/state/hooks.ts:66` 实现，签名与 §4 一致，追加会造成重复导出。需设计方确认沿用（沟通.md Q38）。R18 复核（anydoor-backend，2026-12-07，只读）：任务包 W.03.02 第 1040-1041 行要求本叶在 `hooks.ts` 末尾追加 `useZoomPercent`，第 1939 行写明实现归 W.03.02；当前 `hooks.ts:66` 的实现来自 W.03.05 `1d433f6`，签名 `(): number`、行为（选择器读 view `zoomPct`）都满足 §4，但再追加会重复导出，任务包没有例外。保持有疑问，等 Q38。收口：K442，a409f04 中 W.03.02 明确沿用 W.03.05 的 `useZoomPercent`，不改 `hooks.ts`，Q38 关闭。已处理（复核：anydoor-backend，2026-12-08） |
 | 3 | W.06.01 W0601-T1、T3、T4 | 符合 | `scene.test.ts` 核对层次、类名、tabindex、role、aria，销毁后清空；`frame.test.ts` 核对较早阶段推到下一帧、同帧只执行一次、空闲 5s 内 raf 调用 0 次 |
 | 4 | W.06.01 W0601-T2、T5–T10、T12 | 符合 | `engine.test.ts` 断言完整；K421 正序组装、逆序销毁、未注入模块为空操作，有单独用例 |
 | 5 | W.06.01 W0601-T11 / §6.1 第 6 步 | 符合 | `Canvas.test.tsx`：nav.enter 调用一次；approve 取 live.approvalId；rerun 不调用 resolveApproval（K423） |
@@ -45,24 +45,25 @@
 | 14 | W.06.06 W0606-T8（WeakRef 检查“在 Map 里找不到”） | 有疑问 | `pool.test.ts:136-150` 只断言重新取得的元素和 `deref()` 不同，没有断言实施卡写明的“在 Map 里找不到”（例如 stats 或 has 加 WeakRef）；断言偏弱，请设计方确认是否需要补。复核 `6836dcb`：T8 覆盖 node/note/edge，`dropDoc(G2)` 与超限丢弃 G1 后重新打开，先断言 `has(kind,id)` 为 false（Map 中找不到），再断言新取元素不是原 `WeakRef.deref()`，满足实施卡。已处理（复核：anydoor-backend，2026-12-07） |
 | 15 | W.06.06 W0606-T10 | 符合 | 按实施卡归 W.11，本叶不要求 |
 | 16 | 片级 `pnpm run check` | 符合 | 脚本不存在，按 Q45 以 `pnpm test`、lint、test:ids、relay ⑦ 代替；本评审没有向用户提问 |
-| 17 | W.06.01 §6.5 / W0601-T15（K433，`4f6212c`） | 有疑问 | `frame.ts` 用 `typeof __HX_PERF__ !== 'undefined' && __HX_PERF__` 读取，测试环境不会抛 ReferenceError；非空阶段打 `hx:frame:<phase>:s/e`，每帧打 `hx:frame:end`，false 分支不打标记；T15 用精确数组断言了顺序、空阶段无标记和 false 时为空。疑问：① §6.5 要求用 `if (__HX_PERF__)` 包住、生产构建整段去掉，实现包了一层函数 `perfOn()`，没有生产包不含 `hx:frame:` 的证据（W.11 §6.7）；② `vite.config.ts` 从 `process.argv` 解析 `--mode`，`vite dev` 下为 false，与 W.11 §4.2“开发模式下也为 true”不一致。见沟通.md Q67。复核 `cd642b1`（anydoor-backend，2026-12-07，只读）：`vite.config.ts:8-14`：没有显式 `--mode` 时，`build` 命令取 `production`（false），其余命令取 `development`（true）；`--mode perf` / `--mode=perf` 为 true，所以 ② 已解决（`vite preview` 等非 build 命令也会是 true，不影响产物）。`frame.ts:19` 的 `typeof` 安全读取、`:55-73` 的成对 mark 与 `frame:end` 不变，T15 满足实施卡。① 仍未解决：生产包里 `perfOn()` 会被替换为 `typeof false…&&false`，按常量折叠理应被去掉，但没有产物证据；而且画布目前没有被入口引用，perf 和生产产物里都没有 frame 代码，无法用 `hx:frame:` 字符串从产物上正反证明。这项检查留给 W.11 §6.7，转 Q67 |
+| 17 | W.06.01 §6.5 / W0601-T15（K433，`4f6212c`） | 有疑问 | `frame.ts` 用 `typeof __HX_PERF__ !== 'undefined' && __HX_PERF__` 读取，测试环境不会抛 ReferenceError；非空阶段打 `hx:frame:<phase>:s/e`，每帧打 `hx:frame:end`，false 分支不打标记；T15 用精确数组断言了顺序、空阶段无标记和 false 时为空。疑问：① §6.5 要求用 `if (__HX_PERF__)` 包住、生产构建整段去掉，实现包了一层函数 `perfOn()`，没有生产包不含 `hx:frame:` 的证据（W.11 §6.7）；② `vite.config.ts` 从 `process.argv` 解析 `--mode`，`vite dev` 下为 false，与 W.11 §4.2“开发模式下也为 true”不一致。见沟通.md Q67。复核 `cd642b1`（anydoor-backend，2026-12-07，只读）：`vite.config.ts:8-14`：没有显式 `--mode` 时，`build` 命令取 `production`（false），其余命令取 `development`（true）；`--mode perf` / `--mode=perf` 为 true，所以 ② 已解决（`vite preview` 等非 build 命令也会是 true，不影响产物）。`frame.ts:19` 的 `typeof` 安全读取、`:55-73` 的成对 mark 与 `frame:end` 不变，T15 满足实施卡。① 仍未解决：生产包里 `perfOn()` 会被替换为 `typeof false…&&false`，按常量折叠理应被去掉，但没有产物证据；而且画布目前没有被入口引用，perf 和生产产物里都没有 frame 代码，无法用 `hx:frame:` 字符串从产物上正反证明。这项检查留给 W.11 §6.7，转 Q67。收口：K434，生产摇树证据归 W.11 §6.7 验收，本叶 W0601-T15 与构建配置证据已足够。已处理（复核：anydoor-backend，2026-12-08） |
 | 18 | W.06.01 §6.8 hovercard（K433） | 符合 | `CanvasOverlays.tsx` 订阅 `hovercard.open/close`；理由、操作者取 `origin.reason`、`origin.actor`；时间用 `opId` 在当前 graph store 的 `history.items` 里查 `op.ts`，查不到就隐藏、不发请求；撤销调 `ops.revertOp(opId)`，`status==='done'` 且有 `touched[0]` 时 `cmd.locate`；文案键 `canvas.hovercard.reason/time/actor`，按钮用 `common.undo`。没有 CanvasOverlays 测试（`Canvas.test.tsx` 把 overlays mock 掉了），实施卡也没有列测试用例，结论只依据代码。复核 `cd642b1`：没有改动。W0601-T1–T15 都没有为 hovercard 设用例，所以不缺测试，不记疑问；如需补 CanvasOverlays 测试，应由设计方加卡（已记入 Q67 备注） |
 | 19 | W.06.01 `cmd.mountSlot`（K433） | 符合 | `engine.ts` 只调 `guard()`，返回空的解除函数，不在 host 下建子元素；目前 W.06 §4.4 的 minimap、NestApi 都没有挂载能力，没有可路由的已注入模块。W.06.13 加 `mountCard` 后要接上 |
-| 20 | W.06.01 §4.2 `boundDoc()` | 有疑问 | `engine.ts` 新增公开方法 `boundDoc(): BoundDoc \| null`，hovercard 需要它，但 §4.2 的引擎接口没有列出。需设计方补卡确认（沟通.md Q67） |
+| 20 | W.06.01 §4.2 `boundDoc()` | 有疑问 | `engine.ts` 新增公开方法 `boundDoc(): BoundDoc \| null`，hovercard 需要它，但 §4.2 的引擎接口没有列出。需设计方补卡确认（沟通.md Q67）。收口：K434，W.06.01 §4.2 已列出 `boundDoc`。已处理（复核：anydoor-backend，2026-12-08） |
 | 21 | 白名单与元数据（K433） | 符合 | `4f6212c` 改的 8 个文件都在实施卡白名单内（含 K433 新加的 `env.d.ts`、`vite.config.ts`）；`3b0d483` 只改了 `W.06.01.json`、`W.06.06.json` 的 `docs_commit` 和依据哈希（接受 46454a5）；`a5645a8` 只改了 `RELAY.md`。复核 `cd642b1`：只改了 `web/vite.config.ts`（在白名单内）；`91d24f0` 只改了本 review 文件；`4f6212c~1..HEAD` 合计 10 个文件，都在白名单内或属于元数据 |
 | 23 | W.06.01 §6.5 / W.11 §4.2 构建开关（`cd642b1`） | 符合 | 开发模式为 true，默认 build 为 false，`--mode perf` 为 true；配置仍是对象导出（照顾 `tests/kit/lint.test.ts`）；`env.d.ts` 的声明不变 |
-| 22 | W.06.01 实施卡说明 `zh.ts` | 有疑问 | 实施卡说明写着“只允许新增 `canvas.aria.root`、`canvas.aria.roledesc` 两个键”，§6.8（K433）又要求三个 `canvas.hovercard.*` 键，实现按 §6.8 加了。两处文档矛盾，需设计方改说明（沟通.md Q67） |
+| 22 | W.06.01 实施卡说明 `zh.ts` | 有疑问 | 实施卡说明写着“只允许新增 `canvas.aria.root`、`canvas.aria.roledesc` 两个键”，§6.8（K433）又要求三个 `canvas.hovercard.*` 键，实现按 §6.8 加了。两处文档矛盾，需设计方改说明（沟通.md Q67）。收口：K434，W.06.01 实施卡已允许 `canvas.aria.root/roledesc` 两键与 `canvas.hovercard.reason/time/actor` 三键。已处理（复核：anydoor-backend，2026-12-08） |
 
 统计（共 23 行；纠正上一轮把符合误计为 13 行）：符合 12 行，不符合 3 行（#6、#7、#13），有疑问 8 行（#2、#8、#9、#10、#14、#17、#20、#22）。其中 #6、#7、#8、#9、#10、#13、#14 已处理。未决：#2（Q38）、#17（只剩摇树产物证据）、#20、#22（有疑问，Q67）；不符合项都已处理。独立验证三条都已通过（见上表）。（历史统计；#2、#17、#20、#22 已在文末片级复评中处理，最新统计见文末）
 
 ## 需要设计方决定（建议）
 
-- #2：仍待 Q38：建议确认沿用 W.03.05 的 `useZoomPercent`，并把 W.03.02 实施卡“本叶追加”的说明改成沿用，避免重复导出。
+- （历史记录，均已处理，见文末最终收口）
+- #2：已处理（K442，Q38 关闭）。原建议：确认沿用 W.03.05 的 `useZoomPercent`，并把 W.03.02 实施卡“本叶追加”的说明改成沿用，避免重复导出。
 - #8：已处理（K433 明确允许纯值导入）。
 - #9：已处理（K433，同 #19）。
 - #10：已处理（K433 划入本叶，T15）；摇树证据见 Q67 / #17。
 - #14：已处理（6836dcb）。
-- Q67（K433 复核，`cd642b1` 后更新）：#17 开发模式取值已解决；画布目前没有被入口引用，产物无法证明 `perfOn()` 已被摇树去掉，请确定由 W.11 §6.7 验收，还是另行规定证据方式。#20 `boundDoc()` 是否补进 §4.2。#22 zh.ts 实施卡说明与 §6.8 的三个 hovercard 键统一。备注：hovercard 没有专门测试，是否加卡由设计方决定。
+- Q67（K433 复核，`cd642b1` 后更新）：#17 开发模式取值已解决；画布目前没有被入口引用，产物无法证明 `perfOn()` 已被摇树去掉，请确定由 W.11 §6.7 验收，还是另行规定证据方式。#20 `boundDoc()` 是否补进 §4.2。#22 zh.ts 实施卡说明与 §6.8 的三个 hovercard 键统一。备注：hovercard 没有专门测试，是否加卡由设计方决定。已处理（K434；hovercard 测试见 e128b75；复核：anydoor-backend，2026-12-08）。
 - 退回实施者：无（#6、#7、#13 已处理）。
 
 ## 实施者处理
@@ -70,7 +71,7 @@
 （待实施者填写；由评审者复核后在对应行末尾加“已处理（复核：anydoor-backend，日期）”）
 
 - #6（W.06.01 §4.1 React 一侧接口）：提交 `d8cd6e7`（fix(W.06.01): 按 §4.1 改 Canvas React 接口）已处理。`CanvasProps` 改为 `{kind?, stores?, className?}`，`kind` 缺省为 `'main'`，去掉了 `children`。新增导出 `CanvasProvider`、`useCanvasCommands`、`useCanvasEvent`，去掉 `useCanvas`。`CanvasOverlays` 改为 `CanvasOverlays(p: {engine})`。`CanvasProvider` 用两个 Context：一个放恒定的登记函数，一个放当前引擎，Context 值里只有命令对象和订阅函数，不放 DOM。只有主画布会登记到 Provider。`stores` 缺省时读 `CanvasStoresContext`，和 `useCanvasStores()` 取的是同一个值，但没有 Provider 时不抛错。这个偏离见沟通.md Q59。`Canvas.test.tsx` 保留了 W0601-T11，另补 4 个 §4.1 用例：缺省 stores 和 className、stores 为 null 时不抛错、Provider 与两个 hook、非主画布不登记。局部运行 `pnpm exec vitest run src/canvas/Canvas.test.tsx` 结果 5/5 通过；`tsc --noEmit` 对 Canvas.tsx、CanvasOverlays.tsx 没有报错。复核结论由评审者填写。
-  - 复核（anydoor-backend，2026-12-07 02:59，非实施者）：**有疑问**。
+  - 复核（anydoor-backend，2026-12-07 02:59，非实施者）：（历史记录，已被下一条复核取代，结论已处理）当时为有疑问。
     - 独立运行：`pnpm -C web exec vitest run src/canvas/Canvas.test.tsx` exit=0，1 个文件 5 条通过（日志 `C:\Users\Administrator\Desktop\review_w0601_vitest.log`）；完整 `pnpm -C web exec tsc --noEmit` exit=0，输出 0 行（日志 `C:\Users\Administrator\Desktop\review_w0601_tsc.log`）。
     - 对照 §4.1 和 d8cd6e7 的代码确认符合：`CanvasProps={kind?, stores?, className?}`；`kind` 缺省为 'main'；`className` 附加在 `hx-canvas` 根上；`stores` 缺省时读 `CanvasStoresContext`（Q59，父方拟采纳），显式 null 时 `bind(null)`，无 Provider 不抛错；`CanvasProvider` 用登记函数和当前引擎两个 Context，Context 里不放 DOM；只有 `kind==='main'` 登记，卸载时 `register(null)`；`useCanvasEvent` 回调放在 ref 里，按 engine 订阅并在清理时退订；`CanvasOverlays(p:{engine})` 只在引擎就绪后渲染，直接用 `engine.events.on`。这些都有用例或代码可对应。
     - 有疑问（只有代码，没有测试证据）：① 卸载后 `useCanvasCommands()` 回到 null、`useCanvasEvent` 退订，没有断言；② 没有 WorkspaceProvider 时，回放画布显式传 stores 的场景只断言了“不登记”，没有断言 `bind` 收到的是显式传入的 stores；③ 没有断言 `CanvasOverlays` 在引擎就绪后挂载、拿到同一个 engine；④ 引擎就绪时 `Canvas` 经 `setEngine` 多渲染一次，不是 store 变化引起的，按理不违反 §6.1 第 1 条，请实施者确认，或在注释里写明。①–③ 补上断言并通过后可改为符合。
@@ -124,7 +125,13 @@
 
 | # | 实施卡 / 小节 | 结论 | 说明 |
 |---|---|---|---|
-| 28 | W.06 §4.4 / W.06.01 K434：minimap `mount(host)`、nest `mountCard(host)` 预留与 `mountSlot` 转交 | 符合 | K448/Q89 采用方案 B：W.06.01 本叶不扩 `ModuleFactories` 或 `NestApi`，未注入模块保持 `mountSlot` 空操作；W.06.12 实施卡定义 `createMinimap(ctx).mount(host)`，W.06.13 实施卡定义 `createNest(ctx).mountCard(host)`，由后续叶子负责接线。已处理（复核：设计方代表，2026-12-08） |
+| 28 | W.06 §4.4 / W.06.01 K434：minimap `mount(host)`、nest `mountCard(host)` 预留与 `mountSlot` 转交 | 符合 | K448/Q89 采用方案 B：W.06.01 本叶不扩 `ModuleFactories` 或 `NestApi`，未注入模块保持 `mountSlot` 空操作；W.06.12 实施卡定义 `createMinimap(ctx).mount(host)`，W.06.13 实施卡定义 `createNest(ctx).mountCard(host)`，由后续叶子负责接线；当前叶不返工（K448/Q89）。已处理（复核：anydoor-backend，2026-12-08） |
 | 29 | Q59 / Q60 口径 | 符合 | K433 已裁决，a409f04 中 W.06.01 第 35、87 行（`stores` 缺省读 `CanvasStoresContext`，无 Provider 为 null）、第 128 行（hovercard 时间来源与 `canvas.hovercard.*` 键）已落实；前文第 19、75 行“待决 / 拟采纳”为旧文本遗留 |
 
-统计（共 29 行）：未处理 0 项；全部结论为符合，或已处理。Q38、Q59、Q60、Q67、Q87、Q88、Q89 均已由设计依据或工程裁决关闭；W.06.10 独立验证通过。当前片可进入合并前流程。
+统计（共 29 行）：未处理 0 项；全部结论为符合，或已处理。Q38、Q59、Q60、Q67、Q87、Q88、Q89 均已由设计依据或工程裁决关闭；W.06.10 独立验证通过。
+
+## 最终收口（2026-12-08，main 6c25ed7）
+
+- 片级统计（共 29 行）：未处理 0 项。#2（K442/Q38）、#17、#20、#22（K434/Q67）、#28（K448/Q89 方案 B）均已处理。
+- 片级结论：无未处理意见，画布片已合入 main（8d8c8bd/6c25ed7），可进入合并后冻结流程。
+- 上文“片级结论”“统计”“需要设计方决定”“复核：有疑问”等段落为历史记录，以本节为准。
