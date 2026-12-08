@@ -3,7 +3,7 @@
   "branch": "slice/m1-api",
   "claimed_by": "anydoor-backend",
   "claimed_at": "2026-12-06T07:55:49Z",
-  "docs_commit": "baf0c2e105a9f744d533d6c4b18e90eb8fa2cc73",
+  "docs_commit": "3cef41726d26cb72d4551788f0b65263e52d28da",
   "docs": {
     "B_后端服务/B.01_后端总则.md": "sha256:e4173daabfc30b14b150347e43a6d12ee731063ad50afa69f128f79bb566f2b2",
     "B_后端服务/B.02_anydoor_启动与组装.md": "sha256:77c4943bb9b2fa1fac4cd37bbe07d1550e9d9248d9bedd8a721ba2cc0ba62d5b",
@@ -14,7 +14,7 @@
     "B_后端服务/B.06_app_产品层/B.06.00_产品层入口.md": "sha256:f644540405092f6f0f8aafc2e06c47a1b8cf95dbbc0a9c52242763f25515b419",
     "B_后端服务/B.06_app_产品层/B.06.01_会话管理.md": "sha256:535cefa5a6713f2fda48c052ee1f7f330de3acbc75e477988084803f30f43d8e",
     "B_后端服务/B.06_app_产品层/B.06.03_设置.md": "sha256:3059c1b76e4a934d371fc981000272b53aa98b8baeaa121b5ea6c524dce5305d",
-    "B_后端服务/B.06_app_产品层/B.06_app_产品层.md": "sha256:aa149ed1b367c5f1e1a06e893ae1e46d5d6beca09acc3a4f89d7fabb1e0468f5",
+    "B_后端服务/B.06_app_产品层/B.06_app_产品层.md": "sha256:2086fcc9667429660a99f078e90b20de4f97fe9b16ac35e0d66a9cf905e12a9d",
     "B_后端服务/B_后端服务.md": "sha256:1efbac8e9348e04866adad7dbafc278d513b74701c912253277bd4debf8d2126",
     "C_契约层/C.06_事件/C.06.02_运行事件目录.md": "sha256:54f1579bf68395a144be0f4865ffa247ce94d7593fef9e86ba06b5b1fbef216d",
     "C_契约层/C.06_事件/C.06.05_路径_ID_规则.md": "sha256:1bf55987d97349426e71bc117ea97bca90321ae6be49e4a7c5fd6fbb3c15a843",
