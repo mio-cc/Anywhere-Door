@@ -18,6 +18,72 @@
 
 ---
 
+## 2026-12-08 · m1-store-restore · 设计方代表 · 本地 squash 合并登记
+- 依据：设计仓库 ee0fb63（docs/relay/E.07.07.json）；片级评审 docs/relay/E.07.07.review.md
+- 完成：`slice/m1-store-restore` 已通过片级 relay 验证、独立验证和交叉评审，准备 squash 合并到 `main`；包含 Store.Restore 接口、memstore/SQLite 实现、共享契约测试和交付接力记录
+- 进行中：无
+- 下一步：提交本次 squash，推送 `main`，随后冻结 E.07.07；B.06.00 与 B.04.01 的 Restore 产品层/HTTP 接线按 K434/Q74 继续
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：片级 `relay slice m1-store-restore` EXIT=0；合并前 gates 01、02、03、04、05、06、07、11、12、13 全部 EXIT=0（验证者：设计方）
+- 评审：`docs/relay/E.07.07.review.md` 7/7 符合（评审者：anydoor-frontend）
+- 提交 / 推送：本次 squash 提交待生成 / 未推送
+
+## 2026-12-08 07:52 · E.07.07 · anydoor-backend · 片内交付登记
+- 依据：设计仓库提交 ee0fb63（docs/relay/E.07.07.json）；设计方运行片级 `go run ./tools/relay slice m1-store-restore`，完整 EXIT=0
+- 完成：提交 relay slice 写入的 docs/relay/E.07.07.json（state claimed→delivered，head=65c2d7f）；`git diff` 核对过，只改了这一个文件的这两个字段，base 值不变
+- 进行中：无
+- 下一步：设计方做合并前 gates、squash 合并（合并提交里把 state 改成 merged）、冻结 E.07.07；实施者不合并、不推送、不删分支
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：片级 relay slice m1-store-restore EXIT=0（验证者：设计方）；单叶 check 见 06:58 条
+- 评审：docs/relay/E.07.07.review.md，7/7 符合（评审者：anydoor-frontend）
+- 提交 / 推送：本条与 docs/relay/E.07.07.json 同一次提交（chore(E.07.07): 登记片内交付）/ 未推送
+
+## 2026-12-08 06:58 · E.07.07 · anydoor-backend · 续做（交付核对）
+- 依据：设计仓库提交 ee0fb63（docs/relay/E.07.07.json）；`go run ./tools/relay diff E.07.07` EXIT=0，依据文档领取后没有改过，所以没有执行 `--accept-docs`
+- 完成：实施卡全部条目（沿用代码提交 55546a5）；测试用例 E0707-T1、E0707-T2。本轮没有改代码，只核对事实：领取点 cfa4260 到 HEAD 的改动只有白名单里的 7 个文件，加上 RELAY.md 和 docs/relay/E.07.07.review.md
+- 进行中：无
+- 下一步：设计方运行片级 `go run ./tools/relay slice m1-store-restore`，然后走合并前流程（gates、squash 合并、把 state 改成 merged、冻结）；实施者不合并、不推送
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：本次 `go run ./tools/relay check E.07.07 > .relay/e0707_check.log 2>&1` 的 CHECK_EXIT=0，①–⑦ 全部通过，⑤ 覆盖 2/2；⑦ 中 Vitest 上海时区 87 个文件 293 个测试、纽约时区 8 个文件 17 个测试全部通过；检查前后工作树都是干净的。历史记录照原样保留：12-07 第一次运行时 ⑦ 因 W10-T14 超时 5000ms 不通过，exit=1，K435/Q71 已把它归为外部问题；这次通过不代表 W10-T14 已经稳定（验证者：anydoor-backend 本次复跑；独立验证见 12-07 18:02 条）
+- 评审：docs/relay/E.07.07.review.md，7 行全部符合（评审者：anydoor-frontend，不是实施者）
+- 提交 / 推送：本条单独提交 / 未推送（按规定不推送）
+
+## 2026-12-07 18:02 · E.07.07 · anydoor-frontend（评审者/验证者） · 评审
+- 依据：设计仓库提交 ee0fb63（docs/relay/E.07.07.json）；K435（90aa7c7）裁定 ⑦ 的 W10-T14 超时为外部质量问题
+- 完成：对照实施卡逐条评审 55546a5 的 7 个文件；E0707-T1、E0707-T2 在 memstore 和 sqlite 上均自跑通过
+- 进行中：无
+- 下一步：relay check E.07.07 后台跑完后补原始结果（C:\Users\Administrator\Desktop\e0707_relay.log）；之后交设计方合并
+- 桩：无
+- 上报单 / 阻塞：无新增；W10-T14 按 K435/Q71 由前端质量修复另行处理
+- relay check：`go test -count=1 -v -run 'TestContract|TestSQLite' ./engine/store/...` exit=0，`go vet ./engine/store/...` exit=0，`gofmt -l engine/store` 无输出；`go run ./tools/relay check E.07.07` 原始结果 exit=1：①–⑥ 通过，⑤ 覆盖 2/2，⑦ 不通过，唯一失败 src/lib/i18n/zh.test.ts W10-T14 TestTimeoutError 5000ms，Tests 1 failed | 292 passed (293)；按 K435 记为外部问题；重跑一次（输出 C:\Users\Administrator\Desktop\e0707_relay.log）relay_exit=0，「== E.07.07 的检查全部通过 ==」，①–⑦ 通过，⑤ 覆盖 2/2，W10-T14 4848ms 通过，可见 W10-T14 是偶发超时（验证者：anydoor-frontend）
+- 评审：docs/relay/E.07.07.review.md，7 行全部符合（评审者：anydoor-frontend）
+- 提交 / 推送：评审文件与本记录已在 eca3b09 提交，重跑结果见本条后续提交 / 未推送（按规定不推送）
+
+## 2026-12-07 17:48 · E.07.07 · anydoor-backend · 交付（⑦ 待设计方裁定）
+- 依据：设计仓库提交 ee0fb63（docs/relay/E.07.07.json）
+- 完成：实施卡全部条目；测试用例 E0707-T1（恢复契约）、E0707-T2（不存在与幂等）。GraphRepo 增加 Restore，memstore 与 sqlite 都实现了，storetest 加了 RunGraphCase 入口（55546a5）
+- 进行中：无
+- 下一步：等设计方裁定 ⑦ 的 W10-T14 超时能否放行；然后交独立验证和评审
+- 桩：无
+- 上报单 / 阻塞：沟通.md §5、§6（⑦ 只因前端 W10-T14 TestTimeoutError 5000ms 不通过，不在本叶范围）
+- relay check：`go run ./tools/relay check E.07.07` 退出码 1；①–⑥ 通过，⑤ 覆盖 2/2；⑦ 不通过，web 87 个文件中 1 个失败（src/lib/i18n/zh.test.ts W10-T14 超时），292/293 通过（验证者：实施者自查，待另一方验证）
+- 评审：未开始
+- 提交 / 推送：55546a5 加本记录的提交 / 未推送（按规定不推送）
+
+## 2026-12-07 17:17 · E.07.07 · anydoor-backend · 领取
+- 依据：设计仓库提交 ee0fb63（docs/relay/E.07.07.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/E.07.07.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-08 · C.14 / m1-layout-contract · 设计方代表 · 本地 squash 合并登记
 - 依据：设计仓库 K444 提交 `90d4a0b`；片级评审 `f8ff314`；C.14 gates 13/13 全部通过
 - 完成：`slice/m1-layout-contract` 已通过合并前 gates，准备 squash 合并到 `main`；包含布局源、布局向量、生成器 `LAYOUT`、资产同步副本、C14-T11–T13 和独立评审

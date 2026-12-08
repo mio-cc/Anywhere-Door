@@ -1,0 +1,28 @@
+{
+  "leaf": "E.07.07",
+  "branch": "slice/m1-store-restore",
+  "claimed_by": "anydoor-backend",
+  "claimed_at": "2026-12-07T09:17:04Z",
+  "docs_commit": "ee0fb631c9cb70e0e86bb8ef4b23b1e6b568b031",
+  "docs": {
+    "B_后端服务/B.04_API_资源/B.04.01_graphs_图.md": "sha256:f0e03c1adde86e54b305fb21b425973a927e29bf298f9aa58aecf9860dec7a90",
+    "B_后端服务/B.06_app_产品层/B.06.00_产品层入口.md": "sha256:f644540405092f6f0f8aafc2e06c47a1b8cf95dbbc0a9c52242763f25515b419",
+    "E_内核_engine/E.01_内核总则.md": "sha256:da445dedf5fff194e65d0b3968cde9902ad2dd960399f6771ad9193493de6862",
+    "E_内核_engine/E.07_store_持久化/E.07.01_Store_接口.md": "sha256:923c8ed26e09e37746b7ab3a4605f0ac33abf1337e9937bc1085c4dd89670d76",
+    "E_内核_engine/E.07_store_持久化/E.07.02_SQLite_表结构.md": "sha256:6ddf0f2d2d7f2c6944f1780a402d66a3231d3e6764b8239fe612c5d9c6df266d",
+    "E_内核_engine/E.07_store_持久化/E.07.05_memstore.md": "sha256:a3eb213b788e7494a34c0319ebf043d04deb269e5eb1410ed638c9096d83567e",
+    "E_内核_engine/E.07_store_持久化/E.07.07_图恢复存储修复.md": "sha256:6ff1044fa2363a0891c99bc11ff6f8192d7f8aee35a2613ef6d6551b930ab589",
+    "E_内核_engine/E.07_store_持久化/E.07_store_持久化.md": "sha256:345c34e0e1c066e590bac4af195d6bcdabc2740bf78ccb0d7dc430f462ea123f",
+    "E_内核_engine/E_内核_engine.md": "sha256:e9a4abf383dec959ba7a645e778a9de4e9d532b1a0cd625b7ed3c22b90294e1a",
+    "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
+    "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
+    "G_工程规范/G.02_AI_实施者守则/G.02_AI_实施者守则.md": "sha256:11729c2775474c6e9e11ab7e788688d6a3a377dae165b3c9b7570ff6a2e90eec",
+    "G_工程规范/G.05_Go_编码规范/G.05_Go_编码规范.md": "sha256:a116ce940a1380032606b3492b9197ad2a9f7543b18e5897bbe90573225139dc",
+    "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20"
+  },
+  "stubs": [],
+  "state": "merged",
+  "slice": "m1-store-restore",
+  "base": "49f789fe09bbc145614a4e170d793af357d0bc64",
+  "head": "65c2d7fba626059c572412d4a8fa20bbe33d5e6d"
+}
