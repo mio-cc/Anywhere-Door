@@ -22,20 +22,20 @@
 - 依据：设计仓库 `K449–K458`；四叶交付记录 `docs/relay/W.06.02.json`、`W.06.05.json`、`W.06.03.json`、`W.06.04.json`。
 - 完成：`slice/m1-canvas-render` 在 `main` `5f3b658` 后完成 rebase，正式交叉评审为 7 项符合、0 项不符合、1 项非阻塞观察；O-1 已由 K458（`ab52dd5`）关闭。rebase 后首次 gates 在 `f6ef7aa` 上 13 项 EXIT=0；随后发现领取 JSON 仍指向旧边界，按独立 range-diff 审计更新四叶 `base/head`（提交 `e756e0a`），当前精确范围 `go run ./tools/relay slice m1-canvas-render` 再次 EXIT=0，四叶①–⑥全部通过，⑦ build-check 通过。重基前后产品文件范围经独立核对一致。
 - 验证：最终 slice 覆盖 W.06.02 12/12、W.06.05 11/11、W.06.03 16/16、W.06.04 11/11；lint 0 errors / 29 warnings；Go 全仓通过；Vitest 上海 111 个文件 433/433、纽约 8 个文件 17/17。精确范围原始输出 `.relay/m1-canvas-render-rebased-final.log`，退出码 `.relay/m1-canvas-render-rebased-final.exit`；O.02 原始 summary `.relay/gates/m1-canvas-render/summary.txt`（`f6ef7aa`，整体 EXIT=0）。
-- 进行中：无；四叶 JSON 状态会随本次 squash 合并一并改为 `merged`。
-- 下一步：推送 main；设计方将 W.06.02、W.06.05、W.06.03、W.06.04 冻结并检查 stale；随后 B.04.03 重基到新 main，再由另一方独立验证、评审和运行 O.02 gates。
+- 进行中：无；四叶 JSON 已随 `4b2f024` squash 合并标记为 `merged`。
+- 下一步：B.04.03 当前 claim base 为 `5f3b658`；设计方将该分支 rebase 至新 `main` `91ff9b6`，由另一方独立验证与交叉评审并串行运行 O.02 gates，通过后合并。
 - 桩：按 K451–K457 已登记的逐叶 `stubs`，本次未新增或扩展。
 - 上报单 / 阻塞：无；视觉与浏览器验收编号按 K450 归 W.12。
 - relay check：四叶精确范围最终 slice EXIT=0；O.02 gates 在 `f6ef7aa` 整体 EXIT=0。
 - 评审：`docs/relay/m1-canvas-render.review.md` 7 符合、0 不符合、1 项 O-1 非阻塞；O-1 已由 K458 收口，允许合并。
-- 提交 / 推送：本地 squash 合并 / 随后推送 main。
+- 提交 / 推送：squash 合并提交 `4b2f024` 已推送 main。
 
 ## 2026-12-09 · stale 复查 · M1-⑪b 冻结依据
 - 依据：设计仓库 main `6f48586`，四叶状态与合并记录已冻结。
 - 复查：`relay diff` 显示 W.03.02 只引用 W.06.02；W.06.03 自身引用其冻结文档；W.06.04、W.06.05 分别受 W.06.03 冻结文档影响；W.06.06 受 W.06.03/.04/.05 影响；W.06.10 受 W.06.02/.03/.04/.05 影响。逐一核对四份 W.06 文档 diff，变化仅为状态、最后修改日期与变更记录，未改行为、接口、白名单或用例，相关已合并代码无需修复。
-- 完成：按 R21 仅接受 `W.03.02`、`W.06.03`、`W.06.04`、`W.06.05`、`W.06.06`、`W.06.10` 六项 stale，领取 JSON 依据更新至 `6f48586`。其他历史 stale 未接受。
+- 完成：按 R21 仅接受 `W.03.02`、`W.06.03`、`W.06.04`、`W.06.05`、`W.06.06`、`W.06.10` 六项 stale，领取 JSON 依据更新至 `6f48586`；其余历史 stale 未接受。JSON 与逐项复查说明已 squash 合并并推送 main（`91ff9b6`）。
 - 进行中：无
-- 下一步：在修复片分支提交六份 relay JSON 与本复查记录，再 squash 合并回 main。
+- 下一步：将 B.04.03 rebase 到 `91ff9b6`，由另一方独立验证与交叉评审并串行运行 O.02 gates。
 - 上报单 / 阻塞：无
 - 测试：未运行；本次只有领取记录元数据与复查记录变更，无产品代码变化。
 
