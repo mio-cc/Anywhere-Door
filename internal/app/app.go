@@ -4,6 +4,7 @@ package app
 import (
 	"context"
 	"errors"
+	"io"
 	"io/fs"
 	"log/slog"
 
@@ -13,6 +14,7 @@ import (
 	"github.com/mio-cc/anywhere-door/engine/store"
 	"github.com/mio-cc/anywhere-door/gen"
 	"github.com/mio-cc/anywhere-door/internal/app/assets"
+	appblob "github.com/mio-cc/anywhere-door/internal/app/blob"
 	"github.com/mio-cc/anywhere-door/internal/app/graph"
 	"github.com/mio-cc/anywhere-door/internal/app/ops"
 	"github.com/mio-cc/anywhere-door/internal/app/runs"
@@ -59,6 +61,23 @@ func IsRunState(err error) bool       { return errors.Is(err, ErrRunState) }
 func IsRunUnsupported(err error) bool { return errors.Is(err, ErrRunUnsupported) }
 func IsRunInvalid(err error) bool     { return errors.Is(err, ErrRunInvalid) }
 
+// 工作区内容服务的具名错误（B.06.06 §8）。
+var (
+	ErrBlobNotFound = appblob.ErrNotFound
+	ErrBlobBadRef   = appblob.ErrBadRef
+)
+
+func IsBlobNotFound(err error) bool { return errors.Is(err, ErrBlobNotFound) }
+func IsBlobBadRef(err error) bool   { return errors.Is(err, ErrBlobBadRef) }
+
+// BlobService 是接口层唯一可以使用的工作区内容读取入口（B.06.06 §4）。
+type BlobService interface {
+	Open(ctx context.Context, actor gen.Actor, ref gen.WsRef) (io.ReadCloser, BlobMeta, error)
+}
+
+// BlobMeta 是脱敏后内容的元信息；Size 是脱敏后字节数。
+type BlobMeta = appblob.Meta
+
 // Op、运行服务的接口和查询类型（B.06.00 §4）。
 type (
 	OpsService   = ops.Service
@@ -102,6 +121,7 @@ type App struct {
 	graphs graph.Service
 	ops    ops.Service
 	runs   runs.Service
+	blobs  appblob.Service // B.06.06
 }
 
 // Open 组装内核；失败原样返回内核的错误，不留下半初始化的 App。
@@ -119,7 +139,8 @@ func Open(ctx context.Context, o Options) (*App, error) {
 		return nil, err
 	}
 	gs := graph.New(e, graph.Options{Now: clock.Now, NewID: func() string { return ulid.Make().String() }})
-	return &App{eng: e, assets: assets.FS, graphs: gs, ops: ops.New(e), runs: runs.New(e, runs.Options{})}, nil
+	return &App{eng: e, assets: assets.FS, graphs: gs, ops: ops.New(e), runs: runs.New(e, runs.Options{}),
+		blobs: appblob.New(e)}, nil
 }
 
 func (a *App) Engine() *engine.Engine { return a.eng }
@@ -133,6 +154,9 @@ func (a *App) Ops() OpsService { return a.ops }
 
 // Runs 是运行服务（B.06.00 §4、§5 第 4 条，K431）。
 func (a *App) Runs() RunService { return a.runs }
+
+// Blobs 是工作区内容服务（B.06.06 §4）：已做引用可见性检查和二次脱敏。
+func (a *App) Blobs() BlobService { return a.blobs }
 
 // Close 关闭内核自己建的东西；Store、Blobs 由调用方关闭。
 func (a *App) Close(ctx context.Context) error {

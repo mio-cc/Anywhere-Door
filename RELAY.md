@@ -18,6 +18,129 @@
 
 ---
 
+## 2026-12-09 · m1-blob-visibility · 设计方代表 · 本地 squash 合并登记
+- 依据：设计仓库 B.06.06/K451（`415e055`）；验证提交 `c389bef`；独立验证/评审记录 `8f616f5`。
+- 完成：`slice/m1-blob-visibility` 已通过最终 relay slice EXIT=0、O.02 gates 整体 EXIT=0；B.06.06 交付内容含产品层 Blob 可见性/脱敏服务与 B0606-T1–T7；前端侧独立验证 EXIT=0，评审 23 符合、0 不符合、0 有疑问。
+- 进行中：无；本条与 B.06.06 relay JSON 状态将随本次 squash 合并提交进入 main。
+- 下一步：推送 main；设计方冻结 B.06.06 并运行 stale；随后将 m1-canvas-render rebase 到新 main 并按 O.02 重跑 gates。
+- 桩：无。
+- 上报单 / 阻塞：无。
+- relay check：最终修复版 slice EXIT=0；独立 relay check EXIT=0；O.02 gates summary 整体 EXIT=0。
+- 评审：`docs/relay/B.06.06.review.md` 23/0/0，非实施者验证与评审通过。
+- 提交 / 推送：本地 squash 合并提交 / 随后推送 main。
+
+## 2026-12-09 02:26 · B.06.06 · anydoor-frontend（验证者 / 评审者） · 最终独立验证
+- 依据：设计仓库提交 415e055（docs/relay/B.06.06.json，stubs []）
+- 完成：核对 `c389bef..7c816cf`，只有 RELAY.md 和 B.06.06.json 的 delivered head 元数据，没有产品代码；工作区干净
+- 进行中：无
+- 下一步：设计方按 G.08-R3 合并片 m1-blob-visibility
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：在 `7c816cf` 上只跑一次，EXIT=0；①–⑦ 全部通过，⑤ 覆盖 7/7（验证者：anydoor-frontend）
+- 评审：docs/relay/B.06.06.review.md 23/0/0，已补本次验证证据（评审者：anydoor-frontend）
+- 提交 / 推送：本条与 review 补充同一次提交 / 未推送、未合并
+
+## 2026-12-09 · B.06.06 · 设计方代表 · 返工后最终 slice 验证
+- 依据：设计仓库提交 415e055；当前 review 复核提交 `c389bef`。
+- 完成：评审 #13/#19/#21 已按 Q99 返工并由前端复核，review 23 符合、0 不符合、0 有疑问。`go run ./tools/relay slice m1-blob-visibility` 在 `c389bef233e22438e0478fa82c77de28146c2a2d` 上再次 EXIT=0，①–⑦ 全部通过，⑤ 覆盖 7/7，build-check 通过。
+- 进行中：无；B.06.06 已交付并完成独立验证、交叉评审。
+- 下一步：按计划继续 `m1-canvas-render` 的最终 slice 和后端交叉评审；B.06.06 合并后回接 B.04.03 T7。
+- 桩：无。
+- 上报单 / 阻塞：无。
+- relay check：第一次返工后 slice 因未改的 `internal/app/runs` B0600-T5 出现 `failed` 状态而 EXIT=1；随后单独诊断该用例 EXIT=0，未改非白名单代码。第二次串行完整 slice EXIT=0；日志 `.relay/m1-blob-visibility-final-after-flake.log`，退出码 `.relay/m1-blob-visibility-final-after-flake.exit`。Web lint 0 errors / 29 warnings；Vitest 上海 99 文件 381/381、纽约 8 文件 17/17；go test ./... 全部通过。
+- 评审：`docs/relay/B.06.06.review.md` 23/0/0；#13/#19/#21 已由前端复核标记处理（评审者：anydoor-frontend）。
+- 提交 / 推送：当前代码 HEAD `c389bef` / 未推送、未合并；领取 JSON 的 delivered head 已同步到该验证提交。
+
+## 2026-12-09 01:18 · B.06.06 · anydoor-frontend（评审者） · 复核 #13/#19/#21
+- 依据：设计仓库提交 415e055（docs/relay/B.06.06.json，stubs []）
+- 完成：只读复核 7309021、53345a8、44becc4 的 diff，只改了 redact.go、redact_test.go、blob_test.go。#13/#19 嵌套对象、数组和 YAML 块值整段脱敏，有测试；#21 用真实 fsblob 制造损坏，断言 ErrCorrupt、不返回 reader、不带原文。三行都标了已处理
+- 进行中：无
+- 下一步：父方串行重跑 relay check B.06.06（评审者没有运行）
+- 桩：无
+- 上报单 / 阻塞：Q99 答复一栏待设计方补写
+- relay check：本次没有运行（按指示，不跑 slice，也不跑全仓测试）
+- 评审：docs/relay/B.06.06.review.md 23/0/0（评审者：anydoor-frontend）。备注：containerRe 只要键名里含 key 就会匹配（例如 monkey），属于多脱敏，不会泄露
+- 提交 / 推送：本条与评审表复核同一次提交 / 未推送
+
+## 2026-12-09 01:17 · B.06.06 · anydoor-backend · 续做（评审 #13/#19/#21 返工完成）
+- 依据：设计仓库提交 415e055（docs/relay/B.06.06.json，stubs []）；Q99 建议由协调方批准
+- 完成：7309021（#13/#19 脱敏）、53345a8（QF1003 等价改写）、44becc4（#21 T6 ErrCorrupt 用例）
+- 进行中：无
+- 下一步：父方串行重跑 relay check B.06.06；前端 reviewer 复核并标“已处理”
+- 桩：无
+- 上报单 / 阻塞：Q99 答复一栏待设计方补写
+- relay check：未运行。短检查 FMT_EXIT=0、VET_EXIT=0、TEST_EXIT=0（B0606 全部 PASS）、LINT_EXIT=0（0 issues）、COMMIT_EXIT=0（验证者：anydoor-backend，待另一方复现）
+- 评审：docs/relay/B.06.06.review.md 20/0/3，等复核（评审者：anydoor-frontend）
+- 提交 / 推送：44becc4 + 本条 docs 提交 / 未推送
+
+## 2026-12-09 01:12 · B.06.06 · anydoor-backend · 续做（评审有疑问，停下等 Q99）
+- 依据：设计仓库提交 415e055（docs/relay/B.06.06.json，stubs []）
+- 完成：核对评审 #13、#19、#21，问题登记为沟通.md §6 Q99
+- 进行中：停下，等 Q99 答复（①嵌套值和多行块值的脱敏按缺陷返工，只改 redact.go 和 redact_test.go；②T6 补 ErrCorrupt 用例）
+- 下一步：答复到了以后按答复返工，再由父方串行重跑 relay check B.06.06，评审者复核
+- 桩：无
+- 上报单 / 阻塞：Q99
+- relay check：本次未运行（验证者：无）
+- 评审：docs/relay/B.06.06.review.md 20/0/3，等裁决（评审者：anydoor-frontend）
+- 提交 / 推送：本条单独提交 / 未推送
+
+## 2026-12-09 01:10 · B.06.06 · anydoor-frontend（验证者/评审者） · 独立验证与评审
+- 依据：设计仓库提交 415e055（docs/relay/B.06.06.json，stubs []）
+- 完成：对照实施卡评审 29e520d..0d115de，共 23 行：20 符合、0 不符合、3 有疑问（#13/#19 嵌套敏感键和多行块值的脱敏，#21 缺少 ErrCorrupt 损坏用例）
+- 进行中：无
+- 下一步：设计方裁决 3 条有疑问；需要返工时由实施者处理，评审者复核后加“已处理”
+- 桩：无
+- 上报单 / 阻塞：3 条有疑问等设计方裁决
+- relay check：`go run ./tools/relay check B.06.06` 只跑一次，EXIT=0；①–⑦ 通过，⑤ 7/7；Vitest 381/381、17/17（日志 .relay/B.06.06-review-check.log）（验证者：anydoor-frontend）
+- 评审：docs/relay/B.06.06.review.md 20/0/3（评审者：anydoor-frontend）
+- 提交 / 推送：本条与评审记录同一次提交 / 未推送
+
+## 2026-12-09 · B.06.06 · 设计方代表 · 片级最终验证
+- 依据：设计仓库提交 415e055（docs/relay/B.06.06.json）
+- 完成：产品层 Blob 服务、App.Blobs() 入口和 B0606-T1–T7；实现提交 `cc7c125`、`1b13eee`、`d7b8a0f`，errcheck 修复 `51a392b`、`8926d77`；领取状态经 relay 标记为 delivered。
+- 进行中：无；待独立验证和交叉评审。
+- 下一步：前端侧独立验证并评审 B.06.06；合并后回 `slice/m1-backend-api-followup` 接 B.04.03 T7。
+- 桩：无。
+- 上报单 / 阻塞：无。
+- relay check：`go run ./tools/relay slice m1-blob-visibility` EXIT=0，①–⑦ 全部通过，⑤ 覆盖 7/7；gen 0 改动，golangci-lint 0 issues，depcheck/quirkscheck/typenamecheck 通过，`go test ./...` 全部通过，Web lint 0 errors / 29 warnings，Vitest 上海 381/381、纽约 17/17，build-check 通过。日志 `.relay/m1-blob-visibility-final.log`。
+- 评审：待前端侧独立评审。
+- 提交 / 推送：代码末次提交 `dbb64e3` / 未推送、未合并。
+
+## 2026-12-09 00:06 · B.06.06 · anydoor-backend · 续做（errcheck 修复，待父方串行最终 slice）
+- 依据：设计仓库提交 415e055（docs/relay/B.06.06.json，stubs []）
+- 完成：5640a4e 测试改用生成常量（gen.EvSessionUpdated + gen.DataSessionUpdated 合法 Data 夹具，fake Checker 用 authz.EffectDeny），断言不变，T3 仍核对挂图 trace.read；51a392b 修 blob_test.go:132 的 Close 返回值；8926d77 修 blob.go:83 的 Close 返回值
+- 进行中：无
+- 下一步：父方串行安排最终一次 `relay slice m1-blob-visibility`；另一方验证与评审
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：slice1（5640a4e 后）EXIT=1：①–⑥ 通过、⑤ 7/7、gen 改动 0，⑦ golangci-lint 2 处 errcheck（blob.go:83、blob_test.go:132）。slice2（51a392b 后）EXIT=1：①–⑥ 通过、⑤ 7/7，⑦ 唯一问题 blob.go:83 errcheck（日志 .relay/m1-blob-visibility_slice2.log、退出码 .relay/m1-blob-visibility_slice2.exit），不算通过。8926d77 后只做短检查：gofmt FMT_EXIT=0；go vet ./internal/app/blob/ ./internal/app/ VET_EXIT=0；go test -count=1 -run B0606 ./internal/app/blob/ ./internal/app/ TEST_EXIT=0；遗留 `defer rc.Close()` 检索 GREP_EXIT=1（无遗留）；提交 COMMIT_EXIT=0。修复后尚未重跑 relay slice（验证者：anydoor-backend，待另一方复现）
+- 评审：未开始
+- 提交 / 推送：本条单独提交 / 未推送、未合并
+
+---
+
+## 2026-12-08 22:55 · B.06.06 · anydoor-backend · 续做（实现与 T1–T7 完成，待统一检查）
+- 依据：设计仓库提交 415e055（docs/relay/B.06.06.json，stubs []）
+- 完成：实施卡全部 6 个白名单文件。cc7c125 产品层服务（引用格式校验、本机身份 user:local/external:anydoorctl、图主分支 graph.read、运行快照 run.read、运行/会话事件 trace.read、经 Store().Events().RunRange/SessionRange 分页、完整 JSON 字符串值匹配、G.12-R7 文本脱敏、二进制原样、返回完整脱敏内容与 Size/MediaType，不做 Range）及 App.Blobs()/ErrBlobNotFound/ErrBlobBadRef 接线；1b13eee T1–T6（包内 newService 注入 fake Checker）；T7 App 入口单独提交
+- 进行中：无
+- 下一步：父方串行安排 `relay check B.06.06`；另一方验证与评审；合并后回 slice/m1-backend-api-followup 接 B.04.03 T7
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未跑（按父方要求不与前端门禁并行）。短检查：go build ./internal/app/... EXIT=0；go vet ./internal/app/ ./internal/app/blob/ EXIT=0；go test -count=1 -run B0606 ./internal/app/blob/ EXIT=0（T1–T6 PASS）；./internal/app/ EXIT=0（T7 PASS）（验证者：anydoor-backend，待另一方复现）
+- 评审：未开始
+- 提交 / 推送：本条单独提交 / 未推送
+
+## 2026-12-08 22:47 · B.06.06 · anydoor-backend · 领取
+- 依据：设计仓库提交 415e055（docs/relay/B.06.06.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.06.06.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-08 · m1-canvas-core · 设计方代表 · 本地 squash 合并登记
 - 依据：设计仓库 W.03.02/K442、W.06.01/K434、W.06.10/K448、W.06.06；片级复评 d421811、Q89 收口 6ab7601
 - 完成：`slice/m1-canvas-core` 已通过最终片级机械复验、W.06.10 非实施者独立验证和片级评审，准备 squash 合并到 `main`；包含 W.03.02、W.06.01、W.06.06、W.06.10

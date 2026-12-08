@@ -3,6 +3,7 @@ package app
 import (
 	"context"
 	"errors"
+	"io"
 	"io/fs"
 	"os"
 	"strings"
@@ -12,7 +13,56 @@ import (
 	"github.com/mio-cc/anywhere-door/engine/blob/fsblob"
 	"github.com/mio-cc/anywhere-door/engine/sched"
 	"github.com/mio-cc/anywhere-door/engine/store/memstore"
+	"github.com/mio-cc/anywhere-door/gen"
 )
+
+func TestB0606T7(t *testing.T) {
+	t.Run("B0606-T7 App 入口", func(t *testing.T) {
+		a, err := Open(t.Context(), testOptions(t))
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = a.Close(context.Background()) })
+		if a.Blobs() == nil {
+			t.Fatal("Blobs() 返回 nil")
+		}
+		ctx := t.Context()
+		r, err := a.Engine().Blobs().Put(ctx, strings.NewReader("入口内容"), "text/plain")
+		if err != nil {
+			t.Fatal(err)
+		}
+		ref := string(r)
+		id := "01JG0000000000000000000007"
+		ts := gen.Timestamp{Time: time.Date(2026, 12, 6, 0, 0, 0, 0, time.UTC)}
+		doc := &gen.Graph{ID: gen.Ulid(id), Branch: "main", Version: 0, SchemaVersion: "1", Title: &ref}
+		user := gen.Actor{Kind: gen.ActorKindUser, ID: "local"}
+		if err := a.Engine().Store().Graphs().Create(ctx, gen.GraphMeta{ID: gen.Ulid(id), Title: "g", CreatedAt: ts, UpdatedAt: ts, Version: 0}, doc, user); err != nil {
+			t.Fatal(err)
+		}
+		for _, ac := range []gen.Actor{user, {Kind: gen.ActorKindExternal, ID: "anydoorctl"}} {
+			rc, m, err := a.Blobs().Open(ctx, ac, gen.WsRef(ref))
+			if err != nil {
+				t.Fatalf("%+v 读不到已授权引用：%v", ac, err)
+			}
+			b := new(strings.Builder)
+			if _, err := io.Copy(b, rc); err != nil {
+				t.Fatal(err)
+			}
+			_ = rc.Close()
+			if b.String() != "入口内容" || m.Size != int64(b.Len()) {
+				t.Fatalf("内容 %q Size %d", b.String(), m.Size)
+			}
+		}
+		for _, ac := range []gen.Actor{{Kind: gen.ActorKindModel, ID: "m"}, {Kind: gen.ActorKindExternal, ID: "other"}} {
+			if _, _, err := a.Blobs().Open(ctx, ac, gen.WsRef(ref)); !IsBlobNotFound(err) {
+				t.Fatalf("%+v 要被拒绝，得到 %v", ac, err)
+			}
+		}
+		if _, _, err := a.Blobs().Open(ctx, user, "bad"); !IsBlobBadRef(err) {
+			t.Fatalf("坏引用要 ErrBlobBadRef，得到 %v", err)
+		}
+	})
+}
 
 type fakeSecrets struct{}
 
