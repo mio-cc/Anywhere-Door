@@ -29,6 +29,17 @@
 - 评审：`docs/relay/m1-canvas-core.review.md` 已收口，未处理评审项 0；W.06.10 非实施者独立复评通过（评审者：anydoor-backend）
 - 提交 / 推送：本次 squash 提交待生成 / 未推送
 
+## 2026-12-08 · m1-canvas-core · 设计方代表 · 本地 squash 合并登记
+- 依据：设计仓库 W.03.02/K442、W.06.01/K434、W.06.10/K448、W.06.06；片级复评 d421811、Q89 收口 6ab7601
+- 完成：`slice/m1-canvas-core` 已通过最终片级机械复验、W.06.10 非实施者独立验证和片级评审，准备 squash 合并到 `main`；包含 W.03.02、W.06.01、W.06.06、W.06.10
+- 进行中：无
+- 下一步：提交本次 squash，推送 `main`，冻结四叶；W.06.10 Q85/Q86/Q87/Q88 已关闭，Q89 已按方案 B 关闭
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：W.06.10 独立 check EXIT=0，⑤17/17，Vitest 381/381、17/17；m1-canvas-core final2 片级检查整片通过，381/381、17/17；最终 gates 01–13 全部 EXIT=0，Web build/preview/smoke、覆盖率、engine/run 84.3% 全通过（验证者：设计方/anydoor-backend）
+- 评审：`docs/relay/m1-canvas-core.review.md` 已收口，未处理评审项 0；W.06.10 非实施者独立复评通过（评审者：anydoor-backend）
+- 提交 / 推送：本次 squash 提交待生成 / 未推送
+
 ## 2026-12-08 12:17 · W.06.10 · anydoor-frontend · 续做（Q88 修正领取基线）
 - 依据：设计仓库提交 199772a（docs/relay/W.06.10.json；K448 a409f04 只改 C.14/P.09，`relay diff W.06.10` EXIT=0，按 Q88 裁决 docs_commit 保持不变）
 - 完成：按 Q88 用一次性 Python 脚本只把 base 从 17d6320（变基后已不在历史中）改为同标题提交 d008f2f6c2d6f010653b56325af2f9c61a1266a7，git diff 只有这 1 行；实施卡测试 17/17 已覆盖，W0610-T2 通过
