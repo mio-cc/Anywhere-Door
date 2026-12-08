@@ -47,3 +47,29 @@
 
 ## 实施者处理（第二轮）
 无需处理。
+
+---
+
+# 评审 · C.14（第三轮：K446 向量资产修复）
+
+- 评审者 / 验证者：anydoor-frontend（不是 C.14 实施者）· 2026-12-08
+- 依据：设计仓库 88018bf（K446）；任务包 `C:\Users\Administrator\Desktop\harness\.relay\tasks\C.14.md`；`relay diff C.14` EXIT=0，领取后依据没有改过
+- 被评审范围：`slice/m1-layout-vector-fix`，合并基点 eeb5ceb 起的 fa829a1（领取）、719bdc8（资产）、fd5f409（交付记录）
+- 独立命令（在 C:\Users\Administrator\Desktop\harness 上运行，原始退出码）：
+  - `go run ./tools/relay check C.14`：RELAY_CHECK_EXIT=0，①–⑦ 全部通过，⑤ 覆盖 13/13；⑦ 中 Vitest 293/293、17/17 通过
+  - `go run ./tools/gen`：GEN_EXIT=0；之后 `git status --porcelain` 0 行（无生成物漂移）
+  - `go test ./tools/gen -run TestLayout -v -count=1`：TESTLAYOUT_EXIT=0，C14-T11 8 个、T12 7 个、T13 8 个子用例，`--- PASS: TestLayout`
+  - `cmp schema/builtin/layout.yaml internal/app/assets/schema/builtin/layout.yaml`：CMP_EXIT=0
+
+| # | 实施卡 / 小节 | 结论 | 说明 |
+|---|---|---|---|
+| 1 | §5.4 / C14-T12 向量值与内置 NodeDef、K446 一致 | 符合 | 719bdc8 只改 Agent 默认项：h 307→359，in 为 context/model/prompt/role/tools，widgets 为 rolecard/instruction/output_schema/lifecycle；w=236、out=[result] 不变。内置 Agent 有 5 个输入、4 个常用参数（instruction 为高行），按 W.06.10 §6.2 得 38+12+5×24+13+92+28×3=359 |
+| 2 | 只改允许资产、无生成物漂移 | 符合 | 合并基点起只改 RELAY.md、docs/relay/C.14.json、schema/examples/layout_vectors.json，均在白名单或总是允许范围；gen 后 0 行改动；同步副本 cmp 一致 |
+| 3 | C14-T11、T12、T13 | 符合 | TestLayout 全部 PASS，EXIT=0 |
+| 4 | relay check ①–⑦，⑤ 13/13 | 符合 | RELAY_CHECK_EXIT=0，“C.14 的检查全部通过” |
+| 5 | 提交与 RELAY 记录格式 | 符合 | 719bdc8 `fix(C.14): …`、fd5f409 `docs(C.14): …`，正文末行均为 `Refs: C.14`；RELAY.md 顶部 08:35 交付条目按模板填写 |
+
+结论：5 行全部符合，没有不符合，也没有有疑问。本轮独立评审通过。
+
+## 实施者处理（第三轮）
+无需处理。

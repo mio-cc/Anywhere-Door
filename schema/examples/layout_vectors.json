@@ -5,10 +5,10 @@
     "node": { "params": {} },
     "expect": {
       "w": 236,
-      "h": 307,
-      "in": ["context", "model", "prompt", "tools"],
+      "h": 359,
+      "in": ["context", "model", "prompt", "role", "tools"],
       "out": ["result"],
-      "widgets": ["rolecard", "instruction", "output_schema"]
+      "widgets": ["rolecard", "instruction", "output_schema", "lifecycle"]
     }
   }
 ]

@@ -18,6 +18,39 @@
 
 ---
 
+## 2026-12-08 · C.14 / m1-layout-vector-fix · 设计方代表 · 本地 squash 合并登记
+- 依据：设计仓库 K446 提交 `88018bf`；片级评审 `docs/relay/C.14.review.md` 第三轮 5/5 符合
+- 完成：`slice/m1-layout-vector-fix` 已通过片级 relay 验证、独立复评和合并前 gates，准备 squash 合并到 `main`；包含 Agent 布局向量资产修复、C14-T11–T13 验证和第三轮独立评审
+- 进行中：无
+- 下一步：提交本次 squash，推送 `main`，随后冻结 C.14；前端 W.06.10 重基到新的 main 并重跑叶子检查
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：片级 `relay slice m1-layout-vector-fix` EXIT=0；合并前 gates 01、02、03、04、05、06、07、11、12、13 全部 EXIT=0；engine/run coverage 84.3%（验证者：设计方）
+- 评审：`docs/relay/C.14.review.md` 第三轮 5/5 全部符合（评审者：anydoor-frontend）
+- 提交 / 推送：本次 squash 提交待生成 / 未推送
+
+## 2026-12-08 08:35 · C.14 · anydoor-backend · 交付（布局向量资产修复）
+- 依据：设计仓库提交 88018bf（K446；docs/relay/C.14.json）；`go run ./tools/relay diff C.14` EXIT=0，领取后依据没有改过
+- 完成：`schema/examples/layout_vectors.json` 的 Agent 默认向量对齐当前冻结的 NodeDef：w 236、h 359，in 为 context/model/prompt/role/tools，out 为 result，widgets 为 rolecard/instruction/output_schema/lifecycle（提交 719bdc8）。`go run ./tools/gen` GEN_EXIT=0，没有其他生成物变化；`cmp schema/builtin/layout.yaml internal/app/assets/schema/builtin/layout.yaml` EXIT=0；`go test ./tools/gen -run TestLayout` EXIT=0，C14-T11、T12、T13 全部 PASS
+- 进行中：无
+- 下一步：前端固定线做独立验证和评审（docs/relay/C.14.review.md）；之后设计方跑片级 slice 和 gates；W.06.10 接受新的 main 后重跑 T2
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：`go run ./tools/relay check C.14 > .relay/c14fix_check.log 2>&1` CHECK_EXIT=0，①–⑦ 全部通过，⑤ 覆盖 13/13；⑦ 中 Vitest 上海 87 个文件 293 个测试、纽约 8 个文件 17 个测试全部通过；检查前后工作树都是干净的（验证者：anydoor-backend，等另一方复现）
+- 评审：未开始
+- 提交 / 推送：719bdc8；本条单独提交 / 未推送、未合并
+
+## 2026-12-08 08:21 · C.14 · anydoor-backend · 领取
+- 依据：设计仓库提交 88018bf（docs/relay/C.14.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/C.14.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-08 · m1-store-restore · 设计方代表 · 本地 squash 合并登记
 - 依据：设计仓库 ee0fb63（docs/relay/E.07.07.json）；片级评审 docs/relay/E.07.07.review.md
 - 完成：`slice/m1-store-restore` 已通过片级 relay 验证、独立验证和交叉评审，准备 squash 合并到 `main`；包含 Store.Restore 接口、memstore/SQLite 实现、共享契约测试和交付接力记录
