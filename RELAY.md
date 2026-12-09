@@ -18,6 +18,16 @@
 
 ---
 
+## 2026-12-09 · m1-session-service · 设计方代表 · squash 合并登记
+- 依据：设计仓库3fee7ec；精确范围base=11ebc9d，产品/测试head=a8b4de7；claim已标merged。
+- 完成：B.06.09 App.Sessions与六字段更新服务合入main；空effort表测试在a8b4de7补齐，18项交叉评审全部符合。
+- 验证：O.02于harness-backend基线11ebc9d、HEAD749f509运行，01–13适用项全部EXIT=0、整体EXIT=0。01 slice在含a8b4de7最终范围①–⑦通过、覆盖5/5；Go lint 0 issues、Go全仓测试及上海112/437和纽约8/17前端测试通过；Linux/Darwin vet、deps、govulncheck、pnpm audit、gitleaks、web build、preview、smoke、coverage报告及engine/run覆盖率均通过。较早一次O.02的config热更新限时失败与单独诊断证据保留在`.relay/gates/m1-session-service/`和`.relay/B.06.09-config-watch-diagnostic.log`，最终O.02已重跑通过。最终summary `.relay/gates/m1-session-service/summary.txt`。
+- 进行中：无；代码已squash，现登记验证结果及merged状态。
+- 下一步：推送代码main；设计方冻结B.06.09并检查stale；随后将m1-session-metadata重基到新main，再串行跑最终O.02。
+- 桩 / 上报单：无。
+- 评审：`docs/relay/B.06.09.review.md` 18符合、0不符合、0有疑问，anydoor-frontend（非实施者）。
+- 提交 / 推送：squash `67de0b8322d004b2bbb5115518492d91c3e4e868`；本条随验证/merged元数据提交推送。
+
 ## 2026-12-09 · B.06.09 · 设计方代表 · 最终范围与独立验证收口
 - 依据：设计3fee7ec；base=11ebc9d，产品/测试head=a8b4de7；交叉评审7bd4c90为18符合、0不符合、0有疑问。
 - 完成：包含空effort清除断言的HEAD7bd4c90由父方独立运行relay check，`.relay/B.06.09-final-after-empty-effort.log/.exit`为0；①–⑦全部通过、覆盖5/5、golangci-lint0 issues、Go全仓与Vitest上海112/437、纽约8/17通过。产品代码未再改变；原O.02其余适用项通过，原config时序失败与第一次补跑证据保留，不改测试或工具。

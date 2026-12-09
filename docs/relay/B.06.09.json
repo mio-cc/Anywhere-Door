@@ -26,7 +26,7 @@
     "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20"
   },
   "stubs": [],
-  "state": "delivered",
+  "state": "merged",
   "slice": "m1-session-service",
   "base": "11ebc9d1f2f357f22cf2b7b4c0fd1bba4c1981fb",
   "head": "a8b4de7e773a44c585eb1aee61663bd3e7580cd5"
