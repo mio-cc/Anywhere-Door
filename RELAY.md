@@ -36,7 +36,7 @@
 - 桩 / 上报单 / 阻塞：无。
 - relay stale：仅 `W.12` targeted accept；差异原始证据 `harness/.relay/review/W12-k466.diff.log`、历史范围核对 `W12-history.diff.log`；未运行产品测试。
 - 评审：定向差异复查；不涉及浏览器实现或单元代码变更。
-- 提交 / 推送：与 `docs/relay/W.12.json` 一起提交，按本仓库合并流程发布。
+- 提交 / 推送：与 `docs/relay/W.12.json` 一起提交，已于代码main `bac8ade` 推送；只更新单叶依据元数据。
 
 ## 2026-12-09 · m1-session-metadata · 设计方代表 · squash 合并登记
 - 依据：设计仓库6fb3491，代码main基线6c86406；精确产品/测试范围6c86406..5af4b6f（K465修复已含），claim已标merged。
