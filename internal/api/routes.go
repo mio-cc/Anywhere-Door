@@ -21,6 +21,15 @@ func (s *Server) routes() {
 	s.handle("POST /api/v1/graphs/{id}/redo", s.handleRedo)                   // B.04.02
 	s.handle("POST /api/v1/graphs/{id}/ops/{op_id}/revert", s.handleRevertOp) // B.04.02
 	s.handle("POST /api/v1/graphs/{id}/ops", s.handleOpsSubmit)               // B.04.02（K429）
+	s.handle("POST /api/v1/runs", s.handleRunStart)                           // B.04.03
+	s.handle("GET /api/v1/runs", s.handleRunList)                             // B.04.03
+	s.handle("GET /api/v1/runs/{id}", s.handleRunGet)                         // B.04.03
+	s.handle("POST /api/v1/runs/{id}/pause", s.handleRunPause)                // B.04.03
+	s.handle("POST /api/v1/runs/{id}/resume", s.handleRunResume)              // B.04.03
+	s.handle("POST /api/v1/runs/{id}/cancel", s.handleRunCancel)              // B.04.03
+	s.handle("GET /api/v1/runs/{id}/nodes", s.handleRunNodes)                 // B.04.03
+	s.handle("GET /api/v1/runs/{id}/nodes/{exec_key}", s.handleRunNodeDetail) // B.04.03
+	s.handle("GET /api/v1/blobs/{ref}", s.handleBlobGet)                      // B.04.03 T7
 }
 
 // dispatch：/api/ 交给路由表；带 t 参数的 GET / 是引导（B.03.05 §5 第 2 条）；其余交给 Static。

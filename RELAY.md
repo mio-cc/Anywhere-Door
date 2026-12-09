@@ -18,6 +18,30 @@
 
 ---
 
+## 2026-12-09 · m1-backend-api-followup · 设计方代表 · squash 合并登记
+- 依据：设计提交 `12f6fcd`；交付范围 base `bbd4ab7`、产品/测试 head `2c21634`。
+- 完成：Runs 与 Blob HTTP 适配及 T1/T3/T7 测试并入 main；`docs/relay/B.04.03.review.md` 交叉评审 18 符合、0 不符合、0 有疑问。
+- 验证：O.02 在 worktree `harness-backend`、基线 main `bbd4ab7`、HEAD `eb9dce9` 运行，01–13 全部 EXIT=0、整体 EXIT=0。relay slice ①–⑥通过、⑤覆盖3/3；Vitest 上海112文件437/437、纽约8文件17/17；golangci-lint 0 issues；Go全仓测试、Linux/Darwin vet、依赖/漏洞/密钥扫描、web build、preview build、smoke、coverage report均通过；engine/run覆盖率84.3%。原始证据 `harness/.relay/gates/m1-backend-api-followup/`。
+- 进行中：无；squash 后已由 `merge_prep.py` 将 B.04.03 claim state 标记为 merged，base/head 精确范围保持不变。
+- 下一步：推送 main；设计方冻结 B.04.03 并复查相关 stale。
+- 桩：无；stubs 为空。
+- 上报单 / 阻塞：无；测试不调用真实模型 API。
+- relay check：合并前在精确 claim base/head 范围通过，①–⑦全部通过、⑤覆盖3/3。
+- 评审：`docs/relay/B.04.03.review.md` 18/0/0，非实施者 anydoor-frontend。
+- 提交 / 推送：squash commit 待创建；随后推送 main。
+
+## 2026-12-09 08:20 · B.04.03 · 设计方代表 · 最终独立验证通过
+- 依据：设计提交 `12f6fcd`；claim base `bbd4ab7`、产品/测试 head `2c21634`，claim state=delivered。
+- 完成：B.04.03 T1/T3/T7 均覆盖；非实施者交叉评审 `docs/relay/B.04.03.review.md` 18/0/0。
+- 验证：O.02 于 worktree `harness-backend`、基线 main `bbd4ab7`、HEAD `eb9dce9` 通过；01–13 全部 EXIT=0、整体 EXIT=0。relay slice 用时340s，①–⑥通过、⑤覆盖3/3；Go全仓测试通过；golangci-lint 0 issues；Vitest 上海112文件437/437、纽约8文件17/17；engine/run覆盖率84.3%；Linux/Darwin vet、deps、govulncheck、pnpm audit、gitleaks、web build、preview build、smoke、coverage report均通过。原始证据 `harness/.relay/gates/m1-backend-api-followup/`。
+- 进行中：无；最终验证与评审均通过，待按 G.08-R3 squash 合并及设计冻结。
+- 下一步：squash 合并到 main、推送；设计方登记合并提交并冻结 B.04.03。
+- 桩：无；stubs 为空。
+- 上报单 / 阻塞：无；测试不调用真实模型 API。
+- relay check：最终 slice ①–⑥通过、⑤覆盖3/3，O.02 01–13全部 EXIT=0（验证者：父方，非实施者）。
+- 评审：`docs/relay/B.04.03.review.md` 18/0/0（评审者：anydoor-frontend，非实施者）。
+- 提交 / 推送：产品/测试 head `2c21634`；最终验证记录提交 `ed8fcf6`；slice 未推送，待创建 main squash commit。
+
 ## 2026-12-09 · m1-canvas-assembly · 设计方代表 · squash 合并登记
 - 依据：设计提交 `6220455`（W.06.16/K459/Q102），重基后 claim base `9b0b8580e1ce7b40eaa3b8c5d7cf6f13b6ca0b76`。
 - 完成：生产 Canvas 注入既有 geom/pool/vp 工厂与渲染 CSS；nodes 槽位局部组合节点层和便签层；真实 Canvas 组合测试覆盖 W0616-T1–T4。交叉评审 `docs/relay/W.06.16.review.md` 14 符合、0 不符合、0 有疑问；#9/#11/#13 经 `06b63eb`（重基后 `9d63fe4`）返工并复核。
@@ -104,13 +128,22 @@
 - relay check：未运行
 - 评审：未开始
 - 提交 / 推送：领取提交 / 未推送
+## 2026-12-09 · B.04.03 · 父方独立验证与合并前复查
+- 依据：领取 docs_commit `12f6fcd`；代码基线 `7731070`，验证 HEAD `99cb6cd`。
+- 完成：父方实际执行 O.02 gates，13项全部 EXIT=0；relay slice①–⑦通过，⑤3/3，上海433/433、纽约17/17，Go全仓/lint/build/打包冒烟/安全检查均通过，engine/run覆盖率84.3%。原始日志 `harness/.relay/gates/m1-backend-api-followup/`。JSON delivered/head由该次slice自动写回，Q101选B保留记录；`5605522`仅补评审验证行。
+- 进行中：合并前确定性审计确认T1孤立wait=timeout Join会被立即派发并失败，pause与终态竞争；已在 `27fbd76` 改用公开注册的仅测试阻塞执行器和entered通道，原断言保留。实施者局部gofmt/vet/lint、定向race20次及整包均通过；前端于 `d360197` 独立复核。产品层同款B0600-T5另由K460/B.06.07独立修复。
+- 下一步：等待B.06.07修复合并，再将API分支重基到新main；delivered head手工更新到27fbd76以覆盖最新测试（工具不会自动刷新已delivered的head），对最终范围跑必要验证后合并。
+- 桩：无；stubs仍为空。
+- 上报单 / 阻塞：当前API测试修复已复核，待包含产品层B0600-T5修复的最终main基线验证；Q100/Q101已关闭。
+- 评审：`docs/relay/B.04.03.review.md` 18/0/0，夹具修复已由非实施者于d360197补复核。
+- 提交 / 推送：独立门禁与工具交付记录e81367f；本次只更新最终测试范围与接力说明，片分支未推送。
 
 ## 2026-12-09 · m1-canvas-render · 设计方代表 · 本地 squash 合并登记
 - 依据：设计仓库 `K449–K458`；四叶交付记录 `docs/relay/W.06.02.json`、`W.06.05.json`、`W.06.03.json`、`W.06.04.json`。
 - 完成：`slice/m1-canvas-render` 在 `main` `5f3b658` 后完成 rebase，正式交叉评审为 7 项符合、0 项不符合、1 项非阻塞观察；O-1 已由 K458（`ab52dd5`）关闭。rebase 后首次 gates 在 `f6ef7aa` 上 13 项 EXIT=0；随后发现领取 JSON 仍指向旧边界，按独立 range-diff 审计更新四叶 `base/head`（提交 `e756e0a`），当前精确范围 `go run ./tools/relay slice m1-canvas-render` 再次 EXIT=0，四叶①–⑥全部通过，⑦ build-check 通过。重基前后产品文件范围经独立核对一致。
 - 验证：最终 slice 覆盖 W.06.02 12/12、W.06.05 11/11、W.06.03 16/16、W.06.04 11/11；lint 0 errors / 29 warnings；Go 全仓通过；Vitest 上海 111 个文件 433/433、纽约 8 个文件 17/17。精确范围原始输出 `.relay/m1-canvas-render-rebased-final.log`，退出码 `.relay/m1-canvas-render-rebased-final.exit`；O.02 原始 summary `.relay/gates/m1-canvas-render/summary.txt`（`f6ef7aa`，整体 EXIT=0）。
 - 进行中：无；四叶 JSON 已随 `4b2f024` squash 合并标记为 `merged`。
-- 下一步：B.04.03 当前 claim base 为 `5f3b658`；设计方将该分支 rebase 至新 `main` `91ff9b6`，由另一方独立验证与交叉评审并串行运行 O.02 gates，通过后合并。
+- 下一步：B.04.03 当前 claim base 为 `5f3b658`；设计方将该分支 rebase 至新 `main` `7731070`，由另一方独立验证与交叉评审并串行运行 O.02 gates，通过后合并。
 - 桩：按 K451–K457 已登记的逐叶 `stubs`，本次未新增或扩展。
 - 上报单 / 阻塞：无；视觉与浏览器验收编号按 K450 归 W.12。
 - relay check：四叶精确范围最终 slice EXIT=0；O.02 gates 在 `f6ef7aa` 整体 EXIT=0。
@@ -119,12 +152,36 @@
 
 ## 2026-12-09 · stale 复查 · M1-⑪b 冻结依据
 - 依据：设计仓库 main `6f48586`，四叶状态与合并记录已冻结。
-- 复查：`relay diff` 显示 W.03.02 只引用 W.06.02；W.06.03 自身引用其冻结文档；W.06.04、W.06.05 分别受 W.06.03 冻结文档影响；W.06.06 受 W.06.03/.04/.05 影响；W.06.10 受 W.06.02/.03/.04/.05 影响。逐一核对四份 W.06 文档 diff，变化仅为状态、最后修改日期与变更记录，未改行为、接口、白名单或用例，相关已合并代码无需修复。
+- 复查：逐叶比较原 docs_commit 与设计 `6f48586`：W.03.02/W.06.06/W.06.10 的累计变化包括 K449/K450 开放与浏览器测试移交、K452 的 Canvas 接线白名单补登；视图、DOM池、几何接口未变，W0603-T16源码扫描和edges注册已随`4b2f024`存在，浏览器四项仍归W.12。W.06.03/.04/.05的本次指纹漂移是W.06.03缺少“## 变更记录”标题，冻结记录被误计为正文，并由其引用引入O.02依据。独立证据复查确认无需产品代码修改；原记录称六项都仅状态/日期变化不准确，现更正。
 - 完成：按 R21 仅接受 `W.03.02`、`W.06.03`、`W.06.04`、`W.06.05`、`W.06.06`、`W.06.10` 六项 stale，领取 JSON 依据更新至 `6f48586`；其余历史 stale 未接受。JSON 与逐项复查说明已 squash 合并并推送 main（`91ff9b6`）。
 - 进行中：无
-- 下一步：将 B.04.03 rebase 到 `91ff9b6`，由另一方独立验证与交叉评审并串行运行 O.02 gates。
+- 下一步：将 B.04.03 rebase 到 `7731070`，由另一方独立验证与交叉评审并串行运行 O.02 gates。
 - 上报单 / 阻塞：无
 - 测试：未运行；本次只有领取记录元数据与复查记录变更，无产品代码变化。
+
+## 2026-12-09 03:50 · B.04.03 · anydoor-backend · 续做（relay check 通过）
+- 依据：设计仓库提交 12f6fcd（docs/relay/B.04.03.json），领取后未变（⑥ 通过）
+- 完成：0117bf1 修正 classify 注释；7b4a575 补 runs 成功/失败与 blobs 416、缺失/不可见 404 对照；7d5b598 补 GET /runs/{id} 缺失 404、T7 缺失引用先挂到可读图；B0403-T1、T3、T7 全部覆盖
+- 进行中：无
+- 下一步：Q100 已关闭；设计方在画布片合并后将本分支 rebase 到新 main，安排另一方独立验证、交叉评审，并串行运行本片 O.02 gates；满足条件后合并
+- 桩：无
+- 上报单 / 阻塞：无；classify Blob 400/404 映射依据 K451/Q91 与 Q100
+- relay check：HEAD 7d5b598 EXIT=0，①–⑦ 全部通过，⑤ 覆盖 3/3，日志 .relay/B.04.03-check-7d5b598.log（验证者：anydoor-backend，待另一方独立验证）
+- 验证记录：此前 `base=29e520d` 的 check EXIT=1，仅①把 main 上已合并 B.06.06 的8个文件误计为越界，②–⑦通过；d63e2cc 将 base 对齐到 main `5f3b658`、未改 stubs，随后复跑全项通过
+- 评审：进行中（评审者：另一方）
+- 提交 / 推送：实施提交 7d5b598、记录提交 7393fe9 / 未推送（推送与合并由设计方做）
+
+## 2026-12-09 03:00 · B.04.03 · anydoor-backend · 续做（T7 完成）
+- 依据：设计仓库提交 12f6fcd（docs/relay/B.04.03.json）；按协调方指示 rebase 到 main 5f3b658（含 B.06.06 App.Blobs()）
+- 完成：实施卡 /blobs：blobs.go 只调 App.Blobs().Open，http.ServeContent 处理 Range，设 Content-Type/nosniff/no-store；routes.go 追加 GET /api/v1/blobs/{ref}；errors.go classify 追加 IsBlobBadRef→400、IsBlobNotFound→404（details {resource:"内容"}）；B0403-T7 PASS（T1、T3 仍 PASS）
+- 进行中：无
+- 下一步：等 Q100 ①③ 答复；父方串行跑 relay check B.04.03
+- 桩：无
+- 上报单 / 阻塞：沟通.md Q100（classify 两条 Blob 映射超出实施卡，待追认）
+- relay check：未运行（协调方要求不跑全仓门禁）；只跑 `go test -count=1 -run TestB0403 ./internal/api/` TEST_EXIT=0，vet EXIT=0（验证者：anydoor-backend，待另一方复现）
+- 评审：未开始
+- 提交 / 推送：bc5015c / 未推送
+
 
 ## 2026-12-09 · m1-blob-visibility · 设计方代表 · 本地 squash 合并登记
 - 依据：设计仓库 B.06.06/K451（`415e055`）；验证提交 `c389bef`；独立验证/评审记录 `8f616f5`。
@@ -243,6 +300,44 @@
 - 完成：无
 - 进行中：刚领取
 - 下一步：读任务包 .relay/tasks/B.06.06.md，从实施卡第 1 条开始
+## 2026-12-08 22:25 · B.04.03 · anydoor-backend · 续做（错误映射复核，T7 等待 B.06.06）
+- 依据：设计仓库提交 12f6fcd（relay diff B.04.03 EXIT=0，依据没有变化，不需要 --accept-docs）
+- 完成：核对 internal/api/errors.go，classify 已有 app.IsRunUnsupported→422（errors.As 取 Details() 原样透传）和 app.IsRunNotFound→404 not_found（details {resource:"运行"}），其他映射和表外兜底没改；没有重复修改代码。任务包原文只允许在 statusOf 里追加 run_unsupported→422，classify 里的两处扩展依据是 Q91 裁决；relay ① 按文件查白名单，errors.go 在白名单内，所以没有登记 stubs（stubs 仍为 []）
+- 进行中：B0403-T7 未实施，等新叶 B.06.06 提供产品层可见性/脱敏接口；API 层不写可见性逻辑
+- 下一步：B.06.06 合入后实施 /blobs 与 T7，由父方串行安排完整 relay check
+- 桩：无
+- 上报单 / 阻塞：T7 等 B.06.06（K451，设计修改未提交推送，未启动 relay start B.06.06）
+- relay check：本棒只跑短检查：`go test -count=1 -run B0403 ./internal/api/` TEST_EXIT=0（B0403-T1、B0403-T3 PASS）。完整 check4 按父方要求中途停止，没有结果，不作为证据；最近有效的完整结果仍是 check3（只有 ⑤ 缺 T7，2/3）（验证者：anydoor-backend，待另一方复现）
+- 评审：未开始
+- 提交 / 推送：本条单独提交 / 未推送
+
+## 2026-12-08 20:45 · B.04.03 · anydoor-backend · 续做（T1/T3 完成，T7 阻塞）
+- 依据：设计仓库提交 12f6fcd（relay diff EXIT=0）
+- 完成：errors.go 追加 run_unsupported→422（Details 透传）、IsRunNotFound→404，其他映射不变；B0403-T1（预检 422、details 透传、无运行记录、概览/列表/控制 404）、B0403-T3 节点详情
+- 进行中：B0403-T7 未实施
+- 下一步：Q91 ② 答复后实施 /blobs 与 T7，重跑 relay check
+- 桩：无
+- 上报单 / 阻塞：沟通.md Q91 ②：产品层没有公开的 blob 可见性/脱敏接口，API 层不自行判断（B-R1）
+- relay check：check3 EXIT=1；①②③④⑥⑦ 通过，⑤ 不通过（缺 B0403-T7，覆盖 2/3，等 Q91 ②）；lint、go test、Vitest 99/99、8/8 测试文件全过（日志 /tmp/b0403_check3.log）。更早的 check1 EXIT=1；build3 EXIT=1 是前端 hovercard 测试超时，check3 里同一测试通过，判断是多个会话同时跑检查抢 CPU（验证者：anydoor-backend）
+- 评审：未开始
+- 提交 / 推送：061d8ea / 未推送。更正：ace654a 提交时 T1 并未通过（预检造数据有误），由 061d8ea（shape=dict）修复后才通过
+
+## 2026-12-08 20:10 · B.04.03 · anydoor-backend · 续做（停下，见 Q91）
+- 依据：设计仓库提交 12f6fcd（relay diff EXIT=0，没有变化）
+- 完成：运行接口路由与处理函数 10bd111（build、vet EXIT=0）
+- 进行中：runs_test.go 的 T3 已写好，未提交；成功用例通过，不存在执行返回 500（classify 缺 run 404 分支）
+- 下一步：Q91 ①②③ 答复后补 errors.go，再做 T1 的 422 场景和 T7 blobs，最后 relay check
+- 桩：无
+- 上报单 / 阻塞：沟通.md Q91
+- relay check：上一次运行被中断（日志 19 字节），未取得有效结果；gen 单独跑 EXIT=0
+- 评审：未开始
+- 提交 / 推送：10bd111 / 未推送
+
+## 2026-12-08 19:34 · B.04.03 · anydoor-backend · 领取
+- 依据：设计仓库提交 12f6fcd（docs/relay/B.04.03.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.04.03.md，从实施卡第 1 条开始
 - 桩：无
 - 上报单 / 阻塞：无
 - relay check：未运行

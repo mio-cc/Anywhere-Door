@@ -71,7 +71,11 @@ var statusOf = map[gen.ApiErrorCode]int{
 	gen.ErrCodeInvalidGraph:   http.StatusUnprocessableEntity, // B.04.01（K426）
 	gen.ErrCodeNodeLocked:     http.StatusForbidden,           // B.04.02（K428）；判断函数待 OpsService
 	gen.ErrCodeEstopped:       http.StatusLocked,              // B.04.02（K428）；判断函数待 OpsService
+	gen.ErrCodeRunUnsupported: http.StatusUnprocessableEntity, // B.04.03（Q7）
 }
+
+// detailer 是带 details 的错误（engine/run.UnsupportedError），details 原样透传（B.04.03 T1）。
+type detailer interface{ Details() map[string]any }
 
 // classify 把错误归到一个错误码、它的 details（写进响应）和文案变量（填 {名字}）。
 func classify(err error) (gen.ApiErrorCode, map[string]any, map[string]string) {
@@ -117,6 +121,20 @@ func classify(err error) (gen.ApiErrorCode, map[string]any, map[string]string) {
 		d, _ := app.ConflictDetails(err)
 		return gen.ErrCodeGraphConflict, map[string]any{"head": d.Head, "missed_ops": d.MissedOps, "conflicts": d.Conflicts},
 			map[string]string{"behind": strconv.Itoa(len(d.MissedOps)), "resolution": "请刷新后重试。"}
+	case app.IsRunUnsupported(err): // B.04.03：冻结预检拒绝，details 为 {node, reason, param?}
+		var dt detailer
+		if !errors.As(err, &dt) {
+			return gen.ErrCodeRunUnsupported, nil, nil
+		}
+		d := dt.Details()
+		return gen.ErrCodeRunUnsupported, d, map[string]string{"node": fmt.Sprint(d["node"]), "reason": fmt.Sprint(d["reason"])}
+	case app.IsRunNotFound(err): // B.04.03
+		return gen.ErrCodeNotFound, map[string]any{"resource": "运行"}, map[string]string{"resource": "运行"}
+	case app.IsBlobBadRef(err): // B.04.03 T7（B.06.06 §8；依据 Q100 已关闭，K451/Q91 授权）
+		fe := []FieldError{{Path: "/ref", Message: "引用格式不对"}}
+		return gen.ErrCodeBadRequest, map[string]any{"errors": fe}, map[string]string{"errors": "/ref：引用格式不对"}
+	case app.IsBlobNotFound(err): // B.04.03 T7：不可见与不存在同为 404（B.06.06 §5）
+		return gen.ErrCodeNotFound, map[string]any{"resource": "内容"}, map[string]string{"resource": "内容"}
 	case app.IsNotFound(err): // B.04.01（K426）
 		return gen.ErrCodeNotFound, map[string]any{"resource": "图"}, map[string]string{"resource": "图"}
 	case app.IsConflict(err): // B.04.01（K426）；GraphConflictDetails 待产品层导出冲突详情
