@@ -18,11 +18,21 @@
 
 ---
 
+## 2026-12-09 · E.03.05 · 设计方代表 · slice squash 合并
+- 依据：设计仓库 `5a110b2`；claim base `9a8b074`，产品/测试 head `d768169`，验证元数据 head `16106b3`；slice `m1-registry-catalog`。
+- 完成：新增 Registry 四类只读目录和同快照 CatalogView；E0305-T1–T4 保留并通过；交叉评审 11/0/0。slice产品提交与评审记录一并squash，`docs/relay/E.03.05.json` 随本次主线提交标为 `merged`。
+- 验证：父方在 `dfa8039` 跑O.02，首项01因两条QF1011失败（原始失败保留）；02–07、11–13均exit0，08–10因FRONT=0不适用。d768169修复后只补跑失败的 `relay slice` 首项，`01_relay_slice_retry.log` exit0；整片Build-check通过，覆盖T1–T4 4/4。原始证据在 `harness/.relay/gates/m1-registry-catalog/`。
+- 进行中：无；E.03.05本片合并，未改契约、schema/gen、工具或依赖。
+- 下一步：从更新后的main领取B.06.08；B.04.06等候其交付。⑪c前端片与后端并行。
+- 桩 / 上报单 / 阻塞：无。
+- 评审：`docs/relay/E.03.05.review.md` 11符合/0不符合/0有疑问；anydoor-frontend未跑测试。T1–T4事实在测试提交bbde61f同组提交，不记作逐用例独立提交。
+- 提交 / 推送：本次squash提交（以当前main日志为准），随后推送origin/main。
+
 ## 2026-12-09 · W.12 · 设计方代表 · R21定向复查与依据接受
 - 依据：原docs_commit `46454a5`；定向差异至设计提交 `f525cd7`；`docs/relay/W.12.json` 已由 relay stale --accept 重建为当前依据（路径迁移后的文件名已更新）。
 - 完成：复查7份变更：W.03状态层仅登记已交付W.03.07完整元数据GET职责；W.06.03把视觉移出本叶own卡；W.06.07列入共享接缝/本叶兼容范围；W.06.10几何接口与C.14资产来源；W.07.03测试内联场景；W.11性能微基准/S5所有权；W.12迁移到子目录并接收跨叶编号。对照旧/新文档实施卡段，create/forbid/签名/ownTests逐字相同；代码不需改。浏览器编号仍未验收，不借此宣称已通过。
 - 进行中：无；单独R21接受，不批量处理其他stale叶。
-- 下一步：提交W.12 claim与本记录；⑪c设计f525cd7已清洁推送，可独立领取。
+- 下一步：W.12已于代码main `bac8ade` 定向接受依据，单元交付继续冻结；⑪c设计f525cd7已清洁推送，可独立领取。
 - 桩 / 上报单 / 阻塞：无。
 - relay stale：仅 `W.12` targeted accept；差异原始证据 `harness/.relay/review/W12-k466.diff.log`、历史范围核对 `W12-history.diff.log`；未运行产品测试。
 - 评审：定向差异复查；不涉及浏览器实现或单元代码变更。

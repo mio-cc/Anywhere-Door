@@ -1,0 +1,28 @@
+{
+  "leaf": "E.03.05",
+  "branch": "slice/m1-registry-catalog",
+  "claimed_by": "anydoor-backend",
+  "claimed_at": "2026-12-09T12:04:04Z",
+  "docs_commit": "5a110b208d625bbc16d8a26b4f3ea8b8c1dcd1ab",
+  "docs": {
+    "B_后端服务/B.04_API_资源/B.04.15_接口结构.md": "sha256:556e9786b294774799afc0d451d692d218213ff3115eb305d31cce30de9bff1c",
+    "C_契约层/C.03_节点定义_NodeDef/C.03_节点定义_NodeDef.md": "sha256:068dfe3dd9574f52274f9b667935c3450d8f226533c89aa482aecca235f65521",
+    "C_契约层/C.12_版本与迁移.md": "sha256:c5a6935e956f1e95ce6dca3ec915397c9957681f366894a4f0113943637b16bf",
+    "C_契约层/C.13_内置资产格式/C.13_内置资产格式.md": "sha256:74753d158c7149079eb762f9a8e9cb7677f2bd4d3e569788676aa3e681d0c68a",
+    "E_内核_engine/E.01_内核总则.md": "sha256:2635c18a3d041cb80f3332f82852201479f90b10d99335dd04ea006b70d0f3aa",
+    "E_内核_engine/E.03_schema_注册与校验/E.03.01_Registry.md": "sha256:e5d59f88c6d25956448c08bad85d7bd1e85f83562fbbf783de727ebf67ba75a5",
+    "E_内核_engine/E.03_schema_注册与校验/E.03.05_Registry_目录视图.md": "sha256:ebdcc45eb0c780576a6fe7319ac2eb678c356ff9d82b9def70df54afedfffb89",
+    "E_内核_engine/E.03_schema_注册与校验/E.03_schema_注册与校验.md": "sha256:3d83012121d263c32ef17ac0f9f6fae3e5329c4c379ad227af078b6721b2b0c8",
+    "E_内核_engine/E_内核_engine.md": "sha256:e9a4abf383dec959ba7a645e778a9de4e9d532b1a0cd625b7ed3c22b90294e1a",
+    "G_工程规范/G.02_AI_实施者守则/G.02.05_禁止事项总表.md": "sha256:be352f667febb09fd8c491b4a5e73fda35f5abbba1aa7f3657d19014fd23dc76",
+    "G_工程规范/G.02_AI_实施者守则/G.02.06_代码接力.md": "sha256:918e92a39d5700f7c2c8dcd56f616acd999d89500241a68286474820b9062bde",
+    "G_工程规范/G.02_AI_实施者守则/G.02_AI_实施者守则.md": "sha256:11729c2775474c6e9e11ab7e788688d6a3a377dae165b3c9b7570ff6a2e90eec",
+    "G_工程规范/G.05_Go_编码规范/G.05_Go_编码规范.md": "sha256:a116ce940a1380032606b3492b9197ad2a9f7543b18e5897bbe90573225139dc",
+    "G_工程规范/G.14_完成定义_DoD.md": "sha256:4d4316b28bc7d901a8732b7aafc09c5248313952ef53e6617d7dec78833ec1d5",
+    "Q_质量与测试/Q.01_测试策略总则.md": "sha256:1c754a23cacff7a2f56d2886f8e551541471b8af61ea61f0a942f02902622c20"
+  },
+  "stubs": [],
+  "state": "merged",
+  "slice": "m1-registry-catalog",
+  "base": "9a8b074b9c9567a0653e73f874d1fcafd1b74a17"
+}
