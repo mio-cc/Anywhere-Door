@@ -18,6 +18,16 @@
 
 ---
 
+## 2026-12-09 · m1-session-metadata · 设计方代表 · squash 合并登记
+- 依据：设计仓库6fb3491，代码main基线6c86406；精确产品/测试范围6c86406..5af4b6f（K465修复已含），claim已标merged。
+- 完成：W.03.07按sid完整Session刷新、共享最新代次Promise、本地PATCH竞态保护和T1–T6合入main；交叉评审10符合、0不符合、0有疑问。
+- 验证：O.02在harness-web基线6c86406、HEAD8f92fd0运行，两次完整执行均适用01–13全部EXIT=0、整体EXIT=0，原始summary中的两次成功记录都保留。最终relay slice①–⑦通过、覆盖6/6；golangci-lint 0 issues、lint 0 errors/29 warnings、上海Vitest 112文件443/443、纽约8文件17/17、TypeScript、web build、preview、smoke、安全扫描及coverage报告通过。原始证据 `harness/.relay/gates/m1-session-metadata/`；修复前6ad8a6c O.02独立归档在 `harness/.relay/gates/m1-session-metadata-before-k465/`，不作为最终版本证据。
+- 进行中：无；本条及领取记录随本次squash标merged。
+- 下一步：推送代码main；设计方冻结W.03.07并核对stale；后端下一片须等待后端worktree空闲。
+- 桩 / 上报单：无；测试仅fake，不调用真实模型API。
+- 评审：`docs/relay/W.03.07.review.md` 10/0/0，评审者anydoor-backend（非实施者），K465已复核。
+- 提交 / 推送：本地squash合并提交 / 随后推送main。
+
 ## 2026-12-09 17:25 · W.03.07 · anydoor-backend（评审者） · 登记重基后独立门禁
 - 依据：设计仓库 6fb3491（docs/relay/W.03.07.json）
 - 完成：review §门禁原始结果把两次门禁分开登记。修复前 HEAD 6ad8a6c、基线 11ebc9d 的 O.02（证据 `harness/.relay/gates/m1-session-metadata-before-k465/`），第一次的状态原样保留，不能算作修复后版本通过。重基后最终验证：范围 base 6c86406、产品 head 5af4b6f，验证 HEAD 8f92fd0，O.02 summary 01–13 所有适用项 exit=0，整体退出码 0（证据 `harness/.relay/gates/m1-session-metadata/`）。
