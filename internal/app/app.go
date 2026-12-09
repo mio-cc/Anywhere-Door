@@ -15,6 +15,7 @@ import (
 	"github.com/mio-cc/anywhere-door/gen"
 	"github.com/mio-cc/anywhere-door/internal/app/assets"
 	appblob "github.com/mio-cc/anywhere-door/internal/app/blob"
+	"github.com/mio-cc/anywhere-door/internal/app/catalog"
 	"github.com/mio-cc/anywhere-door/internal/app/graph"
 	"github.com/mio-cc/anywhere-door/internal/app/ops"
 	"github.com/mio-cc/anywhere-door/internal/app/runs"
@@ -79,6 +80,36 @@ var (
 
 func IsSessionNotFound(err error) bool { return errors.Is(err, ErrSessionNotFound) }
 func IsSessionInvalid(err error) bool  { return errors.Is(err, ErrSessionInvalid) }
+
+// 资源目录服务的具名错误（B.06.08 §8）。
+var (
+	ErrCatalogNotFound = catalog.ErrNotFound
+	ErrCatalogInvalid  = catalog.ErrInvalid
+)
+
+func IsCatalogNotFound(err error) bool { return errors.Is(err, ErrCatalogNotFound) }
+func IsCatalogInvalid(err error) bool  { return errors.Is(err, ErrCatalogInvalid) }
+
+// DefQuery 是节点定义列表的筛选条件（B.06.08 §4）。
+type DefQuery = catalog.DefQuery
+
+// DefsService 是资源目录查询入口（B.06.08 §4）；前八方法第二返回值是结果所属快照的 Registry.Hash。
+type DefsService interface {
+	NodeDefs(ctx context.Context, q DefQuery) ([]gen.NodeDefItem, string, error)
+	NodeDef(ctx context.Context, ref string) (gen.NodeDefItem, string, error)
+	Types(ctx context.Context, layer string) ([]gen.TypeItem, string, error)
+	Type(ctx context.Context, ref string) (gen.TypeItem, string, error)
+	Recipes(ctx context.Context) ([]gen.RecipeItem, string, error)
+	Recipe(ctx context.Context, ref string) (gen.RecipeItem, string, error)
+	RoleCards(ctx context.Context) ([]gen.RolecardItem, string, error)
+	RoleCard(ctx context.Context, ref string) (gen.RolecardItem, string, error)
+	Compat(ctx context.Context, req gen.TypeCompatRequest) (gen.Assign, error)
+}
+
+// ModelService 是离线模型目录入口（B.06.08 §4）。
+type ModelService interface {
+	List(ctx context.Context) ([]gen.Model, error)
+}
 
 // 会话服务的查询与更新类型（B.06.09 §4）。
 type (
@@ -148,8 +179,9 @@ type App struct {
 	graphs graph.Service
 	ops    ops.Service
 	runs   runs.Service
-	blobs  appblob.Service // B.06.06
-	sess   SessionService  // B.06.09
+	blobs  appblob.Service  // B.06.06
+	sess   SessionService   // B.06.09
+	cat    *catalog.Service // B.06.08
 }
 
 // Open 组装内核；失败原样返回内核的错误，不留下半初始化的 App。
@@ -170,7 +202,7 @@ func Open(ctx context.Context, o Options) (*App, error) {
 	gs := graph.New(e, graph.Options{Now: clock.Now, NewID: newID})
 	ss := session.NewAppFacade(session.New(e, session.Options{Now: clock.Now, NewID: newID}))
 	return &App{eng: e, assets: assets.FS, graphs: gs, ops: ops.New(e), runs: runs.New(e, runs.Options{}),
-		blobs: appblob.New(e), sess: ss}, nil
+		blobs: appblob.New(e), sess: ss, cat: catalog.New(e, o.Models.Providers)}, nil
 }
 
 func (a *App) Engine() *engine.Engine { return a.eng }
@@ -190,6 +222,12 @@ func (a *App) Blobs() BlobService { return a.blobs }
 
 // Sessions 是 M1 会话服务（B.06.09 §4）；App 生命周期内为同一实例。
 func (a *App) Sessions() SessionService { return a.sess }
+
+// Defs 是资源目录服务（B.06.08 §4）；与 Models 是同一服务的不同接口。
+func (a *App) Defs() DefsService { return a.cat }
+
+// Models 是离线模型目录（B.06.08 §4）。
+func (a *App) Models() ModelService { return a.cat }
 
 // Close 关闭内核自己建的东西；Store、Blobs 由调用方关闭。
 func (a *App) Close(ctx context.Context) error {

@@ -18,6 +18,50 @@
 
 ---
 
+## 2026-12-09 23:20 · B.06.08 · anydoor-backend · 交付
+- 依据：设计仓库提交 797931d（docs/relay/B.06.08.json；领取时 ac5dd27，按R13经 relay diff 定向接受K468后更新）；claim base df5c60e，产品/测试 head 63d6a0b；分支 slice/m1-resource-catalog。
+- 完成：实施卡T1–T6全部完成；测试用例 B0608-T1–T6（提交 f63d3e8、f70d187、e4a6652、c1709c8、fc4b6bb、c555b77），另 63d6a0b 修正T6两处形状断言QF1011（_ = []T(x)，保留编译期形状检查）。
+- 进行中：无
+- 下一步：父方独立运行O.02；另排交叉评审写 docs/relay/B.06.08.review.md 并核对 63d6a0b 实际差异；之后由设计方合并推送。
+- 桩：无
+- 上报单 / 阻塞：无（Q104 由K468解决）
+- relay check：c555b77 时①–⑥通过、覆盖6/6，⑦ go run ./tools/build -check 因2条QF1011不通过（EXIT=1）；63d6a0b 时①–⑦全部通过、覆盖6/6（EXIT=0），原始日志 C:\Users\ADMINI~1\AppData\Local\Temp\zcode-bash-3rnWce\sess_subagent_agent_dfd9f2b0-5924-4fcd-8759-cf01f2c948e9\call_e9e5e50cad9b0936-stdout.log（验证者：实施者自检，不代替另一方验证）
+- 评审：未开始（另排交叉评审）
+- 提交 / 推送：本次 docs(B.06.08) 交付记录提交 / 未推送（由设计方合并推送）
+
+## 2026-12-09 23:15 · B.06.08 · anydoor-backend · 续做
+- 依据：设计仓库提交 797931d（docs/relay/B.06.08.json）
+- 完成：修正 relay check ⑦ golangci-lint 报的两条 QF1011（internal/app/app_test.go T6 形状断言 var _ []T = x 改为 _ = []T(x)，编译期形状检查不变，不放宽测试）
+- 进行中：无
+- 下一步：重跑 go run ./tools/relay check B.06.08；通过后由另一方验证与评审，父方串行 relay slice/O.02
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：上次①–⑥通过、覆盖6/6，⑦因QF1011不通过；修正后局部 golangci-lint ./internal/app/... 0 issues、go test ./internal/app/... 全部 ok
+- 评审：未开始
+- 提交 / 推送：本次 fix(B.06.08) 提交 / 未推送（由设计方合并推送）
+
+## 2026-12-09 23:10 · B.06.08 · anydoor-backend · 续做
+- 依据：设计仓库提交 797931d（docs/relay/B.06.08.json）；按R13看 relay diff，仅 B.06.08 实施卡T3一行改动（K468），start --resume --accept-docs 接受；W.06/K467 为 W.06.07 变更，不属本叶依据。
+- 完成：实施卡T3；测试用例 B0608-T3（internal/app/app_test.go）：读只读 assign_vectors 46 条中无 src_node/dst_container 的 38 条，非producer类型加 B0608 前缀经公开 Registry.Install 安装（Extends/src/dst/migrate/reason 同步映射，方案@2 保留 migrate_from 1），producer 不复制；App.Defs().Compat 逐项比对 ok/rule/expand/migrate/reason；B0608方案@1→内置上下文包@1 空AssignAt 断言C2；非法/未知/未绑定变量 ErrCatalogInvalid。未用私有state，未改向量/schema/E0302-T2。
+- 进行中：无；T1–T6 已齐，下一步 relay check
+- 下一步：go run ./tools/relay check B.06.08；之后由另一方验证与评审，父方串行 relay slice/O.02
+- 桩：无
+- 上报单 / 阻塞：无（Q104 由 K468 解决）
+- relay check：未运行（局部 gofmt -l 空、go vet ./internal/app/... 通过、go test ./internal/app/... 全部 ok）
+- 评审：未开始
+- 提交 / 推送：本次 test(B.06.08) 提交 / 未推送（由设计方合并推送）
+
+## 2026-12-09 22:33 · B.06.08 · anydoor-backend · 领取
+- 依据：设计仓库提交 ac5dd27（docs/relay/B.06.08.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.06.08.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-09 · E.03.05 · 设计方代表 · slice squash 合并
 - 依据：设计仓库 `5a110b2`；claim base `9a8b074`，产品/测试 head `d768169`，验证元数据 head `16106b3`；slice `m1-registry-catalog`。
 - 完成：新增 Registry 四类只读目录和同快照 CatalogView；E0305-T1–T4 保留并通过；交叉评审 11/0/0。slice产品提交与评审记录一并squash，`docs/relay/E.03.05.json` 随本次主线提交标为 `merged`。

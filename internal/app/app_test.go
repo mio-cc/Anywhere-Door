@@ -2,16 +2,21 @@ package app
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"io"
 	"io/fs"
 	"os"
+	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/mio-cc/anywhere-door/engine"
 	"github.com/mio-cc/anywhere-door/engine/blob/fsblob"
 	"github.com/mio-cc/anywhere-door/engine/sched"
+	"github.com/mio-cc/anywhere-door/engine/schema"
 	"github.com/mio-cc/anywhere-door/engine/store/memstore"
 	"github.com/mio-cc/anywhere-door/gen"
 	"github.com/mio-cc/anywhere-door/internal/app/session"
@@ -91,6 +96,41 @@ func TestB0609T5(t *testing.T) {
 		}
 		if err := ss.Delete(ctx, string(s2.ID)); !IsSessionNotFound(err) {
 			t.Fatalf("重复删除应是会话缺失：%v", err)
+		}
+	})
+}
+
+func TestB0608T6(t *testing.T) {
+	t.Run("B0608-T6 App出口", func(t *testing.T) {
+		o := testOptions(t)
+		o.Models = engine.ModelConfig{Demo: true}
+		a, err := Open(t.Context(), o)
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = a.Close(context.Background()) })
+		ctx := t.Context()
+		if a.Defs() == nil || a.Models() == nil {
+			t.Fatal("Defs/Models 不能为 nil")
+		}
+		nodes, h, err := a.Defs().NodeDefs(ctx, DefQuery{})
+		if err != nil || len(nodes) != 13 || h != a.Engine().Registry().Snapshot().Hash() {
+			t.Fatalf("NodeDefs：%d %v", len(nodes), err)
+		}
+		_ = []gen.NodeDefItem(nodes)
+		if _, _, err := a.Defs().Type(ctx, "没有@1"); !IsCatalogNotFound(err) {
+			t.Errorf("缺失类型要 ErrCatalogNotFound：%v", err)
+		}
+		if _, err := a.Defs().Compat(ctx, gen.TypeCompatRequest{Src: "方案@1", Dst: "没注册@1"}); !IsCatalogInvalid(err) {
+			t.Errorf("未知类型要 ErrCatalogInvalid：%v", err)
+		}
+		ms, err := a.Models().List(ctx)
+		if err != nil || len(ms) != 1 || ms[0].Ref != "fake/large-model" || ms[0].Priced {
+			t.Fatalf("Models：%+v %v", ms, err)
+		}
+		_ = []gen.Model(ms)
+		if a.Sessions() == nil || a.Graphs() == nil || a.Ops() == nil || a.Runs() == nil || a.Blobs() == nil {
+			t.Error("既有产品出口不能被替换或丢失")
 		}
 	})
 }
@@ -209,6 +249,122 @@ func TestB0600(t *testing.T) {
 		}
 		if !strings.Contains(err.Error(), "Instance") {
 			t.Fatalf("错误里没写明缺的是 Instance：%v", err)
+		}
+	})
+}
+
+func TestB0608T3(t *testing.T) {
+	t.Run("B0608-T3 兼容判定", func(t *testing.T) {
+		a, err := Open(t.Context(), testOptions(t))
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = a.Close(context.Background()) })
+		ctx := t.Context()
+		b, err := os.ReadFile(filepath.Join("..", "..", "schema", "examples", "assign_vectors.json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var vf struct {
+			Types []struct {
+				Name        string   `json:"name"`
+				Major       int64    `json:"major"`
+				Minor       int64    `json:"minor"`
+				Extends     string   `json:"extends"`
+				MigrateFrom []string `json:"migrate_from"`
+				Producer    string   `json:"producer"`
+			} `json:"types"`
+			Vectors []struct {
+				Name         string          `json:"name"`
+				Src          string          `json:"src"`
+				Dst          string          `json:"dst"`
+				SrcNode      json.RawMessage `json:"src_node"`
+				DstContainer json.RawMessage `json:"dst_container"`
+				Want         gen.Assign      `json:"want"`
+			} `json:"vectors"`
+		}
+		if err := json.Unmarshal(b, &vf); err != nil {
+			t.Fatal(err)
+		}
+		// 非 producer 类型名统一加 B0608 前缀；只替换紧跟 @ 的完整名字
+		ren := map[string]bool{}
+		for _, ty := range vf.Types {
+			if ty.Producer == "" {
+				ren[ty.Name] = true
+			}
+		}
+		re := regexp.MustCompile(`[^\[\]\s@→「」]+@`)
+		mp := func(s string) string {
+			return re.ReplaceAllStringFunc(s, func(m string) string {
+				if ren[strings.TrimSuffix(m, "@")] {
+					return "B0608" + m
+				}
+				return m
+			})
+		}
+		pkg := &schema.Package{Name: "b0608t3", Version: "1.0.0"}
+		for _, ty := range vf.Types {
+			if ty.Producer != "" {
+				continue // 系统 producer 类型保留内置定义，不复制
+			}
+			d := &gen.TypeDef{Name: "B0608" + ty.Name, Major: ty.Major, Minor: ty.Minor}
+			if ty.Extends != "" {
+				r := gen.TypeRef(mp(ty.Extends))
+				d.Extends = &r
+			}
+			if len(ty.MigrateFrom) > 0 {
+				m := map[string]string{}
+				for _, k := range ty.MigrateFrom {
+					m[k] = "v"
+				}
+				d.MigrateFrom = &m
+			}
+			pkg.Types = append(pkg.Types, d)
+		}
+		if err := a.Engine().Registry().Install(pkg); err != nil {
+			t.Fatalf("公开 Install 失败：%v", err)
+		}
+		n := 0
+		for _, v := range vf.Vectors {
+			if v.SrcNode != nil || v.DstContainer != nil {
+				continue // 真实节点上下文由 E0302-T2 覆盖
+			}
+			n++
+			want := v.Want
+			if want.Migrate != nil {
+				m := mp(*want.Migrate)
+				want.Migrate = &m
+			}
+			if want.Reason != nil {
+				r := mp(*want.Reason)
+				want.Reason = &r
+			}
+			got, err := a.Defs().Compat(ctx, gen.TypeCompatRequest{Src: gen.TypeRef(mp(v.Src)), Dst: gen.TypeRef(mp(v.Dst))})
+			if err != nil {
+				t.Errorf("%s：%v", v.Name, err)
+				continue
+			}
+			gj, _ := json.Marshal(got)
+			wj, _ := json.Marshal(want)
+			if string(gj) != string(wj) {
+				t.Errorf("%s：得到 %s，要 %s", v.Name, gj, wj)
+			}
+		}
+		if len(vf.Vectors) != 46 || n != 38 {
+			t.Fatalf("向量 %d 条、无上下文 %d 条，要 46/38", len(vf.Vectors), n)
+		}
+		c2, err := a.Defs().Compat(ctx, gen.TypeCompatRequest{Src: "B0608方案@1", Dst: "上下文包@1"})
+		if err != nil || c2.Ok || c2.Rule != "C2" || c2.Reason == nil || !strings.Contains(*c2.Reason, "上下文装配") {
+			t.Errorf("空 AssignAt 应按 C2 拒绝：%+v %v", c2, err)
+		}
+		for _, r := range []gen.TypeCompatRequest{
+			{Src: "列表[", Dst: "任意"},
+			{Src: "B0608方案@1", Dst: "没注册@1"},
+			{Src: "T", Dst: "任意"},
+		} {
+			if _, err := a.Defs().Compat(ctx, r); !IsCatalogInvalid(err) {
+				t.Errorf("%s→%s 要 ErrCatalogInvalid：%v", r.Src, r.Dst, err)
+			}
 		}
 	})
 }
