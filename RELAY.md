@@ -18,6 +18,18 @@
 
 ---
 
+## 2026-12-10 · B.06.08 · 验证者 · squash合并与独立验收
+- 依据：设计仓库 `797931d`；claim base `df5c60e`、产品/测试 head `25ca7be`；slice `m1-resource-catalog`。
+- 完成：T1–T6 合入本地 squash commit `cb5b438`；独立评审 `docs/relay/B.06.08.review.md` 18 符合 / 0 不符合 / 0 有疑问；claim 标为 merged。
+- 验证：父方在产品 head `25ca7be` 上执行最终 O.02，`harness/.relay/gates/m1-resource-catalog/summary.txt` 中 01–07、11–13 全部 exit=0、整体退出码 0；08–10 因 FRONT=0 不适用。01 relay slice 覆盖 6/6；未改契约、schema/gen、依赖或门禁工具。
+- 进行中：无；本地合并分支 `merge/m1-resource-catalog` 待快进到 main 并推送。
+- 下一步：推送代码 main；随后冻结 B.06.08 设计依据并对该叶定向接受 stale；⑪c 前端片继续在独立 slice 推进。
+- 桩：无。
+- 上报单 / 阻塞：B.04.15 PresenceReport、B.02 App 装配与 SSE 关闭归属的前置不一致已记入设计反馈 `sj/反馈/2026-12-10_K464_PresenceReport与生产SSE关闭前置.md`（设计提交 `7f81a04`）；与本叶交付无关，不改变契约。
+- relay check：父方 O.02 所有适用项通过（验证者：父方）。
+- 评审：18 符合 / 0 不符合 / 0 有疑问（评审者：anydoor-frontend，未跑测试与门禁）。
+- 提交 / 推送：`cb5b438` / 尚未推送。
+
 ## 2026-12-09 23:20 · B.06.08 · anydoor-backend · 交付
 - 依据：设计仓库提交 797931d（docs/relay/B.06.08.json；领取时 ac5dd27，按R13经 relay diff 定向接受K468后更新）；claim base df5c60e，产品/测试 head 63d6a0b；分支 slice/m1-resource-catalog。
 - 完成：实施卡T1–T6全部完成；测试用例 B0608-T1–T6（提交 f63d3e8、f70d187、e4a6652、c1709c8、fc4b6bb、c555b77），另 63d6a0b 修正T6两处形状断言QF1011（_ = []T(x)，保留编译期形状检查）。
