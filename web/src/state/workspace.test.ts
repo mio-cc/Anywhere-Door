@@ -29,7 +29,8 @@ const sid = (i: number) => U(`01JDSES000000000000000000${String(i)}`);
 const GA = U('01JDNG0000000000000000000A');
 const GB = U('01JDNG0000000000000000000B');
 
-type Opened = { spec: StreamSpec; close: ReturnType<typeof vi.fn>; seq: number };
+type Handlers = { onResync?: () => void; onOpen?: (info: { reconnected: boolean }) => void };
+type Opened = { spec: StreamSpec; close: ReturnType<typeof vi.fn>; seq: number; h?: Handlers };
 function make() {
   const get = vi.fn((path: string): Promise<unknown> => {
     const m = /^\/sessions\/([^/]+)$/.exec(path);
@@ -55,8 +56,8 @@ function make() {
     download: vi.fn(),
   } as unknown as RestClient;
   const opened: Opened[] = [];
-  const open = vi.fn((spec: StreamSpec) => {
-    const h: Opened = { spec, close: vi.fn(), seq: 57 };
+  const open = vi.fn((spec: StreamSpec, handlers?: Handlers) => {
+    const h: Opened = { spec, close: vi.fn(), seq: 57, ...(handlers ? { h: handlers } : {}) };
     opened.push(h);
     return { close: h.close, lastSeq: () => h.seq };
   });
@@ -86,8 +87,11 @@ function make() {
     { ui, session: session.store, sessionIngest: session.ingest, catalog },
   );
   const live = () => opened.filter((o) => o.close.mock.calls.length === 0);
-  return { mgr, opened, live, opsMade, patch, session, dropSelection, open };
+  return { mgr, opened, live, opsMade, patch, session, dropSelection, open, get };
 }
+const flushAll = async () => {
+  for (let i = 0; i < 20; i += 1) await Promise.resolve();
+};
 
 describe('W.03.05 会话工作区', () => {
   it('W0305-T9 五个上限：依次 activate 6 个会话 → 第 1 个被释放', async () => {
@@ -163,5 +167,36 @@ describe('W.03.05 会话工作区', () => {
     expect(setGraphSpy).toHaveBeenCalledWith(sid(1), GB, 'main');
     expect(ws.canvas()?.graph.getState().graphId).toBe(GB);
     expect(t.live().some((o) => o.spec.kind === 'graph' && o.spec.id === GB)).toBe(true);
+  });
+});
+
+describe('W.03.07 工作区元数据刷新', () => {
+  it('W0307-T5 重连与重新启用', async () => {
+    const t = make();
+    const metaGets = () => t.get.mock.calls.filter((a) => a[0] === `/sessions/${sid(1)}`).length;
+    const resync = vi.spyOn(t.session.ingest, 'resyncConversation');
+    const inval = vi.spyOn(t.session.ingest, 'invalidateSessionMetadata');
+    await t.mgr.activate(sid(1));
+    await flushAll();
+    expect(metaGets()).toBe(1); // enable 与 activate 复用同一个 GET
+    const stream = t.live().find((o) => o.spec.kind === 'session' && o.spec.id === sid(1));
+    stream?.h?.onResync?.();
+    await flushAll();
+    expect(metaGets()).toBe(2);
+    expect(resync).toHaveBeenLastCalledWith(sid(1), true); // 仍做消息恢复
+    expect(inval.mock.invocationCallOrder[0]).toBeLessThan(resync.mock.invocationCallOrder[0] ?? 0);
+    stream?.h?.onOpen?.({ reconnected: true });
+    await flushAll();
+    expect(metaGets()).toBe(3);
+    expect(resync).toHaveBeenLastCalledWith(sid(1), false);
+    expect(inval.mock.invocationCallOrder[1]).toBeLessThan(resync.mock.invocationCallOrder[1] ?? 0);
+    stream?.h?.onOpen?.({ reconnected: false });
+    await flushAll();
+    expect(metaGets()).toBe(3);
+    expect(resync).toHaveBeenCalledTimes(2);
+    await t.mgr.activate(sid(2));
+    await t.mgr.activate(sid(1)); // 重新启用
+    await flushAll();
+    expect(metaGets()).toBe(4);
   });
 });

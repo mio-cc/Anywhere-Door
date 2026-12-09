@@ -1,6 +1,6 @@
 // W.03.05 §4.3、§6.4–§6.7：会话工作区的创建、复用、停用、释放（最多 5 个，只有当前工作区连流）。
 import { createStore } from 'zustand/vanilla';
-import type { GraphRead, Session, Ulid } from '@/lib/protocol';
+import type { GraphRead, Ulid } from '@/lib/protocol';
 import type { CatalogStoreApi } from './catalogStore';
 import type { ApiError, OpsHandle, StateDeps, StreamHandle } from './deps';
 import {
@@ -332,6 +332,8 @@ export function createWorkspaceManager(
   function enable(ws: Ws) {
     ws.live = true;
     app.sessionIngest.setCurrent(ws.sessionId);
+    // W.03.07 §6 第 7 条：设为当前后非阻塞刷新完整 Session，错误已捕获
+    void app.sessionIngest.refreshSessionMetadata(ws.sessionId).catch(() => undefined);
     const since = ws.lastSeq;
     ws.handles.session = deps.streams.open(
       { kind: 'session', id: ws.sessionId, ...(since !== undefined ? { since } : {}) },
@@ -340,10 +342,14 @@ export function createWorkspaceManager(
           routeSession(ws.target(), ev);
         },
         onResync: () => {
+          app.sessionIngest.invalidateSessionMetadata(ws.sessionId); // W.03.07：先失效元数据
           routeSessionResync(ws.target(), true);
         },
         onOpen: (info) => {
-          if (info.reconnected) routeSessionResync(ws.target(), false);
+          if (info.reconnected) {
+            app.sessionIngest.invalidateSessionMetadata(ws.sessionId); // W.03.07：先失效元数据
+            routeSessionResync(ws.target(), false);
+          }
         },
       },
     );
@@ -425,7 +431,7 @@ export function createWorkspaceManager(
       release(oldest);
     }
     const [sess] = await Promise.allSettled([
-      c.get<Session>(`/sessions/${sid}`),
+      app.sessionIngest.refreshSessionMetadata(sid), // W.03.07：与 enable 共用同 sid 的 worker，不重复 GET
       app.sessionIngest.openConversation(sid),
     ]);
     if (sess.status === 'rejected') {

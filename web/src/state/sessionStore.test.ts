@@ -67,6 +67,269 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
+function defer<T>() {
+  let res!: (v: T) => void;
+  let rej!: (e: unknown) => void;
+  const p = new Promise<T>((a, b) => {
+    res = a;
+    rej = b;
+  });
+  return { p, res, rej };
+}
+const isOne = (sid: Ulid) => (p: unknown) => p === `/sessions/${sid}`;
+const oneCalls = (get: ReturnType<typeof vi.fn>, sid: Ulid) =>
+  get.mock.calls.filter((a) => isOne(sid)(a[0])).length;
+const item = (t: ReturnType<typeof make>, sid: Ulid) =>
+  t.store.getState().list.items.find((x) => x.id === sid);
+
+describe('W.03.07 会话元数据刷新', () => {
+  it('W0307-T1 session.updated 回取完整会话', async () => {
+    const listed = sess(S1, { orchestratorModel: 'p/x', orchestratorEffort: { 'p/x': 'low' } });
+    let full = sess(S1, {
+      title: '新',
+      pinned: true,
+      activeGraphId: G,
+      orchestratorEffort: { 'p/y': 'high' },
+      lastLocation: { graphId: G, scope: 'root' },
+    });
+    const t = make({
+      get: (p) => Promise.resolve(p === '/sessions' ? { items: [listed] } : full),
+    });
+    await t.store.actions.loadList();
+    t.ingest.sessionEvent(S1, sev('session.updated', { updatedAt: '2026-12-02T00:00:00Z' }));
+    await flush();
+    const cur = item(t, S1);
+    expect(cur).toMatchObject({
+      title: '新',
+      pinned: true,
+      activeGraphId: G,
+      orchestratorEffort: { 'p/y': 'high' },
+      lastLocation: { graphId: G, scope: 'root' },
+    });
+    expect(cur?.orchestratorModel).toBeUndefined(); // 缺省即服务端已清除
+    expect(cur?.orchestratorEffort).not.toHaveProperty('p/x'); // 强度表整体替换
+    full = sess(S1, { title: '再改' });
+    t.ingest.sessionEvent(S1, sev('session.updated', { title: '事件里的', updatedAt: '' }, 2));
+    await flush();
+    expect(item(t, S1)?.title).toBe('再改');
+    expect(item(t, S1)?.activeGraphId).toBeUndefined();
+    expect(oneCalls(t.get, S1)).toBe(2);
+  });
+
+  it('W0307-T2 混合事件仍回取', async () => {
+    const t = make({
+      get: (p) =>
+        Promise.resolve(
+          p === '/sessions' ? { items: [sess(S1)] } : sess(S1, { title: '服务端', pinned: false }),
+        ),
+    });
+    await t.store.actions.loadList();
+    t.ingest.sessionEvent(S1, sev('session.updated', { title: '事件', pinned: true, activeGraphId: G }));
+    await flush();
+    expect(oneCalls(t.get, S1)).toBe(1);
+    const cur = item(t, S1);
+    expect(cur?.title).toBe('服务端');
+    expect(cur?.pinned).toBe(false);
+    expect(cur?.activeGraphId).toBeUndefined();
+  });
+
+  it('W0307-T3 请求合并与过期响应', async () => {
+    const ds: ReturnType<typeof defer<Session>>[] = [];
+    const t = make({
+      get: (p) => {
+        if (p === '/sessions') return Promise.resolve({ items: [sess(S1)] });
+        const d = defer<Session>();
+        ds.push(d);
+        return d.p;
+      },
+    });
+    await t.store.actions.loadList();
+    const first = t.ingest.refreshSessionMetadata(S1);
+    t.ingest.invalidateSessionMetadata(S1);
+    t.ingest.invalidateSessionMetadata(S1);
+    const second = t.ingest.refreshSessionMetadata(S1);
+    expect(second).toBe(first); // 共享 worker Promise
+    await flush();
+    expect(ds).toHaveLength(1); // 同 sid 只有一个 GET 在途
+    let done = false;
+    void first.then(() => (done = true));
+    ds[0]?.res(sess(S1, { title: '旧' }));
+    await flush();
+    expect(done).toBe(false);
+    expect(item(t, S1)?.title).toBe('t'); // 旧结果丢弃
+    expect(ds).toHaveLength(2); // 顺序补取
+    ds[1]?.res(sess(S1, { title: '最终' }));
+    await expect(first).resolves.toMatchObject({ title: '最终' });
+    expect(item(t, S1)?.title).toBe('最终');
+    expect(ds).toHaveLength(2);
+  });
+
+  it('W0307-T4 失败保留并恢复', async () => {
+    let fail = true;
+    const t = make({
+      get: (p) => {
+        if (p === '/sessions') return Promise.resolve({ items: [sess(S1, { title: '旧' })] });
+        return fail ? Promise.reject(new Error('boom')) : Promise.resolve(sess(S1, { title: '新' }));
+      },
+    });
+    await t.store.actions.loadList();
+    await expect(t.ingest.refreshSessionMetadata(S1)).rejects.toThrow('boom');
+    expect(item(t, S1)?.title).toBe('旧');
+    t.ingest.sessionEvent(S1, sev('session.updated', { updatedAt: '' })); // 事件入口失败不产生未处理拒绝
+    await flush();
+    expect(item(t, S1)?.title).toBe('旧');
+    expect(oneCalls(t.get, S1)).toBe(2); // 不自动重试
+    fail = false;
+    t.ingest.invalidateSessionMetadata(S1); // resync 入口
+    await flush();
+    expect(item(t, S1)?.title).toBe('新');
+  });
+
+  it('W0307-T6 本地写入和生命周期', async () => {
+    const gets: ReturnType<typeof defer<Session>>[] = [];
+    const patches: ReturnType<typeof defer<Session>>[] = [];
+    const page = defer<unknown>();
+    let listCalls = 0;
+    const t = make({
+      get: (p) => {
+        if (p === '/sessions') {
+          listCalls += 1;
+          return listCalls === 1
+            ? Promise.resolve({
+                items: [
+                  sess(S1, { updatedAt: '2026-12-01T00:00:02Z' }),
+                  sess(S2, { updatedAt: '2026-12-01T00:00:01Z' }),
+                ],
+              })
+            : page.p;
+        }
+        const d = defer<Session>();
+        gets.push(d);
+        return d.p;
+      },
+      patch: () => {
+        const d = defer<Session>();
+        patches.push(d);
+        return d.p;
+      },
+      post: () => Promise.resolve(sess(S1, { title: '挂图', graphIds: [G] })),
+    });
+    await t.store.actions.loadList();
+
+    // 在途 GET 与 optimistic 交错：旧 GET 不覆盖本地写入
+    t.ingest.invalidateSessionMetadata(S1);
+    await flush();
+    const r1 = t.store.actions.rename(S1, 'A');
+    gets[0]?.res(sess(S1, { title: '服务端旧' }));
+    await flush();
+    expect(item(t, S1)?.title).toBe('A');
+    expect(gets).toHaveLength(1); // 写入未结束不启动后续 GET
+
+    // 较早 PATCH 的响应与回滚都不覆盖较新写入
+    const r2 = t.store.actions.rename(S1, 'B');
+    patches[1]?.res(sess(S1, { title: 'B' }));
+    await flush();
+    patches[0]?.rej(new Error('x'));
+    await expect(r1).rejects.toThrow('x');
+    await r2;
+    expect(item(t, S1)?.title).toBe('B');
+    await flush();
+    expect(gets).toHaveLength(1); // 最新写入已确认代次，无需补取
+
+    // attachGraph 走同一登记
+    await t.store.actions.attachGraph(S1, G);
+    expect(item(t, S1)?.graphIds).toEqual([G]);
+
+    // 多个 sid 并行
+    t.ingest.invalidateSessionMetadata(S1);
+    t.ingest.invalidateSessionMetadata(S2);
+    await flush();
+    expect(gets).toHaveLength(3);
+    // 排序：S2 的 updatedAt 更晚后排到前面（相同或倒退不影响代次判断）
+    gets[2]?.res(sess(S2, { updatedAt: '2026-12-03T00:00:00Z' }));
+    gets[1]?.res(sess(S1, { title: 'B2', updatedAt: '2026-11-01T00:00:00Z' }));
+    await flush();
+    expect(t.store.getState().list.items.map((x) => x.id)).toEqual([S2, S1]);
+    expect(item(t, S1)?.title).toBe('B2');
+
+    // loadList 迟到页不覆盖请求后已失效的项
+    const lp = t.store.actions.loadList();
+    t.ingest.invalidateSessionMetadata(S1);
+    await flush();
+    gets[3]?.res(sess(S1, { title: '更新' }));
+    await flush();
+    page.res({ items: [sess(S1, { title: '旧页' }), sess(S2)] });
+    await lp;
+    expect(item(t, S1)?.title).toBe('更新');
+
+    // 列表外 Session 不插入，refresh 仍返回服务端 Session
+    const out = t.ingest.refreshSessionMetadata(S3);
+    await flush();
+    gets[4]?.res(sess(S3));
+    await expect(out).resolves.toMatchObject({ id: S3 });
+    expect(item(t, S3)).toBeUndefined();
+
+    // saveLastLocation：忽略响应但登记写入，结束后补取
+    vi.useFakeTimers();
+    t.store.actions.saveLastLocation(S1, { graphId: G, scope: 'root' });
+    vi.advanceTimersByTime(1000);
+    vi.useRealTimers();
+    await flush();
+    expect(patches).toHaveLength(3);
+    expect(gets).toHaveLength(5);
+    patches[2]?.res(sess(S1, { title: '忽略' }));
+    await flush();
+    expect(item(t, S1)?.title).toBe('更新');
+    expect(gets).toHaveLength(6);
+
+    // dispose 后迟到结果不写入，新的 refresh 拒绝
+    t.dispose();
+    gets[5]?.res(sess(S1, { title: '迟到' }));
+    await flush();
+    expect(item(t, S1)?.title).toBe('更新');
+    expect(gets).toHaveLength(6);
+    await expect(t.ingest.refreshSessionMetadata(S1)).rejects.toThrow(Error);
+
+    // K465：A 先发/B 后发，B 先成功/A 后成功，无 SSE 回推；旧成功不写本地，写入全结束后单 GET 收敛
+    const g2: ReturnType<typeof defer<Session>>[] = [];
+    const p2: ReturnType<typeof defer<Session>>[] = [];
+    const u = make({
+      get: (p) => {
+        if (p === '/sessions') return Promise.resolve({ items: [sess(S1)] });
+        const d = defer<Session>();
+        g2.push(d);
+        return d.p;
+      },
+      patch: () => {
+        const d = defer<Session>();
+        p2.push(d);
+        return d.p;
+      },
+    });
+    await u.store.actions.loadList();
+    const ra = u.store.actions.rename(S1, 'A');
+    const shared = u.ingest.refreshSessionMetadata(S1); // 共享 refresh 在写入期间等待
+    const rb = u.store.actions.rename(S1, 'B');
+    let sharedDone = false;
+    void shared.then(() => (sharedDone = true));
+    p2[1]?.res(sess(S1, { title: 'B' }));
+    await rb;
+    expect(item(u, S1)?.title).toBe('B');
+    p2[0]?.res(sess(S1, { title: 'A旧' }));
+    await ra;
+    await flush();
+    expect(item(u, S1)?.title).toBe('B'); // 旧成功响应不写本地
+    expect(sharedDone).toBe(false); // 不因 B 曾确认 clean 提前 resolve
+    expect(g2).toHaveLength(1); // 所有写入结束后仅一个 GET
+    g2[0]?.res(sess(S1, { title: '终值' }));
+    await expect(shared).resolves.toMatchObject({ title: '终值' });
+    expect(item(u, S1)?.title).toBe('终值');
+    await flush();
+    expect(g2).toHaveLength(1);
+    expect(p2).toHaveLength(2);
+  });
+});
+
 describe('W.03.05 session store', () => {
   it('W0305-T1 列表：loadList 分页追加；create 插在置顶之后；remove 后释放工作区并 dropSelection', async () => {
     let page = 0;

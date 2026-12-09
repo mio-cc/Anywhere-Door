@@ -18,6 +18,66 @@
 
 ---
 
+## 2026-12-09 17:25 · W.03.07 · anydoor-backend（评审者） · 登记重基后独立门禁
+- 依据：设计仓库 6fb3491（docs/relay/W.03.07.json）
+- 完成：review §门禁原始结果把两次门禁分开登记。修复前 HEAD 6ad8a6c、基线 11ebc9d 的 O.02（证据 `harness/.relay/gates/m1-session-metadata-before-k465/`），第一次的状态原样保留，不能算作修复后版本通过。重基后最终验证：范围 base 6c86406、产品 head 5af4b6f，验证 HEAD 8f92fd0，O.02 summary 01–13 所有适用项 exit=0，整体退出码 0（证据 `harness/.relay/gates/m1-session-metadata/`）。
+- 进行中：无
+- 下一步：设计方按 G.08-R3 squash 合并并推送，随后冻结 W.03.07
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：父方 O.02 在 8f92fd0 上所有适用项 EXIT=0（验证者：父方）；评审者没有运行
+- 评审：10 符合 / 0 不符合 / 0 有疑问，评审条目未改（评审者：anydoor-backend）
+- 提交 / 推送：本条与 review 同一次提交 / 未推送（由设计方合并）
+
+## 2026-12-09 · W.03.07 · 设计方代表 · 重基范围校准与旧版本验证结果
+- 代码main已推进至B.06.09 squash `67de0b8` 及merged记录 `6c86406`。前端分支 `slice/m1-session-metadata` 已成功重基；产品/测试补丁经range-diff与重基前 `1886c68` 内容等价，仅提交SHA改变。K465修复在重基后为 `5af4b6f`，产品/测试精确范围校准为base=`6c86406c3584f46f9a1b9a74c0128a5276bf0ed2`、head=`5af4b6f314304a84a8ebac53153b1c9771588a8a`，交付元数据head不包含后续RELAY/review纯文档提交。
+- 新依据设计 `6fb3491` 未变化，`relay diff W.03.07` 显示依据文档领取后无更改。接受新设计后实际产品返工仍只有sessionStore.ts/test两文件，未改工作区产品，不改协议和依赖；重基新增的B.06.09 main commit使精确基线变化而非产品范围扩张。
+- 修复前HEAD `6ad8a6c` 的最终O.02原始证据 `.relay/gates/m1-session-metadata/summary.txt` 所有适用项EXIT=0、slice覆盖6/6；修复后尚未门禁，不得沿用旧结果。
+- 下一步：父方以新base/head串行运行relay slice与O.02；另一方交叉评审10/0/0。通过后方按G.08-R3合并推送并冻结。
+
+## 2026-12-09 14:45 · W.03.07 · anydoor-backend · 交叉评审
+- 依据：设计仓库 6fb3491（docs/relay/W.03.07.json）
+- 完成：docs/relay/W.03.07.review.md 正式评审，覆盖原四个文件和 T1–T6；K465 复核 1886c68 已处理
+- 进行中：无
+- 下一步：父方对 f7e2ef6 跑 O.02 最终验证，之后由设计方合并
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：旧 HEAD 6ad8a6c ①–⑦ 通过、覆盖 6/6，O.02 适用项全部为 0（验证者：父方）；新 HEAD f7e2ef6 待补
+- 评审：10 符合 / 0 不符合 / 0 有疑问（初评 9/1/0，K465 已处理）（评审者：anydoor-backend）
+- 提交 / 推送：本评审提交 / 未推送
+
+## 2026-12-09 14:31 · W.03.07 · anydoor-frontend · 返工交付（K465，待父方验证与另一方评审）
+- 依据：设计仓库 6fb3491（relay diff：W.03.07 §6 行为第6条、§10 验收、实施卡 T6、变更记录；P.09 K465），start --resume --accept-docs 接受新依据。
+- 处理：localWrite 旧代次 PATCH 成功时推进 wanted 并保持 dirty、不写 state；全部写入结束由同 worker 单 GET 收敛；共享 refresh 只随最终代次 resolve。T6 追加反序双成功无 SSE 场景；旧断言未改未放宽。
+- 完成：1886c68 fix（sessionStore.ts +4、sessionStore.test.ts +38），仅原白名单内 2 文件。
+- 局部检查：tsc/eslint/prettier EXIT=0；vitest sessionStore.test+workspace.test 2 文件 19/19 通过。未跑全仓 pnpm test/check、relay check、O.02。
+- 下一步：父方独立验证；另一方补正式评审记录（review 实施者处理待评审方写）。
+- 桩 / 上报单：无。
+- 提交 / 推送：1886c68 与本元数据提交 / 未推送未合并。
+
+## 2026-12-09 13:42 · W.03.07 · anydoor-frontend · 交付（待父方门禁与交叉评审）
+- 依据：设计仓库提交 3fee7ec（docs/relay/W.03.07.json）
+- 完成：实施卡第 1–3 条全部；测试用例 W0307-T1–T6（T1–T4、T6 在 sessionStore.test.ts，T5 在 workspace.test.ts）
+- 进行中：无
+- 下一步：父方跑 relay check W.03.07 和 O.02 门禁，安排交叉评审；之后由设计方合并
+- 桩：无
+- 上报单 / 阻塞：无。pnpm run check 不存在，已按 Q90/K450 裁决用 lint 加父方门禁代替，不阻塞
+- relay check：未运行（按协调方指示由父方串行执行）。局部检查：tsc 退出码 0；四个文件 eslint 和 prettier 退出码 0；vitest src/state/workspace 和 src/state/sessionStore 共 3 个文件、20 个用例通过。实施卡 1 时全量 pnpm test 112/437、时区 8/17 通过，pnpm run lint 退出码 0
+- 评审：未开始
+- 提交 / 推送：基线 5afa05e，产品与测试 head 3a0860a（2ae906d、c98f631、5f87b31、28e6fbc、3a0860a）/ 未推送（由设计方合并）
+
+## 2026-12-09 12:53 · W.03.07 · anydoor-frontend · 领取
+- 依据：设计仓库提交 3fee7ec（docs/relay/W.03.07.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/W.03.07.md，从实施卡第 1 条开始
+
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-09 · m1-session-service · 设计方代表 · squash 合并登记
 - 依据：设计仓库3fee7ec；精确范围base=11ebc9d，产品/测试head=a8b4de7；claim已标merged。
 - 完成：B.06.09 App.Sessions与六字段更新服务合入main；空effort表测试在a8b4de7补齐，18项交叉评审全部符合。

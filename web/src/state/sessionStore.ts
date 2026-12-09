@@ -137,6 +137,9 @@ export type SessionIngest = {
   resyncConversation(sid: Ulid, full: boolean): Promise<void>;
   applyActivity(snap: ActivitySnapshot | null): void;
   setActivityRefresher(fn: () => void): void;
+  // W.03.07 §4：会话完整元数据回取
+  refreshSessionMetadata(sid: Ulid): Promise<Session>;
+  invalidateSessionMetadata(sid: Ulid): void;
 };
 
 const LAST_LOC_MS = 1000; // C.10-R3
@@ -232,16 +235,138 @@ export function createSessionStore(deps: {
   const replaceItem = (sess: Session) => {
     patchItem(sess.id, () => sess);
   };
+  const inList = (sid: Ulid) => s.getState().list.items.some((x) => x.id === sid);
+
+  // W.03.07 §5：每个 sid 的元数据代次（不按 updatedAt 判新旧）
+  type MetaGen = {
+    wanted: number;
+    clean: number;
+    writes: number;
+    worker: Promise<Session> | null;
+    idle: { p: Promise<void>; r: () => void } | null;
+    last: Session | null; // 最近一次确认代次时的完整 Session
+  };
+  const gens = new Map<Ulid, MetaGen>();
+  const gen = (sid: Ulid): MetaGen => {
+    let g = gens.get(sid);
+    if (!g) {
+      g = { wanted: 0, clean: 0, writes: 0, worker: null, idle: null, last: null };
+      gens.set(sid, g);
+    }
+    return g;
+  };
+  const disposedErr = () => new Error('session store disposed');
+  // 跨 await 读取最新值，避免类型收窄误判（no-unnecessary-condition）
+  const isDisposed = (): boolean => disposed;
+
+  // 同 sid 至多一个 GET；只在覆盖最新代次且无在途本地写入时应用（§6 第 2–4 条）
+  function runWorker(sid: Ulid): Promise<Session> {
+    const g = gen(sid);
+    if (g.worker) return g.worker;
+    const p = (async () => {
+      try {
+        for (;;) {
+          if (disposed) throw disposedErr();
+          if (g.writes > 0 && g.idle) {
+            await g.idle.p;
+            // §6 第 6 条：最新代次已由本地写入确认，不再补取
+            if (!isDisposed() && g.clean === g.wanted && g.last) return g.last;
+            continue;
+          }
+          const at = g.wanted;
+          let sess: Session;
+          try {
+            sess = await c.get<Session>(`/sessions/${sid}`);
+          } catch (err) {
+            if (!isDisposed() && (at !== g.wanted || g.writes > 0)) continue; // 过期失败：丢弃并追赶
+            throw err;
+          }
+          if (isDisposed()) return sess;
+          if (at === g.wanted && g.writes === 0) {
+            if (inList(sid)) {
+              replaceItem(sess);
+              g.clean = at;
+              g.last = sess;
+            }
+            return sess;
+          }
+        }
+      } finally {
+        g.worker = null;
+      }
+    })();
+    g.worker = p;
+    return p;
+  }
+  function invalidateMeta(sid: Ulid) {
+    if (disposed) return;
+    gen(sid).wanted += 1;
+    void runWorker(sid).catch(() => undefined); // 事件入口不产生未处理拒绝
+  }
+  function refreshMeta(sid: Ulid): Promise<Session> {
+    if (disposed) return Promise.reject(disposedErr());
+    const g = gen(sid);
+    if (!g.worker) g.wanted += 1;
+    return runWorker(sid);
+  }
+
+  // W.03.07 §6 第 5、6 条：本地写入在请求前推进代次并登记；返回本次写入的代次
+  function beginWrite(sid: Ulid): number {
+    const g = gen(sid);
+    g.wanted += 1;
+    g.writes += 1;
+    if (!g.idle) {
+      let r: () => void = () => undefined;
+      const p = new Promise<void>((res) => (r = res));
+      g.idle = { p, r };
+    }
+    return g.wanted;
+  }
+  // 写入仍是最新代次且 store 未销毁时才可写 state
+  const isLatest = (sid: Ulid, at: number): boolean => !isDisposed() && gen(sid).wanted === at;
+  function endWrite(sid: Ulid) {
+    const g = gen(sid);
+    g.writes -= 1;
+    if (g.writes > 0) return;
+    const idle = g.idle;
+    g.idle = null;
+    idle?.r();
+    if (!isDisposed() && g.wanted > g.clean) void runWorker(sid).catch(() => undefined);
+  }
+  async function localWrite(sid: Ulid, req: () => Promise<Session>, rollback?: () => void): Promise<void> {
+    const at = beginWrite(sid);
+    try {
+      const sess = await req();
+      if (isLatest(sid, at)) {
+        if (inList(sid)) replaceItem(sess);
+        gen(sid).clean = at;
+        gen(sid).last = sess;
+      } else if (!isDisposed()) {
+        // W.03.07 §6 第 6 条（K465）：旧代次成功不写 state，但推进代次保持 dirty；
+        // 服务端提交顺序未知，全部写入结束后由 worker 以完整 GET 收敛
+        gen(sid).wanted += 1;
+      }
+    } catch (err) {
+      if (rollback && isLatest(sid, at)) rollback();
+      throw err;
+    } finally {
+      endWrite(sid);
+    }
+  }
 
   async function optimistic(sid: Ulid, f: (x: Session) => Session, body: Record<string, unknown>) {
     const before = sessionMeta(s.getState(), sid);
+    const run = localWrite(
+      sid,
+      () => c.patch<Session>(`/sessions/${sid}`, body),
+      before
+        ? () => {
+            patchItem(sid, () => before);
+          }
+        : undefined,
+    );
     patchItem(sid, f);
-    try {
-      replaceItem(await c.patch<Session>(`/sessions/${sid}`, body));
-    } catch (err) {
-      if (before) patchItem(sid, () => before);
-      throw err;
-    }
+    return run;
   }
 
   // message.delta 合并：每个会话每帧一次 set（§9）
@@ -340,13 +465,26 @@ export function createSessionStore(deps: {
       const cur = s.getState().list;
       const q = o.q ?? cur.q;
       s.setState({ list: { ...cur, q, status: 'loading' } });
+      const seen = new Map([...gens].map(([id, g]) => [id, g.wanted] as const)); // W.03.07 §6 第 8 条
       try {
         const r = await c.get<SessionPage>('/sessions', {
           q: q || undefined,
           cursor: o.more ? cur.nextCursor : undefined,
         });
-        const items = o.more ? [...s.getState().list.items, ...r.items] : r.items;
+        const prev = new Map(s.getState().list.items.map((x) => [x.id, x] as const));
+        const page = r.items.map((x) => {
+          const g = gens.get(x.id);
+          if (!g) return x;
+          const moved = g.wanted !== (seen.get(x.id) ?? 0) || g.writes > 0;
+          return moved ? (prev.get(x.id) ?? x) : x;
+        });
+        const items = o.more ? [...s.getState().list.items, ...page] : page;
         s.setState({ list: { items, nextCursor: r.nextCursor, q, status: 'ready' } });
+        for (const x of page) {
+          const g = gens.get(x.id);
+          if (!disposed && g && !prev.has(x.id) && g.wanted > g.clean)
+            void runWorker(x.id).catch(() => undefined);
+        }
       } catch (err) {
         s.setState({ list: { ...s.getState().list, status: 'error' } });
         throw err;
@@ -378,9 +516,8 @@ export function createSessionStore(deps: {
       deps.onRemove?.(sid);
       deps.ui?.actions.dropSelection(sid);
     },
-    async attachGraph(sid, graphId) {
-      replaceItem(await c.post<Session>(`/sessions/${sid}/graphs`, { graphId }));
-    },
+    attachGraph: (sid, graphId) =>
+      localWrite(sid, () => c.post<Session>(`/sessions/${sid}/graphs`, { graphId })),
     async detachGraph(sid, graphId) {
       await c.del(`/sessions/${sid}/graphs/${graphId}`);
       patchItem(sid, (x) => ({ ...x, graphIds: (x.graphIds ?? []).filter((g) => g !== graphId) }));
@@ -396,9 +533,14 @@ export function createSessionStore(deps: {
         t: setTimeout(() => {
           locTimers.delete(sid);
           const l = entry.loc;
-          c.patch(`/sessions/${sid}`, { lastLocation: { graphId: l.graphId, scope: l.scope } }).catch(
-            () => undefined, // 失败不提示，下一次再发（W.02.01 §8）
-          );
+          if (isDisposed()) return;
+          // W.03.07 §6 第 6 条：忽略响应，但仍登记写入；不确认代次，结束后由 worker 补取
+          beginWrite(sid);
+          c.patch(`/sessions/${sid}`, { lastLocation: { graphId: l.graphId, scope: l.scope } })
+            .catch(() => undefined) // 失败不提示，下一次再发（W.02.01 §8）
+            .finally(() => {
+              endWrite(sid);
+            });
         }, LAST_LOC_MS),
       };
       locTimers.set(sid, entry);
@@ -560,6 +702,7 @@ export function createSessionStore(deps: {
             ...(typeof d.title === 'string' ? { title: d.title } : {}),
             updatedAt: d.updatedAt,
           }));
+          invalidateMeta(sid); // W.03.07：任意 session.updated 都回取完整 Session
           void actions.loadGraphMeta().catch(() => undefined);
           return;
         }
@@ -720,6 +863,8 @@ export function createSessionStore(deps: {
     setActivityRefresher(fn) {
       refresher = fn;
     },
+    refreshSessionMetadata: refreshMeta,
+    invalidateSessionMetadata: invalidateMeta,
   };
 
   return {
@@ -727,6 +872,10 @@ export function createSessionStore(deps: {
     ingest,
     dispose() {
       disposed = true;
+      for (const g of gens.values()) {
+        g.idle?.r(); // 释放等待写入的 worker，令其以 disposed 结束
+        g.idle = null;
+      }
       for (const { t } of locTimers.values()) clearTimeout(t);
       locTimers.clear();
       if (graphMetaTimer) clearTimeout(graphMetaTimer);
