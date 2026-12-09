@@ -14,7 +14,86 @@ import (
 	"github.com/mio-cc/anywhere-door/engine/sched"
 	"github.com/mio-cc/anywhere-door/engine/store/memstore"
 	"github.com/mio-cc/anywhere-door/gen"
+	"github.com/mio-cc/anywhere-door/internal/app/session"
 )
+
+func TestB0609T5(t *testing.T) {
+	t.Run("B0609-T5 App facade", func(t *testing.T) {
+		a, err := Open(t.Context(), testOptions(t))
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = a.Close(context.Background()) })
+		ctx := t.Context()
+		ss := a.Sessions()
+		if ss == nil || ss != a.Sessions() {
+			t.Fatal("Sessions() 应返回同一实例")
+		}
+		p, err := ss.List(ctx, SessionListQuery{})
+		if err != nil || p.Items == nil || len(p.Items) != 0 || p.NextCursor != nil {
+			t.Fatalf("空列表：%+v %v", p, err)
+		}
+		s1, err := ss.Create(ctx, "调研甲")
+		if err != nil {
+			t.Fatal(err)
+		}
+		s2, err := ss.Create(ctx, "其他乙")
+		if err != nil {
+			t.Fatal(err)
+		}
+		p, err = ss.List(ctx, SessionListQuery{Limit: 1})
+		if err != nil || len(p.Items) != 1 || p.NextCursor == nil {
+			t.Fatalf("Limit=1 应有下一页：%+v %v", p, err)
+		}
+		p2, err := ss.List(ctx, SessionListQuery{Limit: 1, Cursor: *p.NextCursor})
+		if err != nil || len(p2.Items) != 1 || p2.Items[0].ID == p.Items[0].ID || p2.NextCursor != nil {
+			t.Fatalf("第二页：%+v %v", p2, err)
+		}
+		if p, err = ss.List(ctx, SessionListQuery{Q: "调研"}); err != nil || len(p.Items) != 1 || p.Items[0].ID != s1.ID {
+			t.Fatalf("Q 过滤：%+v %v", p, err)
+		}
+		id := string(s1.ID)
+		title := "改名"
+		if got, err := ss.Update(ctx, id, SessionPatch{Title: &title}); err != nil || got.Title != title {
+			t.Fatalf("Update：%+v %v", got, err)
+		}
+		if _, err := ss.Update(ctx, id, SessionPatch{}); !IsSessionInvalid(err) {
+			t.Fatalf("空 patch 要 ErrSessionInvalid：%v", err)
+		}
+		gid := "01JG0000000000000000000009"
+		ts := gen.Timestamp{Time: time.Date(2026, 12, 6, 0, 0, 0, 0, time.UTC)}
+		doc := &gen.Graph{ID: gen.Ulid(gid), Branch: "main", SchemaVersion: "1"}
+		user := gen.Actor{Kind: gen.ActorKindUser, ID: "local"}
+		if err := a.Engine().Store().Graphs().Create(ctx, gen.GraphMeta{ID: gen.Ulid(gid), Title: "g", CreatedAt: ts, UpdatedAt: ts}, doc, user); err != nil {
+			t.Fatal(err)
+		}
+		if err := ss.AttachGraph(ctx, id, gid, true); err != nil {
+			t.Fatal(err)
+		}
+		if got, _ := ss.Get(ctx, id); got.GraphIDs == nil || len(*got.GraphIDs) != 1 || got.ActiveGraphID == nil {
+			t.Fatalf("挂图后：%+v", got)
+		}
+		if err := ss.DetachGraph(ctx, id, gid); err != nil {
+			t.Fatal(err)
+		}
+		if got, _ := ss.Get(ctx, id); len(*got.GraphIDs) != 0 || got.ActiveGraphID != nil {
+			t.Fatalf("取图后：%+v", got)
+		}
+		if err := ss.AttachGraph(ctx, id, "01JG00000000000000000000ZZ", false); err == nil || IsSessionNotFound(err) {
+			t.Fatalf("图缺失不应判为会话缺失：%v", err)
+		}
+		if err := ss.Delete(ctx, string(s2.ID)); err != nil {
+			t.Fatal(err)
+		}
+		_, err = ss.Get(ctx, string(s2.ID))
+		if !IsSessionNotFound(err) || !errors.Is(err, session.ErrNotFound) {
+			t.Fatalf("会话缺失应同时满足新具名错误和旧链：%v", err)
+		}
+		if err := ss.Delete(ctx, string(s2.ID)); !IsSessionNotFound(err) {
+			t.Fatalf("重复删除应是会话缺失：%v", err)
+		}
+	})
+}
 
 func TestB0606T7(t *testing.T) {
 	t.Run("B0606-T7 App 入口", func(t *testing.T) {

@@ -18,6 +18,64 @@
 
 ---
 
+## 2026-12-09 · B.06.09 · 设计方代表 · 最终范围与独立验证收口
+- 依据：设计3fee7ec；base=11ebc9d，产品/测试head=a8b4de7；交叉评审7bd4c90为18符合、0不符合、0有疑问。
+- 完成：包含空effort清除断言的HEAD7bd4c90由父方独立运行relay check，`.relay/B.06.09-final-after-empty-effort.log/.exit`为0；①–⑦全部通过、覆盖5/5、golangci-lint0 issues、Go全仓与Vitest上海112/437、纽约8/17通过。产品代码未再改变；原O.02其余适用项通过，原config时序失败与第一次补跑证据保留，不改测试或工具。
+- 范围：此前delivered head=19bf6d4早于新增测试a8b4de7；本条将head精确校准到a8b4de7，随后仅对最新范围运行①–⑥，避免遗漏评审补测。后续纯评审/RELAY提交不再推进head。
+- 进行中：无；下一步在main专用工作树squash合并并推送，再冻结设计。
+- 桩 / 上报单：无。
+- 评审：docs/relay/B.06.09.review.md 18/0/0（anydoor-frontend，非实施者）。
+- 提交 / 推送：最终证据提交 / 待main合并推送。
+
+## 2026-12-09 14:10 · B.06.09 · anydoor-frontend · 复核#b完成（评审18/0/0）
+- 依据：设计3fee7ec及设计方裁决#b；复核实施者提交a8b4de7（anydoor-backend，仅session_test.go T1补非nil空effort表）。
+- 完成：只读复核通过；docs/relay/B.06.09.review.md 更新为18符合、0不符合、0有疑问，#15改符合，附注b标已处理；#13结论列改为符合，附注a移至说明。
+- 进行中：无；未改产品代码与claim，未运行测试或门禁。
+- 下一步：父方独立验证含a8b4de7的HEAD；验证通过后才按G.08-R3 squash合并、推送与冻结，不是无条件合并。
+- 桩 / 上报单：无。
+- 评审：anydoor-frontend（非实施者，仅复核）。
+- 提交 / 推送：复核提交 / 未推送。
+
+## 2026-12-09 13:55 · B.06.09 · anydoor-frontend · 交叉评审完成
+- 依据：设计3fee7ec；评审范围11ebc9d..245365e（产品49293bf、测试245365e），HEAD ff3afb9后只有证据变化。
+- 完成：docs/relay/B.06.09.review.md 共18项，17符合、0不符合、1有疑问。
+- 进行中：无。
+- 下一步：设计方裁决有疑问项b（T1未覆盖空effort表清空，建议补一条测试，不阻塞）；无其他意见后按G.08-R3 squash合并、推送与冻结。
+- 桩 / 上报单：无。附注a：图缺失时旧链session.ErrNotFound也成立，B.04.09须先判IsSessionNotFound。
+- 评审：anydoor-frontend（非实施者）。
+- 提交 / 推送：评审提交 / 未推送。
+
+## 2026-12-09 · B.06.09 · 设计方代表 · 独立验证通过（等待交叉评审）
+- 依据：设计3fee7ec；代码基线11ebc9d，验证HEAD19bf6d4；产品49293bf、测试245365e。
+- 完成：父方O.02在harness-backend串行运行；原始`.relay/gates/m1-session-service/`适用02–07、11–13全部exit0，01首次仅未改config热更新TestWatch/B0703-T3第140行1秒无回调失败，①–⑥和5/5覆盖通过。同轮coverage全仓随后通过；定向诊断`.relay/B.06.09-config-watch-diagnostic.log`exit0。仅补跑失败项`relay slice m1-session-service`，`.relay/B.06.09-relay-slice-final.log/.exit`exit0，①–⑦全部通过、golangci-lint0 issues、Go全仓通过、Vitest上海112文件437/437与纽约8文件17/17通过。原始失败未删除或改写，其他已通过门禁未重跑。
+- 进行中：无产品改动；claim由relay正常标delivered/head19bf6d4，本条只提交工具元数据及证据，不还原head。
+- 下一步：anydoor-frontend逐条交叉评审；无未处理意见后按G.08-R3 squash合并、推送与设计冻结。
+- 桩 / 上报单：无；未改非白名单config代码、测试超时或工具。
+- 评审：待anydoor-frontend；本条不代替工程评审。
+- 提交 / 推送：验证记录提交 / 未推送，待squash合并。
+
+## 2026-12-09 13:06 · B.06.09 · anydoor-backend · 交付（待父方验证与交叉评审）
+- 依据：设计仓库提交 3fee7ec（docs/relay/B.06.09.json）
+- 完成：实施卡全部（session.go 六字段 SessionPatch、ErrSessionNotFound/ErrInvalid、事务内校验与单事件；facade.go AppFacade 与 SessionPage 映射；app.go SessionService/别名/错误出口/App.Sessions）；测试 B0609-T1–T5 全部通过
+- 进行中：无
+- 下一步：父方串行 relay check B.06.09、另一方交叉评审 docs/relay/B.06.09.review.md
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行（按协调方指示不跑整片/整仓门禁）；局部 gofmt、go vet ./internal/app/...、go test ./internal/app/... 通过
+- 评审：未开始
+- 提交 / 推送：49293bf feat、245365e test / 未推送（合并推送由设计方做）
+
+## 2026-12-09 12:56 · B.06.09 · anydoor-backend · 领取
+- 依据：设计仓库提交 3fee7ec（docs/relay/B.06.09.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.06.09.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-09 · m1-backend-api-followup · 设计方代表 · squash 合并登记
 - 依据：设计提交 `12f6fcd`；交付范围 base `bbd4ab7`、产品/测试 head `2c21634`。
 - 完成：Runs 与 Blob HTTP 适配及 T1/T3/T7 测试并入 main；`docs/relay/B.04.03.review.md` 交叉评审 18 符合、0 不符合、0 有疑问。

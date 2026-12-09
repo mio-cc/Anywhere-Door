@@ -1,4 +1,4 @@
-// Package session 是会话管理（B.06.01）：增删改查、挂图、当前图和会话事件。消息和自动标题在 M4。
+// Package session 是会话管理（B.06.01、B.06.09）：增删改查、挂图、当前图和会话事件。消息和自动标题在 M4。
 package session
 
 import (
@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/mio-cc/anywhere-door/engine"
@@ -15,8 +16,14 @@ import (
 	"github.com/mio-cc/anywhere-door/gen"
 )
 
-// ErrNotFound：会话不存在（B.06.01 §7）。
+// ErrNotFound：会话不存在（B.06.01 §7）；保留为兼容链。
 var ErrNotFound = store.ErrNotFound
+
+// ErrSessionNotFound：会话不存在的具名错误（B.06.09 §8）；与 ErrNotFound 同时包装。
+var ErrSessionNotFound = errors.New("session: 会话不存在")
+
+// ErrInvalid：patch 不合法（空 patch、当前图未挂载、模型引用或 effort 无效，B.06.09 §8）。
+var ErrInvalid = errors.New("session: 参数无效")
 
 // errM4 是消息接口的占位错误：消息存储随 M4 交付（P.09 K403）。
 var errM4 = errors.New("session: 消息接口在 M4 实现")
@@ -24,10 +31,14 @@ var errM4 = errors.New("session: 消息接口在 M4 实现")
 // SessionQuery 是列表条件。
 type SessionQuery = store.SessionQuery
 
-// SessionPatch 是可改的会话字段；nil 表示不改。
+// SessionPatch 是可改的会话字段，与 gen.SessionUpdate 一一对应；nil 表示不改（B.06.09 §4）。
 type SessionPatch struct {
-	Title  *string
-	Pinned *bool
+	Title              *string
+	Pinned             *bool
+	ActiveGraphID      *gen.Ulid
+	OrchestratorModel  *string
+	OrchestratorEffort *map[string]gen.Effort
+	LastLocation       *gen.SessionUpdateLastLocation
 }
 
 // MessageQuery 是消息列表条件（M4）。
@@ -69,6 +80,28 @@ func New(e *engine.Engine, o Options) Sessions {
 var user = gen.Actor{Kind: gen.ActorKindUser, ID: "local"}
 
 func (m *manager) now() gen.Timestamp { return gen.Timestamp{Time: m.o.Now().UTC()} }
+
+// load 读目标会话；缺失时同时包装 ErrSessionNotFound 与 store.ErrNotFound（B.06.09 §8）。
+func load(ctx context.Context, st store.Store, id string) (gen.Session, error) {
+	s, err := st.Sessions().Get(ctx, id)
+	if err != nil && errors.Is(err, store.ErrNotFound) {
+		return s, fmt.Errorf("%w: %w", ErrSessionNotFound, err)
+	}
+	return s, err
+}
+
+func invalid(format string, a ...any) error {
+	return fmt.Errorf("%w: %s", ErrInvalid, fmt.Sprintf(format, a...))
+}
+
+// validRef：按第一个 / 拆成非空 provider 和非空 model，model 可含 /（B.04.15 Model.ref）。
+func validRef(ref string) bool {
+	i := strings.IndexByte(ref, '/')
+	return i > 0 && i < len(ref)-1
+}
+
+var efforts = []gen.Effort{gen.EffortOff, gen.EffortMinimal, gen.EffortLow, gen.EffortMedium,
+	gen.EffortHigh, gen.EffortXhigh, gen.EffortMax}
 
 // tx 在同一个事务里读—改—写并追加事件；提交成功后才广播（C.06.01-R1，seq 在事务里分配）。
 func (m *manager) tx(ctx context.Context, id string, fn func(s store.Store, emit func(kind gen.SessionEventKind, data any) error) error) error {
@@ -124,7 +157,7 @@ func (m *manager) Create(ctx context.Context, title string) (*gen.Session, error
 }
 
 func (m *manager) Get(ctx context.Context, id string) (*gen.Session, error) {
-	s, err := m.e.Store().Sessions().Get(ctx, id)
+	s, err := load(ctx, m.e.Store(), id)
 	if err != nil {
 		return nil, err
 	}
@@ -135,11 +168,48 @@ func (m *manager) List(ctx context.Context, q SessionQuery) (store.Page[gen.Sess
 	return m.e.Store().Sessions().List(ctx, q)
 }
 
+// checkPatch 在修改任何字段前校验整个 patch（B.06.09 §6 第 3、4 条）。
+func checkPatch(s gen.Session, p SessionPatch) error {
+	if p.Title == nil && p.Pinned == nil && p.ActiveGraphID == nil && p.OrchestratorModel == nil &&
+		p.OrchestratorEffort == nil && p.LastLocation == nil {
+		return invalid("空 patch")
+	}
+	if p.ActiveGraphID != nil && (s.GraphIDs == nil || !slices.Contains(*s.GraphIDs, *p.ActiveGraphID)) {
+		return invalid("当前图 %s 未挂在会话上", *p.ActiveGraphID)
+	}
+	if p.OrchestratorModel != nil && *p.OrchestratorModel != "" && !validRef(*p.OrchestratorModel) {
+		return invalid("模型引用 %q 无效", *p.OrchestratorModel)
+	}
+	if p.OrchestratorEffort != nil {
+		for k, v := range *p.OrchestratorEffort {
+			if !validRef(k) {
+				return invalid("思考强度的模型引用 %q 无效", k)
+			}
+			if !slices.Contains(efforts, v) {
+				return invalid("思考强度 %q 无效", v)
+			}
+		}
+	}
+	return nil
+}
+
+func copyPtr[T any](p *T) *T {
+	if p == nil {
+		return nil
+	}
+	v := *p
+	return &v
+}
+
+// Update 在一个事务里读取、校验、应用全部非 nil 字段、写回并追加一条 session.updated（B.06.09 §6）。
 func (m *manager) Update(ctx context.Context, id string, p SessionPatch) (*gen.Session, error) {
 	var res gen.Session
 	err := m.tx(ctx, id, func(st store.Store, emit func(gen.SessionEventKind, any) error) error {
-		s, err := st.Sessions().Get(ctx, id)
+		s, err := load(ctx, st, id)
 		if err != nil {
+			return err
+		}
+		if err := checkPatch(s, p); err != nil {
 			return err
 		}
 		now := m.now()
@@ -151,12 +221,32 @@ func (m *manager) Update(ctx context.Context, id string, p SessionPatch) (*gen.S
 			}
 		}
 		if p.Pinned != nil {
-			v := *p.Pinned
-			s.Pinned, d.Pinned = &v, &v
+			s.Pinned, d.Pinned = copyPtr(p.Pinned), copyPtr(p.Pinned)
+		}
+		if p.ActiveGraphID != nil {
+			s.ActiveGraphID, d.ActiveGraphID = copyPtr(p.ActiveGraphID), copyPtr(p.ActiveGraphID)
+		}
+		if p.OrchestratorModel != nil {
+			if *p.OrchestratorModel == "" {
+				s.OrchestratorModel = nil // 清除临时覆盖
+			} else {
+				s.OrchestratorModel = copyPtr(p.OrchestratorModel)
+			}
+		}
+		if p.OrchestratorEffort != nil { // 整体替换
+			m := make(map[string]string, len(*p.OrchestratorEffort))
+			for k, v := range *p.OrchestratorEffort {
+				m[k] = string(v)
+			}
+			s.OrchestratorEffort = &m
+		}
+		if p.LastLocation != nil { // 整体替换，不从旧值合并
+			s.LastLocation = &gen.SessionLastLocation{GraphID: copyPtr(p.LastLocation.GraphID),
+				Scope: copyPtr(p.LastLocation.Scope)}
 		}
 		s.UpdatedAt = now
 		if err := st.Sessions().Put(ctx, s, now.Time); err != nil {
-			return err
+			return fmt.Errorf("session: 写会话：%w", err)
 		}
 		res = s
 		return emit(gen.EvSessionUpdated, d)
@@ -170,7 +260,7 @@ func (m *manager) Update(ctx context.Context, id string, p SessionPatch) (*gen.S
 // Delete 软删除；不删除挂着的图（B.06.01 §6）。
 func (m *manager) Delete(ctx context.Context, id string) error {
 	return m.e.Store().Tx(ctx, func(st store.Store) error {
-		if _, err := st.Sessions().Get(ctx, id); err != nil {
+		if _, err := load(ctx, st, id); err != nil {
 			return err
 		}
 		return st.Sessions().SoftDelete(ctx, id, m.now().Time)
@@ -179,11 +269,11 @@ func (m *manager) Delete(ctx context.Context, id string) error {
 
 func (m *manager) AttachGraph(ctx context.Context, id, graphID string, makeActive bool) error {
 	return m.tx(ctx, id, func(st store.Store, emit func(gen.SessionEventKind, any) error) error {
-		s, err := st.Sessions().Get(ctx, id)
+		s, err := load(ctx, st, id)
 		if err != nil {
 			return err
 		}
-		meta, err := st.Graphs().Meta(ctx, graphID)
+		meta, err := st.Graphs().Meta(ctx, graphID) // 图缺失不包装成会话缺失
 		if err != nil {
 			return err
 		}
@@ -223,7 +313,7 @@ func (m *manager) AttachGraph(ctx context.Context, id, graphID string, makeActiv
 
 func (m *manager) DetachGraph(ctx context.Context, id, graphID string) error {
 	return m.tx(ctx, id, func(st store.Store, emit func(gen.SessionEventKind, any) error) error {
-		s, err := st.Sessions().Get(ctx, id)
+		s, err := load(ctx, st, id)
 		if err != nil {
 			return err
 		}
