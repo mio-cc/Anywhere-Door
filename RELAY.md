@@ -28,7 +28,7 @@
 - 上报单 / 阻塞：无；测试不调用真实模型 API。
 - relay check：合并前在精确 claim base/head 范围通过，①–⑦全部通过、⑤覆盖3/3。
 - 评审：`docs/relay/B.04.03.review.md` 18/0/0，非实施者 anydoor-frontend。
-- 提交 / 推送：squash commit 待创建；随后推送 main。
+- 提交 / 推送：squash 合并提交 `957f3e6`；main 尚待推送。
 
 ## 2026-12-09 08:20 · B.04.03 · 设计方代表 · 最终独立验证通过
 - 依据：设计提交 `12f6fcd`；claim base `bbd4ab7`、产品/测试 head `2c21634`，claim state=delivered。
