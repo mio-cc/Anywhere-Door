@@ -22,8 +22,8 @@
 - 依据：设计提交 `12f6fcd`；交付范围 base `bbd4ab7`、产品/测试 head `2c21634`。
 - 完成：Runs 与 Blob HTTP 适配及 T1/T3/T7 测试并入 main；`docs/relay/B.04.03.review.md` 交叉评审 18 符合、0 不符合、0 有疑问。
 - 验证：O.02 在 worktree `harness-backend`、基线 main `bbd4ab7`、HEAD `eb9dce9` 运行，01–13 全部 EXIT=0、整体 EXIT=0。relay slice ①–⑥通过、⑤覆盖3/3；Vitest 上海112文件437/437、纽约8文件17/17；golangci-lint 0 issues；Go全仓测试、Linux/Darwin vet、依赖/漏洞/密钥扫描、web build、preview build、smoke、coverage report均通过；engine/run覆盖率84.3%。原始证据 `harness/.relay/gates/m1-backend-api-followup/`。
-- 进行中：无；squash 后已由 `merge_prep.py` 将 B.04.03 claim state 标记为 merged，base/head 精确范围保持不变。
-- 下一步：推送 main；设计方冻结 B.04.03 并复查相关 stale。
+- 进行中：无；`merge_prep.py` 已将 B.04.03 claim 标为 merged，base/head 精确范围保持不变；设计仓库提交 `4037f17` 已将叶冻结并推送，`check_tree` 错误0，冻结后全量 `relay stale` 未列出 B.04.03（其他历史 stale 保留）。
+- 下一步：依据 `relay next` 的 B.04.06、B.04.07、B.04.09、B.05.01、B.05.04 候选，先补齐产品层 Sessions/资源服务与前端元数据失效受理边界，再按依赖开放接口叶；保留 `SessionUpdate` 六个 M1 字段。
 - 桩：无；stubs 为空。
 - 上报单 / 阻塞：无；测试不调用真实模型 API。
 - relay check：合并前在精确 claim base/head 范围通过，①–⑦全部通过、⑤覆盖3/3。
