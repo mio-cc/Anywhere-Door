@@ -18,6 +18,17 @@
 
 ---
 
+## 2026-12-10 · B.06.08 · 验证者 · 设计冻结后依据核对
+- 依据：设计 main `0576832`；B.06.08 冻结记录仅改状态/变更记录，claim 保留实施依据 `797931d`；代码 main `e4880e3`。
+- 完成：设计 B.06.08 已冻结；K464 前置反馈 `7f81a04` 已推送。全局 `go run ./tools/relay stale` 输出未列 B.06.08，故不改 claim 的 docs_commit/head；其他被列为 stale 的叶子未接受、未批量处理。
+- 进行中：无；本叶合并、独立验证、评审与冻结已完成。
+- 下一步：⑪c 前端按片内顺序继续 W.06.11；K464 报告待设计裁决后再开放 Presence/SSE 与生产 App 前置。
+- 桩：无。
+- 上报单 / 阻塞：K464 报告在设计仓库 `反馈/2026-12-10_K464_PresenceReport与生产SSE关闭前置.md`，请求明确 PresenceReport 契约和 SSE 服务级关闭所有权；本叶不受影响。
+- relay stale：全局输出中 B.06.08 不陈旧；未对其他叶执行 `--accept`。
+- 评审：`docs/relay/B.06.08.review.md` 18 符合 / 0 不符合 / 0 有疑问（anydoor-frontend）。
+- 提交 / 推送：主线合并 `cb5b438`、状态记录 `e4880e3` 已推送；本条待提交推送。
+
 ## 2026-12-10 · B.06.08 · 验证者 · squash合并与独立验收
 - 依据：设计仓库 `797931d`；claim base `df5c60e`、产品/测试 head `25ca7be`；slice `m1-resource-catalog`。
 - 完成：T1–T6 合入本地 squash commit `cb5b438`；独立评审 `docs/relay/B.06.08.review.md` 18 符合 / 0 不符合 / 0 有疑问；claim 标为 merged。
