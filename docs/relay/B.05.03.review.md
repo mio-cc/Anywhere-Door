@@ -66,3 +66,18 @@ ok   github.com/mio-cc/anywhere-door/internal/sse 1.270s
 ## 未运行
 
 评审者未运行 relay check、整仓测试或其他测试。叶级 `relay check B.05.03` 由实施者在最终产品 HEAD 上运行并记录于 `RELAY.md`。
+
+## 正式交叉评审（补，2026-12-11）
+
+- 评审者：Codex（验证者，非实施者）；固定 HEAD 32f048d（产品 f741bcb..c10d137）；依据 .relay/tasks/B.05.03.md 实施卡。只读，未重复测试，引用父方 relay check EXIT=0 证据。
+- 说明：本叶已于 e963700 先合并；前述 Astra 记录属辅助审计，本节为正式交叉评审补录。
+
+| # | 实施卡 / 小节 | 结论 | 说明 |
+|---|---|---|---|
+| 1 | 白名单 | 符合 | 仅 internal/sse/writer.go、writer_test.go |
+| 2 | §4 响应头与 Flush | 符合 | 四个响应头齐全；WriteHeader 后及每帧后 Flush |
+| 3 | B0503-T1 心跳 | 符合 | writeFrames 用 time.NewTicker(15s)；空闲写 ': ping' 注释帧 |
+| 4 | B0503-T2 写超时 | 符合 | writeFrameWithTimeout 每帧 SetWriteDeadline(10s)，写/Flush 失败即退出并经 defer closeSub 释放订阅 |
+| 5 | B0503-T3 shutdown | 符合 | 每轮及取帧/心跳后先查 stop，优先写一次 'event: shutdown'（无 id）后返回；ctx.Done 仅释放不写 shutdown；沿用 10s 上限 |
+
+结论：符合，0 不符合，0 有疑问。

@@ -51,3 +51,17 @@ ok  github.com/mio-cc/anywhere-door/internal/api  0.698s
 最终结论：**符合，无不符合项，无待决疑问。**
 
 未运行完整门禁、整仓测试或其他额外测试；本评审不替代叶级 `relay check`。
+
+## 正式交叉评审（补，2026-12-11）
+
+- 评审者：Codex（验证者，非实施者）；固定 HEAD eb381c0（产品 f741bcb..c7bd9a1）；依据 .relay/tasks/B.04.06.md 实施卡。只读，未重复测试，引用父方 relay check EXIT=0 证据。
+- 说明：本叶已于 fd88704 先合并；前述 Astra 记录属辅助审计，本节为正式交叉评审补录。
+
+| # | 实施卡 / 小节 | 结论 | 说明 |
+|---|---|---|---|
+| 1 | 白名单与 K406 ② | 符合 | routes.go 仅追加 9 条本叶路由；server.go 仅追加 Deps.Defs 字段、缺省取 App.Defs()；未动既有路由/字段/检查 |
+| 2 | B0406-T1 八个 GET 与 ETag | 符合 | defs.go catalogGet 单次调用取结果与 Hash，ETag 加双引号；If-None-Match 支持列表、*、W/ 弱比较，命中 304 无正文；{ref...} 接收含 / 的 ref |
+| 3 | §7 错误映射 | 符合 | IsCatalogNotFound→notFoundError(404)，IsCatalogInvalid→badRequestError(400)，其余 500；未改 errors.go |
+| 4 | B0406-T2 compat | 符合 | 严格解码 gen.TypeCompatRequest，只传 src/dst，不兼容返回 200 Assign；未知类型 400 依赖产品服务返回 Invalid，由 T2 断言覆盖 |
+
+结论：符合，0 不符合，0 有疑问。
