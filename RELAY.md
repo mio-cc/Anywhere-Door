@@ -18,6 +18,39 @@
 
 ---
 
+## 2026-12-11 15:40 · B.05.03 · Codex（验证者） · 父方门禁与合并
+- 依据：设计仓库提交 c23e844（docs/relay/B.05.03.json）
+- 完成：父方 relay check 在 32f048d 上 ①–⑦ 全部通过，EXIT=0；Vitest 上海 112/443、纽约 8/17。
+- 进行中：无
+- 下一步：设计仓库冻结 B.05.03。
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：通过（验证者：Codex，原始日志 .relay/B.05.03-parent-check.log/.exit）
+- 评审：docs/relay/B.05.03.review.md 0 不符合 / 0 疑问（评审者：anydoor-apikey-astra）
+- 提交 / 推送：本 squash 提交 / 已推送
+
+## 2026-12-10 19:18 · B.05.03 · 未注明 · 交付
+- 依据：设计仓库提交 c23e844（docs/relay/B.05.03.json）
+- 完成：实施卡 T1–T3；`171fc5e` 实现 SSE writer 和虚拟 tick 心跳，`ab89fc6` 加入单帧 10 秒写 deadline，`88ed392` 实现 Stop 优先的单次 shutdown 帧，`c421a5c` 修复 unused lint，`506ba39` 接回真实 15 秒生产 ticker 并以阻塞 deadline fake 验证 T2/T3，`c10d137` 明确断言健康 writer 在慢 shutdown 写仍阻塞时已输出。
+- 进行中：无
+- 下一步：设计方按 G.08-R3 合并并推送；B.05.01 的任务包缺少 B.06.10 必读项，已另行上报，待裁决后继续。
+- 桩：无
+- 上报单 / 阻塞：本叶无；B.05.01 阻塞单 `sj/反馈/2026-12-10_B.05.01_taskpack-missing-B0610.md` 与本叶交付无关。
+- relay check：最终 HEAD `c10d137` 上 ①–⑦全部通过，覆盖 3/3；前次在 `88ed392` 检查时发现 `writeFrames` unused，已删除空壳并补真实生产入口后复验通过。全仓 Go 测试、lint 与前端套件均由本次 relay check 通过（验证者：实施者）。
+- 评审：`docs/relay/B.05.03.review.md` 最终结论符合，0 不符合、0 未决；评审者 `anydoor-apikey-astra`。固定 `506ba39` 的 T1–T3 定向输出 EXIT=0；增量 `c10d137` 的 T3 独立复核 EXIT=0，初次 T1 ticker 与 T3 overlap 观察均关闭。
+- 提交 / 推送：`c10d137` / 未推送（由设计方合并）
+
+## 2026-12-10 18:12 · B.05.03 · 未注明 · 领取
+- 依据：设计仓库提交 c23e844（docs/relay/B.05.03.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.05.03.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-11 15:40 · B.04.06 · Codex（验证者） · 父方门禁与合并
 - 依据：设计仓库提交 c23e844（docs/relay/B.04.06.json）
 - 完成：父方 relay check 在 eb381c0 上 ①–⑦ 全部通过，EXIT=0；Vitest 上海 112/443、纽约 8/17。
