@@ -24,6 +24,7 @@ type Deps struct {
 	Logger   *slog.Logger     // nil 时丢弃
 	App      *app.App         // B.04.01 起各资源接口用；nil 时这些接口返回 500（只测骨架的测试不传）
 	Now      func() time.Time // B.04.01：新建、删除图的时间；nil 时 time.Now
+	Defs     app.DefsService  // B.04.06：资源目录；nil 时取 App.Defs()（App 也为 nil 时这些接口返回 500）
 }
 
 // Server 是本机 HTTP 服务；Handler 可以并发使用。
@@ -41,6 +42,7 @@ type Server struct {
 	handler  http.Handler
 	app      *app.App // B.04.01
 	now      func() time.Time
+	defs     app.DefsService // B.04.06
 }
 
 // NewServer 检查依赖、读入错误文案、注册路由、组好中间件链。
@@ -74,9 +76,13 @@ func NewServer(d Deps) (*Server, error) {
 		public:   map[string]bool{},
 		app:      d.App,
 		now:      d.Now,
+		defs:     d.Defs,
 	}
 	if s.now == nil {
 		s.now = time.Now
+	}
+	if s.defs == nil && s.app != nil {
+		s.defs = s.app.Defs()
 	}
 	p := strconv.Itoa(d.Port)
 	for _, h := range []string{"127.0.0.1", "localhost", "[::1]"} {

@@ -18,6 +18,39 @@
 
 ---
 
+## 2026-12-11 15:40 · B.04.06 · Codex（验证者） · 父方门禁与合并
+- 依据：设计仓库提交 c23e844（docs/relay/B.04.06.json）
+- 完成：父方 relay check 在 eb381c0 上 ①–⑦ 全部通过，EXIT=0；Vitest 上海 112/443、纽约 8/17。
+- 进行中：无
+- 下一步：设计仓库冻结 B.04.06。
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：通过（验证者：Codex，原始日志 .relay/B.04.06-parent-check.log/.exit）
+- 评审：docs/relay/B.04.06.review.md 0 不符合 / 0 疑问（评审者：anydoor-apikey-astra）
+- 提交 / 推送：本 squash 提交 / 已推送
+
+## 2026-12-10 17:14 · B.04.06 · 实施者 · 交付
+- 依据：设计仓库提交 c23e844（docs/relay/B.04.06.json）
+- 完成：实施卡 T1/T2；提交 `e43c675` 完成八个 defs GET 与 ETag，`131fcf5` 完成 `/types/compat`、公开向量和错误映射，`c7bd9a1` 补充公开父子角色卡的继承合并断言；测试用例 B0406-T1、B0406-T2。
+- 进行中：无
+- 下一步：由设计方按 G.08-R3 合并并推送；本叶等待冻结。
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：最终 HEAD `c7bd9a1` 上 ①–⑦全部通过，实施卡覆盖 2/2；生成物、Go 全仓、前端 lint/test 与 build-check 均由叶级检查通过（验证者：实施者）。
+- 评审：`docs/relay/B.04.06.review.md` 最终结论符合，0 不符合、0 有疑问（评审者：anydoor-apikey-astra）；固定 HEAD `131fcf5` 与增量 `c7bd9a1` 均完成独立定向验证。
+- 提交 / 推送：`c7bd9a1` / 未推送（由设计方合并）
+
+## 2026-12-10 15:24 · B.04.06 · 未注明 · 领取
+- 依据：设计仓库提交 c23e844（docs/relay/B.04.06.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.04.06.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-10 · B.04.15 · 验证者 · 最终整叶门禁通过（待正式交叉评审）
 - 依据：设计仓库 `787b7ef`；当前 claim docs_commit 与重建任务包一致；产品/测试 HEAD `a2decc8`
 - 完成：按修订白名单补齐 `types.ts` 两条 FromWire 别名后，最终 `go run ./tools/relay check B.04.15` ①–⑦全部通过，⑤覆盖4/4；生成物检查 0 改动，Go 全量测试通过，前端 lint 0 errors/29 warnings，Vitest 上海112文件443/443、纽约8文件17/17

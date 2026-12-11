@@ -30,6 +30,17 @@ func (s *Server) routes() {
 	s.handle("GET /api/v1/runs/{id}/nodes", s.handleRunNodes)                 // B.04.03
 	s.handle("GET /api/v1/runs/{id}/nodes/{exec_key}", s.handleRunNodeDetail) // B.04.03
 	s.handle("GET /api/v1/blobs/{ref}", s.handleBlobGet)                      // B.04.03 T7
+
+	s.handle("GET /api/v1/nodedefs", s.handleNodeDefList)         // B.04.06
+	s.handle("GET /api/v1/nodedefs/{ref...}", s.handleNodeDefGet) // B.04.06：ref 可含 /
+	s.handle("GET /api/v1/types", s.handleTypeList)               // B.04.06
+	s.handle("GET /api/v1/types/{ref...}", s.handleTypeGet)       // B.04.06
+	s.handle("POST /api/v1/types/compat", s.handleTypeCompat)     // B.04.06
+
+	s.handle("GET /api/v1/recipes", s.handleRecipeList)             // B.04.06
+	s.handle("GET /api/v1/recipes/{ref...}", s.handleRecipeGet)     // B.04.06
+	s.handle("GET /api/v1/rolecards", s.handleRoleCardList)         // B.04.06
+	s.handle("GET /api/v1/rolecards/{ref...}", s.handleRoleCardGet) // B.04.06
 }
 
 // dispatch：/api/ 交给路由表；带 t 参数的 GET / 是引导（B.03.05 §5 第 2 条）；其余交给 Static。
