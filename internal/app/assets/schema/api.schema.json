@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://anydoor.local/schema/api.schema.json",
-  "x-version": "1.1",
-  "title": "HTTP 接口与存储共用的结构（正文在 B.04.15；E.07.01 的 6 个在前）",
+  "x-version": "1.2",
+  "title": "HTTP 接口与存储共用的结构（正文在 B.04.15）",
   "$defs": {
     "GraphMeta": {
       "type": "object",
@@ -591,6 +591,46 @@
       "properties": {
         "branch": {
           "$ref": "op.schema.json#/$defs/Branch"
+        }
+      }
+    },
+    "PresenceReport": {
+      "type": "object",
+      "required": [
+        "editing"
+      ],
+      "additionalProperties": false,
+      "description": "POST /graphs/{id}/presence 的请求体（B.04.15，P.09 K464）；不含 actor，服务端从认证后的调用方填入",
+      "properties": {
+        "editing": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/Ulid"
+          },
+          "description": "当前 scope 内正在编辑的节点完整集合（整份替换）；空数组表示没有正在编辑的节点"
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "^(root|[0-9A-HJKMNP-TV-Z]{26})$",
+          "description": "当前层：root 或容器 ID；省略等价 root"
+        },
+        "cursor": {
+          "type": "object",
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false,
+          "description": "当前层的图世界坐标，不裁剪负数；省略表示清除光标",
+          "properties": {
+            "x": {
+              "type": "number"
+            },
+            "y": {
+              "type": "number"
+            }
+          }
         }
       }
     },

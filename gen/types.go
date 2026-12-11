@@ -1857,6 +1857,22 @@ type Pos struct {
 	Y int64 `json:"y"`
 }
 
+// PresenceReport：POST /graphs/{id}/presence 的请求体（B.04.15，P.09 K464）；不含 actor，服务端从认证后的调用方填入
+type PresenceReport struct {
+	// 当前层的图世界坐标，不裁剪负数；省略表示清除光标
+	Cursor *PresenceReportCursor `json:"cursor,omitempty"`
+	// 当前 scope 内正在编辑的节点完整集合（整份替换）；空数组表示没有正在编辑的节点
+	Editing []Ulid `json:"editing"`
+	// 当前层：root 或容器 ID；省略等价 root
+	Scope *string `json:"scope,omitempty"`
+}
+
+// PresenceReportCursor：当前层的图世界坐标，不裁剪负数；省略表示清除光标
+type PresenceReportCursor struct {
+	X float64 `json:"x"`
+	Y float64 `json:"y"`
+}
+
 // Proposal：提议（C.08 §4）
 type Proposal struct {
 	Actor       Actor      `json:"actor"`

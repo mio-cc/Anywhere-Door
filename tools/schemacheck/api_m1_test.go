@@ -50,6 +50,7 @@ func m1Valid(t *testing.T) map[string]string {
 		"GraphValidation":      `{"version": 3, "diags": [` + diag + `]}`,
 		"GraphConflictDetails": `{"head": 44, "missed_ops": [` + apiValid["OpRecord"] + `], "conflicts": [{"op_id": "` + apiID2 + `", "object": "node:` + apiID1 + `"}]}`,
 		"UndoRequest":          `{"branch": "main"}`,
+		"PresenceReport":       `{"editing": []}`,
 		"RunStart":             `{"graph_id": "` + apiID1 + `"}`,
 		"RunStarted":           `{"run_id": "` + apiID2 + `", "graph_version": 3, "status": "pending"}`,
 		"RunView":              `{"meta": ` + apiValid["RunMeta"] + `, "current_path": [` + loc + `], "pending_approvals": 0}`,
@@ -73,7 +74,7 @@ func m1Valid(t *testing.T) map[string]string {
 // m1Names 是本叶子新加的结构，按名字排序。
 var m1Names = []string{
 	"Effort", "GraphConflictDetails", "GraphCreate", "GraphMetaPage", "GraphMetaUpdate", "GraphRead", "GraphValidation",
-	"Model", "NodeDefItem", "NodeDetail", "NodeSnapshot", "OpRecordPage", "RecipeItem", "RolecardItem", "RunMetaPage",
+	"Model", "NodeDefItem", "NodeDetail", "NodeSnapshot", "OpRecordPage", "PresenceReport", "RecipeItem", "RolecardItem", "RunMetaPage",
 	"RunStart", "RunStarted", "RunView", "SessionCreate", "SessionGraphAttach", "SessionPage", "SessionUpdate",
 	"TypeCompatRequest", "TypeItem", "UndoRequest",
 }
@@ -133,6 +134,14 @@ func TestAPISchemaM1(t *testing.T) {
 		} {
 			mustValid(t, s, ref("SessionUpdate"), v)
 		}
+		for _, v := range []string{
+			`{"editing": ["` + apiID1 + `", "` + apiID2 + `"]}`,
+			`{"editing": [], "scope": "root"}`,
+			`{"editing": ["` + apiID1 + `"], "scope": "` + apiID2 + `"}`,
+			`{"editing": [], "scope": "` + apiID2 + `", "cursor": {"x": -12.5, "y": 340}}`,
+		} {
+			mustValid(t, s, ref("PresenceReport"), v)
+		}
 	})
 
 	t.Run("B0415-T2 反例", func(t *testing.T) {
@@ -182,6 +191,12 @@ func TestAPISchemaM1(t *testing.T) {
 		mustInvalid(t, s, ref("SessionUpdate"), `{}`, "")
 		mustInvalid(t, s, ref("SessionUpdate"), `{"orchestrator_effort": {"mistral/small": "medium-high"}}`, "/orchestrator_effort")
 		mustInvalid(t, s, ref("SessionUpdate"), `{"last_location": {"graph_id": "`+apiID1+`", "scope": "子图"}}`, "/last_location")
+		mustInvalid(t, s, ref("PresenceReport"), `{}`, "")
+		mustInvalid(t, s, ref("PresenceReport"), `{"editing": [], "actor": "human"}`, "")
+		mustInvalid(t, s, ref("PresenceReport"), `{"editing": [], "scope": "子图"}`, "/scope")
+		mustInvalid(t, s, ref("PresenceReport"), `{"editing": [], "cursor": {"y": 1}}`, "/cursor")
+		mustInvalid(t, s, ref("PresenceReport"), `{"editing": [], "cursor": {"x": 1}}`, "/cursor")
+		mustInvalid(t, s, ref("PresenceReport"), `{"editing": ["`+apiID1+`", "`+apiID1+`"]}`, "/editing")
 		bad("SessionGraphAttach", `"graph_id"`, `"graph"`, "")
 		bad("GraphMetaPage", `, "next_cursor": "c2"`, `, "next_cursor": ""`, "/next_cursor")
 		bad("SessionPage", `{"items": [`, `{"items": [1, `, "/items/0")

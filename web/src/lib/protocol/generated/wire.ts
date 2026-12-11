@@ -202,6 +202,8 @@ export type WireTypeName =
   | "PortDef"
   | "PortRef"
   | "Pos"
+  | "PresenceReport"
+  | "PresenceReportCursor"
   | "Proposal"
   | "ProposalPreview"
   | "Recipe"
@@ -1724,6 +1726,19 @@ export const WIRE_TYPES: { readonly [K in WireTypeName]: WireType } = {
     },
   },
   Pos: {
+    fields: {
+      "x": "raw",
+      "y": "raw",
+    },
+  },
+  PresenceReport: {
+    fields: {
+      "cursor": { t: "PresenceReportCursor" },
+      "editing": "raw",
+      "scope": "raw",
+    },
+  },
+  PresenceReportCursor: {
     fields: {
       "x": "raw",
       "y": "raw",

@@ -18,6 +18,89 @@
 
 ---
 
+## 2026-12-10 · B.04.15 · 验证者 · 最终整叶门禁通过（待正式交叉评审）
+- 依据：设计仓库 `787b7ef`；当前 claim docs_commit 与重建任务包一致；产品/测试 HEAD `a2decc8`
+- 完成：按修订白名单补齐 `types.ts` 两条 FromWire 别名后，最终 `go run ./tools/relay check B.04.15` ①–⑦全部通过，⑤覆盖4/4；生成物检查 0 改动，Go 全量测试通过，前端 lint 0 errors/29 warnings，Vitest 上海112文件443/443、纽约8文件17/17
+- 进行中：正式前后端交叉评审
+- 下一步：完成正式评审；随后按设计方整片/合并流程决定是否还需片级 gate，满足 G.08-R3 后再合并
+- 桩：无
+- 上报单 / 阻塞：先前两次失败已分别保留原始证据；嵌入副本及 FromWire alias 漏项均按 R21 修订白名单并解决；relay status 的历史 merged 覆盖当前 claimed 可见性反馈仍待工具维护方处理
+- relay check：最终通过，HEAD `a2decc8`，EXIT=0；原始日志 `.relay/B.04.15-final-relaycheck.log`、退出码 `.relay/B.04.15-final-relaycheck.exit`。前两次失败日志分别为 `.relay/B.04.15-relaycheck.log/.exit`（副本不同步）及 `.relay/B.04.15-alias-failure-relaycheck.log/.exit`（W0403-T9别名缺漏）
+- 评审：Astra 辅助静态评审无契约阻断；anydoor-frontend 正式交叉评审进行中
+- 提交 / 推送：产品提交 `77657bf`、`a2e0e66`、`0260998`、`03af190`、`8d0ebec`；RELAY 状态记录待提交；未推送
+
+---
+
+## 2026-12-10 07:42 · B.04.15 · anydoor-backend · 续做
+- 依据：设计仓库提交 787b7ef（docs/relay/B.04.15.json；自 HEAD 48ff2ec）
+- 完成：按修订实施卡只在 web/src/lib/protocol/types.ts 的 Pos 与 Proposal 之间按字母序新增 `PresenceReport`、`PresenceReportCursor` 两条 FromWire 别名；提交 8d0ebec。未改 generated 类型、W0403-T9 或其他测试
+- 进行中：无
+- 下一步：独立验证者在新 HEAD 上串行跑整叶 relay check B.04.15，之后安排前后端交叉评审
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行（按指示，整叶检查待验证者）；局部 `pnpm exec vitest run src/lib/protocol/mapping.test.ts -t 'W0403-T9'` exit=0（1 passed / 8 skipped），`go test ./tools/schemacheck/... -count=1 -run 'TestAPISchemaM1|TestAPISchema' -v` exit=0；日志 C:/Users/Administrator/Desktop/harness-presence-logs/card4-w0403t9.log、card4-schemacheck.log
+- 评审：未开始
+- 提交 / 推送：8d0ebec / 未推送
+
+---
+
+## 2026-12-10 · B.04.15 · 验证者 · 第二次整叶检查发现别名遗漏并修订依据
+- 依据：第二轮设计修订为 787b7ef；`relay diff` 确认 B.04.15 实施卡新增 `web/src/lib/protocol/types.ts` 白名单和两条 `FromWire` 别名要求；`check_tree.py` 479 节点、0 错误、0 警告
+- 完成：修复并提交内嵌 schema 副本 03af190，cmp 逐字节一致；重新执行整叶 check，Go 全量测试通过，但前端测试既有 W0403-T9 发现 generated 的 PresenceReport 与 PresenceReportCursor 缺少手写 camelCase 别名。按 R21 将 types.ts 纳入白名单，要求补齐两条别名并保持 W0403-T9 原样；反馈见 `sj/反馈/2026-12-10_B.04.15_protocol-type-aliases.md`
+- 进行中：修订后的 claim 依据与任务包已生成，等待实施者按新白名单补别名
+- 下一步：实施者补别名并提交、局部验证；随后独立验证者在新 HEAD 上再跑一次整叶 relay check，并安排前后端交叉评审
+- 桩：无
+- 上报单 / 阻塞：前一次嵌入副本遗漏已按方案A裁决并解决；当前 W0403-T9 别名遗漏反馈已裁决，依据见 787b7ef；relay status 对重开 claim 的旧 merged 覆盖问题仍单独跟踪
+- relay check：HEAD 03af190 的第二次检查 EXIT=1；①–⑥通过、⑤覆盖4/4，Go 全量测试通过，⑦ 在 `pnpm -C web test` 的 W0403-T9 失败，`types.ts` 缺 `PresenceReport`、`PresenceReportCursor` 两个别名；日志 `.relay/B.04.15-relaycheck.log/.exit`（111/112 文件通过，442/443 tests 通过）。本次不重跑。
+- 评审：Astra 辅助静态评审未发现契约偏差；正式前后端交叉评审待安排
+- 提交 / 推送：代码/资产修复 03af190，上一轮依据提交 8642423；本次第二轮 `docs_commit` 已更新为 787b7ef，claim 与 RELAY 记录待提交；未推送
+
+---
+
+## 2026-12-10 07:20 · B.04.15 · anydoor-backend · 续做
+- 依据：设计仓库提交 28d3efc（docs/relay/B.04.15.json；start --resume --accept-docs 后 HEAD 8642423）
+- 完成：按修订后的实施卡只同步新授权副本 internal/app/assets/schema/api.schema.json，与 schema/api.schema.json 逐字节一致（同步前 cmp 第 4 行不同，同步后 cmp_exit=0）；提交 03af190。未改测试或其他文件。
+- 进行中：无
+- 下一步：验证者串行跑整叶 relay check B.04.15，之后安排交叉评审
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行，整叶检查待验证者；局部 `go test ./tools/schemacheck/... -run 'TestAPISchemaM1|TestAPISchema'` exit=0，`go test ./internal/app/assets/... ./internal/app/` exit=0；日志 C:/Users/Administrator/Desktop/harness-presence-logs/card3-cmp.log、card3-schemacheck.log、card3-assets.log
+- 评审：未开始
+- 提交 / 推送：03af190 / 未推送
+
+## 2026-12-10 · B.04.15 · 验证者 · 修订依据并恢复授权实施
+- 依据：设计仓库提交 28d3efc（docs/relay/B.04.15.json）；`relay diff` 确认仅 B.04.15 实施卡有改动，`check_tree.py` 479 节点、0 错误、0 警告
+- 完成：按 R21 验收修正，将 `internal/app/assets/schema/api.schema.json` 明确加入白名单，要求与 schema 源逐字节一致；用 `start --resume --accept-docs` 更新 claim 并重建任务包
+- 进行中：等待后端实施者按修订任务包同步嵌入副本；其他契约/生成物不变
+- 下一步：由后端实施者只改新增授权文件，跑局部 assets/schemacheck 测试并提交；随后父方再执行一次整叶 relay check
+- 桩：无
+- 上报单 / 阻塞：嵌入副本反馈已按方案A裁决（见设计 B.04.15 §实施卡）；relay status 旧 merged 覆盖新 claimed 的可见性问题另报并跟踪
+- relay check：HEAD 0260998 上此前一次检查 EXIT=1，①–⑥通过、覆盖4/4，⑦因嵌入副本不同步失败；日志 `.relay/B.04.15-relaycheck.log/.exit`。修订白名单后的代码尚未重验
+- 评审：Astra 辅助静态审查无契约阻断项；正式前后端交叉评审待前端线安排
+- 提交 / 推送：生成物提交 0260998；本次 claim/RELAY 更新待提交；未推送
+
+## 2026-12-10 06:20 · B.04.15 · anydoor-backend · 续做
+- 依据：设计仓库提交 ebdb244（docs/relay/B.04.15.json）
+- 完成：实施卡第1条 schema/api.schema.json 新增 PresenceReport（editing 必填去重 Ulid[]；scope 可选 root/容器ULID；cursor 可选封闭 {x,y}；无 actor），x-version 1.1→1.2，title 按 §4.3（77657bf）；第2条 api_m1_test.go 补 B0415-T1/T2 的 PresenceReport 合法例与反例（见本棒测试提交）。
+- 进行中：无
+- 下一步：验证者运行 go run ./tools/gen 产出 gen/ 与 web generated 生成物（实施者不手写）；之后另一方 relay check B.04.15 与评审。
+- 桩：无
+- 上报单 / 阻塞：无。说明：77657bf 单独看 T4 计数会失败（schema 和测试分属两张卡），第2条提交后恢复通过。
+- relay check：未运行（生成物尚未由验证者生成）；局部 go test ./tools/schemacheck/... 卡1后 exit=1（T4 计数，预期），卡2后 exit=0，日志 C:/Users/Administrator/Desktop/harness-presence-logs/card1-schemacheck.log、card2-schemacheck.log
+- 评审：未开始
+- 提交 / 推送：测试提交 / 未推送
+
+## 2026-12-10 05:45 · B.04.15 · anydoor-backend · 领取
+- 依据：设计仓库提交 ebdb244（docs/relay/B.04.15.json）
+- 完成：无
+- 进行中：刚领取
+- 下一步：读任务包 .relay/tasks/B.04.15.md，从实施卡第 1 条开始
+- 桩：无
+- 上报单 / 阻塞：无
+- relay check：未运行
+- 评审：未开始
+- 提交 / 推送：领取提交 / 未推送
+
 ## 2026-12-10 · K464 · 设计方代表 · 反馈登记状态更正同步
 - 依据：设计仓库 P.09 当前已有 K464；反馈首次提交 `7f81a04`，更正提交 `1b81a1d`。
 - 完成：更正反馈措辞，明确报告只补充当前冻结设计与代码的路径级证据，不声称新增/缺失 K464 裁决；未改契约或产品代码。
